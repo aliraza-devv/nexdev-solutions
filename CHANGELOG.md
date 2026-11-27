@@ -3,6 +3,30 @@
 Conversion experiments on nexdevsolutions.net. Newest first. Each entry says what
 changed, what we expect, and the one number that decides whether it worked.
 
+## 2026-11-28: Next.js 16 and React 19 (maintenance)
+
+- Why: `npm audit` listed 26 security advisories against Next.js 14.2.35, rated critical,
+  including remote code execution in image optimisation, cache poisoning and denial of
+  service. Next.js 14 gets no more fixes.
+- Upgraded: Next.js 14.2.35 to 16.4.6, React and React DOM 18 to 19.3.1, React types 18 to
+  19, `eslint-config-next` 14 to 16, ESLint 8 to 9. Libraries that needed a React 19
+  version: `@react-three/fiber` 8 to 9 and `next-themes` 0.3 to 0.4. The other libraries
+  already work with React 19 and are unchanged.
+- `react-infinite-logo-slider` installs its own copy of React 18. An `overrides` entry in
+  `package.json` makes it use the site's React 19 instead.
+- Code changes the upgrade required:
+  - `/unsubscribe` reads the token in the link the new (async) way.
+  - `<html>` has `data-scroll-behavior="smooth"`. Without it, Next 16 would animate the jump
+    to the top when moving to another page; with it, the jump stays instant as before.
+  - Next 16 removed `next lint`. `npm run lint` now runs `eslint src` with
+    `eslint.config.mjs`, which replaces `.eslintrc.json` and runs the same rules. The new
+    React Compiler lint rules are off, because the site does not use the React Compiler.
+  - Next 16 set `"jsx": "react-jsx"` and added `.next/dev/types` in `tsconfig.json`.
+- Builds now use Turbopack (the Next 16 default) instead of webpack.
+- Nothing changes in copy, tracking, consent or the follow-up emails.
+- Effect on numbers: none expected. Check: `npm audit --omit=dev` shows no `next`
+  advisories.
+
 ## 2026-11-13: Calculator section hidden
 
 - The "Conversion Impact Calculator" ("The Math") section is hidden on the home page, and
