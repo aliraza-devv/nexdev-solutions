@@ -40,7 +40,10 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    // data-scroll-behavior: globals.css sets `scroll-behavior: smooth` on <html>.
+    // Next 16 only switches that off while moving to a new page (so the jump to
+    // the top is instant, as it was on Next 14) when this attribute is present.
+    <html lang="en" data-scroll-behavior="smooth">
       {/* beforeInteractive renders a real <script> element, so it has to sit
           inside <head>. Directly under <html> the browser moves it into
           <head> while parsing, React's tree then no longer matches the DOM,

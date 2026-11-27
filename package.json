@@ -9,11 +9,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint src",
     "test": "vitest run"
   },
   "dependencies": {
-    "@react-three/fiber": "^8.17.9",
+    "@react-three/fiber": "^9.8.2",
     "@tabler/icons-react": "^3.19.0",
     "@types/three": "^0.169.0",
     "@vercel/analytics": "^1.3.1",
@@ -23,10 +23,10 @@
     "gsap": "^3.12.5",
     "lenis": "^1.3.26",
     "lucide-react": "^0.411.0",
-    "next": "^14.2.35",
-    "next-themes": "^0.3.0",
-    "react": "^18",
-    "react-dom": "^18",
+    "next": "^16.4.6",
+    "next-themes": "^0.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-icon-cloud": "^4.1.4",
     "react-icons": "^5.2.1",
     "react-infinite-logo-slider": "^1.0.13",
@@ -39,14 +39,20 @@
   },
   "devDependencies": {
     "@types/node": "^20.19.43",
-    "@types/react": "^18.3.31",
-    "@types/react-dom": "^18.3.7",
-    "eslint": "^8",
-    "eslint-config-next": "^14.2.35",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
     "typescript": "5.5",
     "vitest": "^4.1.11"
+  },
+  "overrides": {
+    "react-infinite-logo-slider": {
+      "react": "$react",
+      "react-dom": "$react-dom"
+    }
   },
   "browserslist": [
     "chrome >= 90",

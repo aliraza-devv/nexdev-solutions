@@ -9,8 +9,13 @@ export const metadata: Metadata = {
   referrer: "no-referrer",
 };
 
-export default function Page({ searchParams }: { searchParams: { t?: string | string[] } }) {
-  const token = typeof searchParams.t === "string" ? searchParams.t : "";
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ t?: string | string[] }>;
+}) {
+  const { t } = await searchParams;
+  const token = typeof t === "string" ? t : "";
   return (
     <main className="flex min-h-screen items-center justify-center bg-white px-6">
       <div className="w-full max-w-md text-center">
