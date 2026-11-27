@@ -3,12 +3,14 @@
 Conversion experiments on nexdevsolutions.net. Newest first. Each entry says what
 changed, what we expect, and the one number that decides whether it worked.
 
-## 2026-11-13: Calculator section hidden
+## 2026-11-13: Calculator section hidden, no price in the FAQ
 
 - The "Conversion Impact Calculator" ("The Math") section is hidden on the home page, and
   its "The Math" link is removed from the navigation (desktop and mobile menu). The component,
   its math and its tests are kept. To bring it back, uncomment `<ConversionCalculator />` in
   `src/app/page.tsx` and the "The Math" entry in `src/app/_components/Navbar.tsx`.
+- The FAQ answer to "What does it cost?" no longer quotes prices. It now says the price
+  depends on the scope of the project, with a fixed quote after the audit call.
 - Effect on numbers: the two calculator CTAs (`calculator`, `calculator_sticky`) stop
   appearing. Judge the metric below with that in mind, since this changes the page during the
   same period.

@@ -79,7 +79,7 @@ export default function PrivacyPolicyContent() {
             className="text-zinc-500"
             style={{ fontFamily: secondaryFont }}
           >
-            Effective Date: August 2, 2026
+            Effective Date: November 7, 2026
           </p>
 
           <div className="mt-8">
