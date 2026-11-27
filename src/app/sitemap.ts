@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://nexdevsolutions.net";
+const BASE_URL = "https://www.nexdevsolutions.net";
 
 // The old root ("/") was retired once this site (formerly at /landing-page)
 // took over as the real homepage - see src/app/page.legacy.js for that
