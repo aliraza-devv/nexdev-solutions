@@ -24,6 +24,8 @@ changed, what we expect, and the one number that decides whether it worked.
   (`case-studies/_components/description.ts`).
 - `/`, `/case-studies`, `/contact` and `/book-call` have their own title, description,
   canonical and social tags (`src/lib/page-meta.ts`).
+- Those four pages have a 1200x630 share image (`public/og`). After changing a headline on
+  one, run `node scripts/og-images.mjs`.
 - Every page has one H1. `/book-call` gained a visible heading, "Book your free strategy
   call".
 - `/sync-method-3d` left the sitemap and redirects (301).

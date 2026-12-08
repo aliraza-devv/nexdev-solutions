@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { PAGE_META, pageMetadata } from "./page-meta";
 
@@ -12,6 +14,10 @@ describe("page metadata", () => {
   it("gives every page its own title and description", () => {
     expect(new Set(entries.map(([, m]) => m.title)).size).toBe(entries.length);
     expect(new Set(entries.map(([, m]) => m.description)).size).toBe(entries.length);
+  });
+
+  it.each(entries)("%s: has its share image on disk", (_path, meta) => {
+    expect(existsSync(path.resolve(__dirname, "../../public", `.${meta.image}`))).toBe(true);
   });
 
   it("points the canonical and share URL at the page itself", () => {
