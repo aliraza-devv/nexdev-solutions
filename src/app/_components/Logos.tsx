@@ -5,14 +5,14 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 
 const partners = [
-  { logo: "/assets/partner-1.png", name: "Reality Cheque", metric: "26X", label: "ROAS" },
-  { logo: "/assets/partner-2.png", name: "Partner logo", metric: "3.2%", label: "Conversion" },
-  { logo: "/assets/partner-3.png", name: "OutSouth Tech", metric: "+180%", label: "Growth" },
-  { logo: "/assets/partner-4.png", name: "Bamper", metric: "60 days", label: "Sold-out" },
-  { logo: "/assets/partner-5.png", name: "The Elemental Shop", metric: "+147%", label: "Leads" },
-  { logo: "/assets/partner-6.png", name: "Partner logo", metric: "+83%", label: "Growth" },
-  { logo: "/assets/partner-7.svg", name: "Clenvia", metric: "3.8%", label: "Store CVR" },
-  { logo: "/assets/partner-8.png", name: "Shevat Vitamins", metric: "4.1%", label: "Store CVR" },
+  { logo: "/assets/partner-1.png", alt: "Reality Cheque logo", metric: "26X", label: "ROAS" },
+  { logo: "/assets/partner-2.png", alt: "Client logo", metric: "3.2%", label: "Conversion" },
+  { logo: "/assets/partner-3.png", alt: "OutSouth Tech logo", metric: "+180%", label: "Growth" },
+  { logo: "/assets/partner-4.png", alt: "Bamper logo", metric: "60 days", label: "Sold-out" },
+  { logo: "/assets/partner-5.png", alt: "The Elemental Shop logo", metric: "+147%", label: "Leads" },
+  { logo: "/assets/partner-6.png", alt: "Client logo", metric: "+83%", label: "Growth" },
+  { logo: "/assets/partner-7.svg", alt: "Clenvia logo", metric: "3.8%", label: "Store CVR" },
+  { logo: "/assets/partner-8.png", alt: "Shevat Vitamins logo", metric: "4.1%", label: "Store CVR" },
 ];
 
 export default function LogosStrip() {
@@ -38,7 +38,7 @@ export default function LogosStrip() {
               <div className="relative aspect-square h-full bg-black overflow-hidden border-r border-white/[0.08]">
                 <Image
                   src={partner.logo}
-                  alt={partner.name}
+                  alt={i < partners.length ? partner.alt : ""}
                   fill
                   sizes="80px"
                   className="object-cover opacity-60 grayscale transition-all group-hover:opacity-100 group-hover:grayscale-0"

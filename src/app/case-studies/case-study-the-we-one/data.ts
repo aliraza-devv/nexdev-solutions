@@ -12,6 +12,10 @@ export const CASE_STUDY: CaseStudyData = {
     "/assets/case-studies/TheWeOne-hero-left.webp",
     "/assets/case-studies/TheWeOne-hero-right.webp",
   ],
+  heroAlts: [
+    "The We One landing page about growing profits in 120 days, on a laptop",
+    "The We One profit recovery page for Amazon and TikTok sellers, with a video, on a laptop",
+  ],
   meta: {
     year: "",
     timeline: "3 Weeks",
@@ -69,24 +73,28 @@ export const CASE_STUDY: CaseStudyData = {
       body: "One offer, one CTA. Copy built around the exact pain of The We One's ICP: growing sales, shrinking margins, 20 hours a week in Seller Central.",
       solves: 0,
       image: "/assets/case-studies/TheWeOne-approach-1.webp",
+      imageAlt: "The We One landing page with one offer on a laptop",
     },
     {
       title: "A Multi-Step Qualification Form",
       body: "Collects monthly revenue, primary pain, and readiness. Qualified leads ($10K and above, clear pain, real timeline) route to booking. Everyone else gets a warm exit.",
       solves: 1,
       image: "/assets/case-studies/TheWeOne-approach-2.webp",
+      imageAlt: "The We One multi-step qualification form on a laptop",
     },
     {
       title: "A Booking Page That Only Unlocks After Qualifying",
       body: "Only accessible after qualifying. Pre-frames the call, what to expect and what to prepare.",
       solves: 0,
       image: "/assets/case-studies/TheWeOne-approach-3.webp",
+      imageAlt: "The We One booking calendar page on a laptop",
     },
     {
       title: "A Post-Booking Page That Protects the Show Rate",
       body: "Confirms the slot, reinforces the value of showing up, reduces no-shows.",
       solves: 2,
       image: "/assets/case-studies/TheWeOne-approach-4.webp",
+      imageAlt: "The We One booking confirmation page with client videos on a laptop",
     },
   ],
   approachPlusLine:
@@ -100,6 +108,7 @@ export const CASE_STUDY: CaseStudyData = {
   },
   results: {
     chartImage: "/assets/case-studies/TheWeOne-results-chart.webp",
+    chartAlt: "The We One 4-Pillar Profit Recovery System section on a laptop",
   },
   cta: {
     primary: "Book Your Free Strategy Call",

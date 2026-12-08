@@ -409,7 +409,7 @@ export default function Testimonials() {
 
                   <Image
                     src="/assets/testimonial-icon.png"
-                    alt="quote icon"
+                    alt=""
                     width={48}
                     height={48}
                     className="w-12 h-12 mb-8 object-contain"

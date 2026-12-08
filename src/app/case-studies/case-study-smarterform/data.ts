@@ -13,6 +13,10 @@ export const CASE_STUDY: CaseStudyData = {
     "/assets/case-studies/Smarterform-hero-left.webp",
     "/assets/case-studies/Smarterform-hero-right.webp",
   ],
+  heroAlts: [
+    "Smarterform admin dashboard with client charts on a laptop",
+    "Smarterform form builder screen on a laptop",
+  ],
   meta: {
     year: "",
     timeline: "30-Day MVP, 90-Day Full Build",
@@ -72,18 +76,21 @@ export const CASE_STUDY: CaseStudyData = {
       body: "In 30 days we shipped an MVP that made the value impossible to miss: the problem it solves, who it's for, and how big it could get. Clear enough to walk an investor through, and it worked.",
       solves: 0,
       image: "/assets/case-studies/Smarterform-approach-1.webp",
+      imageAlt: "Two people using the Smarterform form builder on a monitor",
     },
     {
       title: "Complex Form-Building, Made Effortless",
       body: "The core is a drag-and-drop builder where an admin creates multi-step forms with complicated logic, no code required. We set up roles for admin reviewers, reviewers, and submitters so each person only sees what they need, plus a dashboard for stats and settings. Hard on the inside, simple on the surface.",
       solves: 1,
       image: "/assets/case-studies/Smarterform-approach-2.webp",
+      imageAlt: "Smarterform settings screen on a laptop",
     },
     {
       title: "Security Built Into the Foundation",
       body: "We built secure authentication and an encryption layer so sensitive data stays protected from end to end. Then it was put through penetration testing, and it held.",
       solves: 2,
       image: "/assets/case-studies/Smarterform-approach-3.webp",
+      imageAlt: "Smarterform dashboard on a laptop",
     },
   ],
   turningPoint: {
@@ -95,6 +102,7 @@ export const CASE_STUDY: CaseStudyData = {
   },
   results: {
     chartImage: "/assets/case-studies/Smarterform-results-chart.webp",
+    chartAlt: "Close view of the Smarterform dashboard with client totals and charts",
     stats: [
       { label: "Full web app launched in 90 days" },
       { label: "Passed penetration testing" },

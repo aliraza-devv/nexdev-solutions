@@ -30,6 +30,7 @@ interface CaseStudyCard {
   results: [CaseMetric, CaseMetric];
   href: string;
   image?: string;
+  imageAlt?: string;
 }
 
 const HEADING_HIGHLIGHT = "text-[#A89BFF]";
@@ -50,6 +51,7 @@ const cases: CaseStudyCard[] = [
     ],
     href: "/case-studies/case-study-reality-cheque",
     image: "/assets/case-studies/Reality-cheque-case-study.webp",
+    imageAlt: "Reality Cheque website on a laptop",
   },
   {
     brand: "Bamper",
@@ -65,6 +67,7 @@ const cases: CaseStudyCard[] = [
     ],
     href: "/case-studies/case-study-bamper",
     image: "/assets/case-studies/Bamper-case-study.webp",
+    imageAlt: "Bamper online store on a laptop beside a roll of Bamper toilet paper",
   },
   {
     brand: "Smarterform",
@@ -80,6 +83,7 @@ const cases: CaseStudyCard[] = [
     ],
     href: "/case-studies/case-study-smarterform",
     image: "/assets/case-studies/Smarterform-case-study.webp",
+    imageAlt: "Smarterform dashboard on a laptop",
   },
   {
     brand: "Reality Cheque",
@@ -96,6 +100,7 @@ const cases: CaseStudyCard[] = [
     ],
     href: "/case-studies/case-study-reality-cheque-funnel",
     image: "/assets/case-studies/RealityChequeDFY-case-study.webp",
+    imageAlt: "Reality Cheque funnel landing page on a laptop",
   },
 ];
 
@@ -143,13 +148,13 @@ function CaseMetrics({ results }: { results: [CaseMetric, CaseMetric] }) {
 // Kept exactly as it was before this port (per explicit request): a
 // plain full-bleed screenshot, or the original decorative placeholder
 // when a case study has no image yet. No laptop frame.
-function CaseMockup({ image, brand }: { image?: string; brand: string }) {
+function CaseMockup({ image, alt }: { image?: string; alt?: string }) {
   return (
     <div className="h-full w-full min-h-[300px] flex items-center justify-center relative overflow-hidden bg-white/[0.02]">
       {image ? (
         <Image
           src={image}
-          alt={brand}
+          alt={alt ?? ""}
           fill
           sizes="(min-width: 1024px) 800px, 100vw"
           className="object-cover"
@@ -232,7 +237,7 @@ function CaseCard({
             <CaseCardBody c={c} />
           </div>
           <div className={i % 2 === 1 ? "lg:order-1" : ""}>
-            <CaseMockup brand={c.brand} image={c.image} />
+            <CaseMockup alt={c.imageAlt} image={c.image} />
           </div>
         </Link>
       </motion.div>
@@ -254,7 +259,7 @@ function MobileCaseCard({ c, i }: { c: CaseStudyCard; i: number }) {
         className="group relative flex flex-col overflow-hidden rounded-[22px] border border-[rgba(245,245,245,0.09)] bg-[#14141A] transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(168,155,255,0.38)] hover:shadow-[0_30px_60px_-25px_rgba(92,69,253,0.35)]"
       >
         <CaseCardBody c={c} />
-        <CaseMockup brand={c.brand} image={c.image} />
+        <CaseMockup alt={c.imageAlt} image={c.image} />
       </Link>
     </motion.div>
   );

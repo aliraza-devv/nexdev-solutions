@@ -14,6 +14,10 @@ export const CASE_STUDY: CaseStudyData = {
     "/assets/case-studies/TheScaleupLab-hero-left.webp",
     "/assets/case-studies/TheScaleupLab-hero-right.webp",
   ],
+  heroAlts: [
+    "The Scaleup Lab offer page about fully funded product launches, on a laptop",
+    "The Scaleup Lab 60 day launch plan section on a laptop",
+  ],
   meta: {
     year: "",
     timeline: "2 Weeks",
@@ -72,24 +76,28 @@ export const CASE_STUDY: CaseStudyData = {
       body: "Built on Webflow. One offer, one audience. The hero promises the specific outcome: fully funded within 24 hours. A VSL builds trust, and social proof answers objections in sequence: $6M raised for scale, 35 to 45% conversion rate for system proof, video testimonials from named founders for credibility. The case study section shows campaigns with exact numbers, and the 60 Days to a Fully Funded Launch framework gives founders a clear picture of the engagement before they apply.",
       solves: 1,
       image: "/assets/case-studies/TheScaleupLab-approach-1.webp",
+      imageAlt: "The Scaleup Lab offer page on a laptop",
     },
     {
       title: "A Qualification Page Before the Calendar Loads",
       body: "Collects product stage, timeline, and context before the calendar loads. Filters out idea-stage founders and budget shoppers so only launch-ready founders reach the calendar.",
       solves: 2,
       image: "/assets/case-studies/TheScaleupLab-approach-2.webp",
+      imageAlt: "The Scaleup Lab scheduling page with a booking calendar on a laptop",
     },
     {
       title: "A Thank You Page That Pre-Frames the Call",
       body: "Sets expectations for the strategy call and tells the founder exactly what to prepare, so every call starts on the business, not the logistics.",
       solves: 0,
       image: "/assets/case-studies/TheScaleupLab-approach-3.webp",
+      imageAlt: "The Scaleup Lab thank you page after a request is sent, on a laptop",
     },
     {
       title: "A Post-Booking Page That Protects the Show Rate",
       body: "Reinforces the value of the call and reminds the founder what they will walk away with, reducing no-shows on booked strategy calls.",
       solves: 0,
       image: "/assets/case-studies/TheScaleupLab-approach-4.webp",
+      imageAlt: "The Scaleup Lab qualification form on a laptop",
     },
   ],
   approachPlusLine: "Built on Webflow, from brief to live in 2 weeks.",
@@ -102,6 +110,7 @@ export const CASE_STUDY: CaseStudyData = {
   },
   results: {
     chartImage: "/assets/case-studies/TheScaleupLab-results-chart.webp",
+    chartAlt: "The Scaleup Lab crowdfunding case study section on a laptop",
   },
   cta: {
     primary: "Book Your Free Strategy Call",

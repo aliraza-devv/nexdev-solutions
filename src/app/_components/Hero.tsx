@@ -22,6 +22,21 @@ const column2Images = [
   "/mockups/10.png",
 ];
 
+// What each mockup shows. The scrolling strips repeat every picture, so only
+// the first copy is described.
+const MOCKUP_ALTS: Record<string, string> = {
+  "/mockups/01.png": "Invomize website: Amazon growth agency home page",
+  "/mockups/02.png": "Innvente website: MVP development offer page",
+  "/mockups/03.png": "Siznam website: design and development studio home page",
+  "/mockups/04.png": "Quickgen website: hardware product engineering home page",
+  "/mockups/05.png": "Profits Hunted website: Amazon profit agency home page",
+  "/mockups/06.png": "Sellerexa website: Amazon advertising landing page",
+  "/mockups/07.png": "The Scaleup Lab website: product launch funding page",
+  "/mockups/08.png": "Hawnotch website: book launch agency landing page",
+  "/mockups/09.png": "Bamper website: bamboo toilet paper store home page",
+  "/mockups/10.png": "Website for an Amazon account management agency",
+};
+
 const MockupColumn = ({
   images,
   speed = 20,
@@ -51,7 +66,7 @@ const MockupColumn = ({
           >
             <Image
               src={src}
-              alt={`Mockup ${i}`}
+              alt={i < images.length ? MOCKUP_ALTS[src] : ""}
               fill
               className="object-cover"
               // Not `priority`: phones hide these columns, and a preload would
@@ -94,7 +109,7 @@ const MockupRow = ({
           >
             <Image
               src={src}
-              alt={`Mockup ${i}`}
+              alt={i < images.length ? MOCKUP_ALTS[src] : ""}
               fill
               className="object-cover"
               // Matches the card widths above, so phones fetch small files.

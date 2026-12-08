@@ -18,6 +18,10 @@ export const CASE_STUDY: CaseStudyData = {
     "/assets/case-studies/ShevatVitamins-hero-left.webp",
     "/assets/case-studies/ShevatVitamins-hero-right.webp",
   ],
+  heroAlts: [
+    "Shevat Vitamins store section, Shop the Look, on a laptop",
+    "A person with a puppy browsing the Shevat Vitamins store on a laptop",
+  ],
   meta: {
     year: "",
     timeline: "",
@@ -73,30 +77,35 @@ export const CASE_STUDY: CaseStudyData = {
       body: "Vet formulation and safety credentials showed up right where a skeptical first-time pet owner would look for them, not buried on a separate page.",
       solves: 0,
       image: "/assets/case-studies/ShevatVitamins-approach-1.webp",
+      imageAlt: "Shevat Vitamins trust section, Built on Research, Not Trends, on a laptop",
     },
     {
       title: "Pet-First Category Architecture",
       body: "Each of the five animal categories got its own clear path through the store, so a dog owner never had to wade through products meant for a cat or bird.",
       solves: 1,
       image: "/assets/case-studies/ShevatVitamins-approach-2.webp",
+      imageAlt: "Shevat Vitamins shop menu organised by pet and need, on a laptop",
     },
     {
       title: "Conversion-Focused Product Pages",
       body: "Every product page answered the obvious doubts before they came up, built and tested specifically to lift add-to-cart.",
       solves: 2,
       image: "/assets/case-studies/ShevatVitamins-approach-3.webp",
+      imageAlt: "Shevat Vitamins product page for dog soft chews on a laptop",
     },
     {
       title: "Frictionless Checkout",
       body: "Checkout matched the brand and removed every extra step, so nothing felt like a generic template bolted on at the end.",
       solves: 2,
       image: "/assets/case-studies/ShevatVitamins-approach-4.webp",
+      imageAlt: "Shevat Vitamins checkout page on a laptop",
     },
     {
       title: "Launch Offer Mechanics",
       body: "The first-purchase offer was built to convert new visitors immediately while still encouraging the multi-item, cross-category orders the catalog was built for.",
       solves: 2,
       image: "/assets/case-studies/ShevatVitamins-approach-5.webp",
+      imageAlt: "Shevat Vitamins products collection page on a laptop",
     },
   ],
   turningPoint: {
@@ -110,6 +119,7 @@ export const CASE_STUDY: CaseStudyData = {
   },
   results: {
     chartImage: "/assets/case-studies/ShevatVitamins-results-chart.webp",
+    chartAlt: "Shevat Vitamins pet health section with a before and after slider, on a laptop",
   },
   cta: {
     primary: "Book Your Free Strategy Call",

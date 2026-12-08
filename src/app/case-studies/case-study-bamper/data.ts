@@ -12,6 +12,10 @@ export const CASE_STUDY: CaseStudyData = {
     "/assets/case-studies/Bamper-hero-left.webp",
     "/assets/case-studies/Bamper-hero-right.webp",
   ],
+  heroAlts: [
+    "Bamper home page on a desktop screen: Soft on you, gentle on the planet",
+    "Bamper brand story page, Why We Started Bamper, on a laptop",
+  ],
   meta: {
     year: "",
     timeline: "5 Weeks",
@@ -76,18 +80,21 @@ export const CASE_STUDY: CaseStudyData = {
       body: 'We gave Bamper a real story, not a generic "who we are" block. It\'s the page a skeptical first-time visitor reads before they trust anything else on the site.',
       solves: 0,
       image: "/assets/case-studies/Bamper-approach-1.webp",
+      imageAlt: "Bamper About page with the founder story on a laptop",
     },
     {
       title: "A High-Converting, Objection-Killing Product Page",
       body: "Every likely doubt got answered before the visitor could ask it. Real video reviews from actual customers sat right where the hesitation would happen, so trust showed up exactly when it was needed.",
       solves: 1,
       image: "/assets/case-studies/Bamper-approach-2.webp",
+      imageAlt: "Bamper customer photo section, Loved by Thousands, on a laptop",
     },
     {
       title: "A Seamless, Branded Checkout",
       body: "We built checkout to remove friction and reinforce trust at the exact moment people talk themselves out of buying. Every screen matched the brand, so nothing felt like a generic Shopify template bolted on at the end.",
       solves: 2,
       image: "/assets/case-studies/Bamper-approach-3.webp",
+      imageAlt: "Bamper bamboo toilet paper product page on a laptop",
     },
   ],
   turningPoint: {
@@ -99,6 +106,7 @@ export const CASE_STUDY: CaseStudyData = {
   },
   results: {
     chartImage: "/assets/case-studies/Bamper-results-chart.webp",
+    chartAlt: "Bamper home page on a laptop standing on a green chair",
   },
   cta: {
     primary: "Book Your Free Strategy Call",

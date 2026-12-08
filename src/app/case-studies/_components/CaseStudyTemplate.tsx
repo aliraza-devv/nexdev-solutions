@@ -391,10 +391,7 @@ function Hero({ data }: { data: CaseStudyData }) {
       <Reveal delay={0.3} className="mx-auto mt-12 max-w-[1400px]">
         <ImagePair
           images={data.heroImages}
-          alts={[
-            `${data.client} website screenshot`,
-            `${data.client} website screenshot, alternate view`,
-          ]}
+          alts={data.heroAlts}
           aspect="aspect-[4/3]"
           rounded="rounded-[24px]"
         />
@@ -526,7 +523,7 @@ function ApproachRow({
         <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-zinc-600">{item.body}</p>
       </div>
       <div className={reversed ? "lg:order-1" : ""}>
-        <ImagePlaceholder label={item.image} alt={`${item.title} screenshot`} aspect="aspect-[4/3]" />
+        <ImagePlaceholder label={item.image} alt={item.imageAlt} aspect="aspect-[4/3]" />
       </div>
     </Reveal>
   );
@@ -766,7 +763,7 @@ function ResultsAtLaunch({ data }: { data: CaseStudyData }) {
         <Reveal delay={0.2} className="mt-6">
           <ImagePlaceholder
             label={data.results.chartImage}
-            alt={`${data.client} results chart`}
+            alt={data.results.chartAlt}
             aspect={data.results.chartImage.startsWith("PLACEHOLDER:") ? "aspect-[16/7]" : "aspect-[4/3]"}
             rounded="rounded-[24px]"
             sizes="(min-width: 1400px) 1400px, 100vw"

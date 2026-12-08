@@ -18,6 +18,10 @@ export const CASE_STUDY: CaseStudyData = {
     "/assets/case-studies/Clenvia-hero-left.webp",
     "/assets/case-studies/Clenvia-hero-right.webp",
   ],
+  heroAlts: [
+    "Clenvia store home page with a launch sale countdown on a laptop",
+    "Clenvia featured product section on a laptop",
+  ],
   meta: {
     year: "",
     timeline: "",
@@ -73,30 +77,35 @@ export const CASE_STUDY: CaseStudyData = {
       body: "Certifications and manufacturing credibility showed up right where a skeptical first-time visitor would look for them, not buried on a separate page.",
       solves: 0,
       image: "/assets/case-studies/Clenvia-approach-1.webp",
+      imageAlt: "Clenvia products page showing supplements and skincare on a laptop",
     },
     {
       title: "Category Architecture That Matches How People Shop",
       body: "Health, skincare, and pet care each got their own clear path through the store, so a visitor never had to wade through products meant for someone else.",
       solves: 1,
       image: "/assets/case-studies/Clenvia-approach-2.webp",
+      imageAlt: "Clenvia healthcare category page on a laptop",
     },
     {
       title: "Conversion-Focused Product Pages",
       body: "Every product page answered the obvious doubts before they came up, built and tested specifically to lift add-to-cart.",
       solves: 2,
       image: "/assets/case-studies/Clenvia-approach-3.webp",
+      imageAlt: "Clenvia skincare product page on a laptop",
     },
     {
       title: "Frictionless Checkout",
       body: "Checkout matched the brand and removed every extra step, so nothing felt like a generic template bolted on at the end.",
       solves: 2,
       image: "/assets/case-studies/Clenvia-approach-4.webp",
+      imageAlt: "Clenvia checkout page with express payment buttons on a laptop",
     },
     {
       title: "Launch Offer Mechanics",
       body: "The first-purchase offer was built to convert new visitors immediately while still encouraging the repeat and cross-category purchases the catalog was built for.",
       solves: 2,
       image: "/assets/case-studies/Clenvia-approach-5.webp",
+      imageAlt: "Clenvia home page with a launch sale countdown on a laptop",
     },
   ],
   turningPoint: {
@@ -110,6 +119,7 @@ export const CASE_STUDY: CaseStudyData = {
   },
   results: {
     chartImage: "/assets/case-studies/Clenvia-results-chart.webp",
+    chartAlt: "Clenvia shopping cart page on a laptop",
   },
   cta: {
     primary: "Book Your Free Strategy Call",

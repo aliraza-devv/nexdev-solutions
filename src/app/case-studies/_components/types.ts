@@ -9,6 +9,8 @@ export interface ApproachModule {
   // Optional - omit it and the pill just doesn't render.
   microResult?: string;
   image: string;
+  // Says what the picture shows, for screen readers and search engines.
+  imageAlt: string;
   // Index into challenge.problems - which challenge card this fix solves.
   solves: number;
 }
@@ -54,6 +56,7 @@ export interface CaseStudyData {
   // keep the default ("Free 30-min call. No pitch, just clarity.").
   heroCtaMicrocopy?: string;
   heroImages: [string, string];
+  heroAlts: [string, string];
   meta: {
     // Leave timeline (or year) as "" to render an obvious "add this later"
     // placeholder in the meta bar instead of a blank/missing value.
@@ -102,6 +105,7 @@ export interface CaseStudyData {
     // omit if the copy doesn't have one.
     intro?: string;
     chartImage: string;
+    chartAlt: string;
     // `value` is optional so a stat can be a qualitative statement with no
     // number (e.g. "Now the biggest agency-owner community in Pakistan") -
     // renders as a bold statement in place of the number when omitted. Omit

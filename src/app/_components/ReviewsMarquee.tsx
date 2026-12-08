@@ -5,15 +5,15 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 
 const reviews = [
-  { src: "/assets/Reviews/r-0.PNG", width: 679, height: 204 },
-  { src: "/assets/Reviews/r-1.PNG", width: 684, height: 307 },
-  { src: "/assets/Reviews/r-2.PNG", width: 682, height: 211 },
-  { src: "/assets/Reviews/r-3.PNG", width: 793, height: 143 },
-  { src: "/assets/Reviews/r-4.PNG", width: 789, height: 316 },
-  { src: "/assets/Reviews/r-5.PNG", width: 684, height: 182 },
-  { src: "/assets/Reviews/r-6.PNG", width: 801, height: 408 },
-  { src: "/assets/Reviews/r-7.PNG", width: 801, height: 268 },
-  { src: "/assets/Reviews/cc.PNG", width: 508, height: 371 },
+  { src: "/assets/Reviews/r-0.PNG", width: 679, height: 204, alt: "5-star Google review: the website is modern, easy to navigate and shows off the brand" },
+  { src: "/assets/Reviews/r-1.PNG", width: 684, height: 307, alt: "5-star Google review praising the team's creativity, communication and attention to detail" },
+  { src: "/assets/Reviews/r-2.PNG", width: 682, height: 211, alt: "5-star Google review: easy to work with, clear communication and a website that works well" },
+  { src: "/assets/Reviews/r-3.PNG", width: 793, height: 143, alt: "LinkedIn recommendation for web and software development work" },
+  { src: "/assets/Reviews/r-4.PNG", width: 789, height: 316, alt: "LinkedIn recommendation praising technical skill, communication and meeting deadlines" },
+  { src: "/assets/Reviews/r-5.PNG", width: 684, height: 182, alt: "5-star Google review: a website even better than the client hoped for" },
+  { src: "/assets/Reviews/r-6.PNG", width: 801, height: 408, alt: "5-star Upwork review for a React and Next.js landing page with user sign-in" },
+  { src: "/assets/Reviews/r-7.PNG", width: 801, height: 268, alt: "5-star Upwork review for a Shopify store and a WordPress blog" },
+  { src: "/assets/Reviews/cc.PNG", width: 508, height: 371, alt: "5.0 star client review: very professional and provided value for money" },
 ];
 
 export default function ReviewsMarquee() {
@@ -73,7 +73,7 @@ export default function ReviewsMarquee() {
               >
                 <Image
                   src={r.src}
-                  alt="Client review"
+                  alt={groupIdx === 0 ? r.alt : ""}
                   width={r.width}
                   height={r.height}
                   className="h-full w-auto object-cover"

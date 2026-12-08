@@ -21,6 +21,7 @@ interface CaseStudy {
   // homepage Results section already uses. Cards without one keep the
   // decorative placeholder rather than showing a fabricated photo.
   image?: string;
+  imageAlt?: string;
   // Temporary: copy on these case studies is being revised. The card
   // renders disabled with a "Coming Soon" badge instead of a link, and
   // the detail page itself redirects back here - see that page's own
@@ -42,6 +43,7 @@ const caseStudies: CaseStudy[] = [
     ],
     href: '/case-studies/case-study-bamper',
     image: '/assets/case-studies/Bamper-case-study.webp',
+    imageAlt: 'Bamper online store on a laptop beside a roll of Bamper toilet paper',
   },
   {
     client: 'Reality Cheque',
@@ -54,6 +56,7 @@ const caseStudies: CaseStudy[] = [
     ],
     href: '/case-studies/case-study-reality-cheque',
     image: '/assets/case-studies/Reality-cheque-case-study.webp',
+    imageAlt: 'Reality Cheque website on a laptop',
   },
   {
     client: 'Reality Cheque',
@@ -66,6 +69,7 @@ const caseStudies: CaseStudy[] = [
     ],
     href: '/case-studies/case-study-reality-cheque-funnel',
     image: '/assets/case-studies/RealityChequeDFY-case-study.webp',
+    imageAlt: 'Reality Cheque funnel landing page on a laptop',
   },
   {
     client: 'Smarterform',
@@ -78,6 +82,7 @@ const caseStudies: CaseStudy[] = [
     ],
     href: '/case-studies/case-study-smarterform',
     image: '/assets/case-studies/Smarterform-case-study.webp',
+    imageAlt: 'Smarterform dashboard on a laptop',
   },
   {
     client: 'The HDDs',
@@ -90,6 +95,7 @@ const caseStudies: CaseStudy[] = [
     ],
     href: '/case-studies/case-study-thehdds',
     image: '/assets/case-studies/TheHDDs-case-study.webp',
+    imageAlt: 'The HDDs online store on a laptop',
   },
   {
     client: 'The We One',
@@ -101,6 +107,7 @@ const caseStudies: CaseStudy[] = [
     ],
     href: '/case-studies/case-study-the-we-one',
     image: '/assets/case-studies/TheWeOne-approach-1.webp',
+    imageAlt: 'The We One landing page on a laptop',
   },
   {
     client: 'Innvente',
@@ -113,6 +120,7 @@ const caseStudies: CaseStudy[] = [
     ],
     href: '/case-studies/case-study-innvente',
     image: '/assets/case-studies/Innvente-approach-1.webp',
+    imageAlt: 'Innvente landing page on a laptop',
   },
   {
     client: 'The Scaleup Lab',
@@ -124,6 +132,7 @@ const caseStudies: CaseStudy[] = [
     ],
     href: '/case-studies/case-study-the-scaleup-lab',
     image: '/assets/case-studies/TheScaleupLab-approach-1.webp',
+    imageAlt: 'The Scaleup Lab offer page on a laptop',
   },
   {
     client: 'Clenvia',
@@ -136,6 +145,7 @@ const caseStudies: CaseStudy[] = [
     ],
     href: '/case-studies/case-study-clenvia',
     image: '/assets/case-studies/Clenvia-hero-left.webp',
+    imageAlt: 'Clenvia store home page on a laptop',
   },
   {
     client: 'Shevat Vitamins',
@@ -148,6 +158,7 @@ const caseStudies: CaseStudy[] = [
     ],
     href: '/case-studies/case-study-shevat-vitamins',
     image: '/assets/case-studies/ShevatVitamins-hero-left.webp',
+    imageAlt: 'Shevat Vitamins online store on a laptop',
   },
 ];
 
@@ -178,7 +189,7 @@ function CaseStudyCard({ cs, first = false }: { cs: CaseStudy; first?: boolean }
         {cs.image ? (
           <Image
             src={cs.image}
-            alt={cs.client}
+            alt={cs.imageAlt ?? cs.client}
             fill
             sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
             loading={first ? 'eager' : 'lazy'}

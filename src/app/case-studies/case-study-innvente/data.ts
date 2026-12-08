@@ -13,6 +13,10 @@ export const CASE_STUDY: CaseStudyData = {
     "/assets/case-studies/Innvente-hero-left.webp",
     "/assets/case-studies/Innvente-hero-right.webp",
   ],
+  heroAlts: [
+    "Innvente landing page offering an investor-ready MVP in 21 days, on a laptop",
+    "Innvente page section, Why Venture-Backed Founders Choose Innvente, on a laptop",
+  ],
   meta: {
     year: "",
     timeline: "2 Weeks",
@@ -77,18 +81,21 @@ export const CASE_STUDY: CaseStudyData = {
       body: "Next.js, one offer, one CTA. Copy speaks to the funded founder's pain: 6-month timelines, junior devs, code that breaks at scale. Case studies with real exits and a trust bar naming Y Combinator, BBC Studios, Microsoft.",
       solves: 0,
       image: "/assets/case-studies/Innvente-approach-1.webp",
+      imageAlt: "Innvente offer landing page on a laptop",
     },
     {
       title: "A Qualification Page Before the Calendar Loads",
       body: "Collects project details, timeline, and funding stage before the calendar loads. Screens out enquiries not ready for a $20K+ engagement and lets Innvente prepare for every call.",
       solves: 1,
       image: "/assets/case-studies/Innvente-approach-2.webp",
+      imageAlt: "Innvente discovery call qualification form on a laptop",
     },
     {
       title: "A Thank You Page That Pre-Frames the Call",
       body: "Post-booking confirmation that pre-frames the call, reduces no-shows by reinforcing what the founder will walk away with.",
       solves: 2,
       image: "/assets/case-studies/Innvente-approach-3.webp",
+      imageAlt: "Innvente scheduling page with a booking calendar on a laptop",
     },
   ],
   approachPlusLine:
@@ -102,6 +109,7 @@ export const CASE_STUDY: CaseStudyData = {
   },
   results: {
     chartImage: "/assets/case-studies/Innvente-results-chart.webp",
+    chartAlt: "Innvente page section showing MVPs they have launched, on a laptop",
   },
   cta: {
     primary: "Book Your Free Strategy Call",

@@ -14,6 +14,10 @@ export const CASE_STUDY: CaseStudyData = {
     "/assets/case-studies/RealityChequeDFY-hero-left.webp",
     "/assets/case-studies/RealityChequeDFY-hero-right.webp",
   ],
+  heroAlts: [
+    "Sections of the Reality Cheque done-for-you landing page",
+    "Qualifying section of the funnel, Is This for Me, on a laptop",
+  ],
   meta: {
     year: "",
     timeline: "3 Weeks",
@@ -74,18 +78,21 @@ export const CASE_STUDY: CaseStudyData = {
       body: "The landing page was built on the SYNC Method. A VSL does the heavy selling, the copy makes the service clear, and real case studies and testimonials carry the trust. CTAs were placed around how people actually read the page.",
       solves: 1,
       image: "/assets/case-studies/RealityChequeDFY-approach-1.webp",
+      imageAlt: "Funnel landing page with a sales video on a laptop",
     },
     {
       title: "A Distraction-Free Qualifying Funnel",
       body: "After the landing page, the flow does the filtering. A stripped-back form page qualifies each lead, then sends them to book a call. A confirmation page follows, stacked with more proof to protect the show-up rate.",
       solves: 2,
       image: "/assets/case-studies/RealityChequeDFY-approach-2.webp",
+      imageAlt: "Page listing which service businesses the offer is for, on a laptop",
     },
     {
       title: "Tracking Wired In From Day One",
       body: "We set up Microsoft Clarity and the Meta pixel across the site and connected every page to GoHighLevel. No guessing. They could see where leads came from and where to tighten the funnel.",
       solves: 0,
       image: "/assets/case-studies/RealityChequeDFY-approach-3.webp",
+      imageAlt: "Return on investment calculator form on a laptop",
     },
   ],
   turningPoint: {
@@ -97,6 +104,7 @@ export const CASE_STUDY: CaseStudyData = {
   },
   results: {
     chartImage: "/assets/case-studies/RealityChequeDFY-results-chart.webp",
+    chartAlt: "Reality Cheque funnel landing page on a laptop: more revenue in 60 days",
     stats: [
       {
         label: "Scaled to $1M in revenue",

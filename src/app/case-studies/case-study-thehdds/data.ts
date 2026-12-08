@@ -12,6 +12,10 @@ export const CASE_STUDY: CaseStudyData = {
     "/assets/case-studies/TheHDDs-hero-left.webp",
     "/assets/case-studies/TheHDDs-hero-right.webp",
   ],
+  heroAlts: [
+    "The HDDs store home page for hard drives, SSDs and RAM on a laptop",
+    "The HDDs top product picks on a tablet",
+  ],
   meta: {
     year: "",
     timeline: "5 Weeks",
@@ -76,18 +80,21 @@ export const CASE_STUDY: CaseStudyData = {
       body: "We designed the whole store around the brand so it felt established from day one, not like a new arrival. Conversion-focused copy, written to rank in search too, carried the message across every page.",
       solves: 0,
       image: "/assets/case-studies/TheHDDs-approach-1.webp",
+      imageAlt: "The HDDs product row, Top Picks for You, on a laptop",
     },
     {
       title: "A Product Page That Kills the Doubt",
       body: "The product pages were built to answer the reliability question head on, state the real value clearly, and remove the hesitation that comes with buying refurbished. Trust where the buyer needs it, right when they need it.",
       solves: 1,
       image: "/assets/case-studies/TheHDDs-approach-2.webp",
+      imageAlt: "The HDDs product listing page with categories on a tablet",
     },
     {
       title: "Seamless Checkout Plus a Wholesale Path",
       body: "We built a checkout that removes friction and makes buying the obvious choice, and added a clean wholesale purchase form so bulk buyers get their own smooth path without complicating the main store.",
       solves: 2,
       image: "/assets/case-studies/TheHDDs-approach-3.webp",
+      imageAlt: "The HDDs top drive picks with add to cart buttons on a laptop",
     },
   ],
   turningPoint: {
@@ -99,6 +106,7 @@ export const CASE_STUDY: CaseStudyData = {
   },
   results: {
     chartImage: "/assets/case-studies/TheHDDs-results-chart.webp",
+    chartAlt: "Hands holding a laptop showing The HDDs home page",
   },
   cta: {
     primary: "Book Your Free Strategy Call",

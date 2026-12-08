@@ -13,6 +13,10 @@ export const CASE_STUDY: CaseStudyData = {
     "/assets/case-studies/Reality-cheque-hero-left.webp",
     "/assets/case-studies/Reality-cheque-hero-right.webp",
   ],
+  heroAlts: [
+    "Full-length screenshots of the new Reality Cheque website",
+    "Reality Cheque home page on a tablet",
+  ],
   meta: {
     year: "",
     timeline: "4 Weeks",
@@ -74,18 +78,21 @@ export const CASE_STUDY: CaseStudyData = {
       body: "We rebuilt the landing page around trust and authority. Clean, credible, clearly premium. Then we backed it with proof: real video and screenshot testimonials from members. The first design got approved on the spot, and we kept going.",
       solves: 0,
       image: "/assets/case-studies/Reality-cheque-approach-1.webp",
+      imageAlt: "Reality Cheque landing page on a laptop and a phone, with learner, rating and ROAS badges",
     },
     {
       title: "Dedicated Course Page + VSL",
       body: "This was the centerpiece. A page that actually sells the courses and what they change for you, anchored by a VSL that lets Saddam pitch the community at scale, the way he would one on one.",
       solves: 1,
       image: "/assets/case-studies/Reality-cheque-approach-2.webp",
+      imageAlt: "Reality Cheque courses overview page on a laptop",
     },
     {
       title: "Clean Checkout Flow",
       body: "We rebuilt checkout so picking a plan and paying takes seconds instead of second-guessing.",
       solves: 2,
       image: "/assets/case-studies/Reality-cheque-approach-3.webp",
+      imageAlt: "Reality Cheque pricing plans page on a laptop",
     },
   ],
   turningPoint: {
@@ -97,6 +104,7 @@ export const CASE_STUDY: CaseStudyData = {
   },
   results: {
     chartImage: "/assets/case-studies/Reality-cheque-results-chart.webp",
+    chartAlt: "Reality Cheque home page on a laptop: Your skills, your time, your Reality Cheque",
     stats: [
       {
         value: "7.1K+",
