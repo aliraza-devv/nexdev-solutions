@@ -3,6 +3,30 @@
 Conversion experiments on nexdevsolutions.net. Newest first. Each entry says what
 changed, what we expect, and the one number that decides whether it worked.
 
+## 2026-12-08: Pages search engines can read without JavaScript
+
+- Why: the page HTML showed several stats as 0, case study descriptions had no numbers, the
+  main pages shared one title and had no canonical tag, two pages had no main heading, and
+  FAQ answers and client quotes only existed after a click.
+- Every animated stat is in the HTML with its final value. It still counts up on screen.
+- The Reality Cheque conversion lift reads 54% everywhere (it was 51.12% in two places).
+- Case study descriptions are built from their own numbers, under 155 characters
+  (`case-studies/_components/description.ts`).
+- `/`, `/case-studies`, `/contact`, `/book-call` and `/sync-method` have their own title,
+  description, canonical and social tags (`src/lib/page-meta.ts`).
+- Every page has one H1. `/book-call` gained a visible heading, "Book your free strategy
+  call". The SYNC Method's Y layer is now "Narrative Design".
+- `/sync-method-3d` redirects (301) to `/sync-method` and left the sitemap.
+- Sitemap dates are each page's last change. After editing a page, run
+  `node scripts/page-dates.mjs`; `npm test` fails if a date is out of date.
+- Meaningful images have descriptive alt text. Each case study keeps its own in `data.ts`.
+- FAQ answers, problem descriptions and client quotes stay in the HTML. They look the same.
+- On the home page, "0.0% Leads" in one graphic now reads "No leads".
+- Not changed: tracking, consent, Tag Manager and the calendar embed.
+- Hypothesis: pages that crawlers can read in full get shown more often in search.
+- Metric: sessions from organic search in GA4, 28 days after release against the 28 days
+  before.
+
 ## 2026-12-08: Faster pages on phones
 
 - Why: a speed test of all 20 pages found the servers and desktop fast, but several pages
