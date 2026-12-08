@@ -1,7 +1,8 @@
-'use client';
-
+import { pageMetadata } from '@/lib/page-meta';
 import Navbar from '../_components/Navbar';
 import FinalCTA from '../_components/FinalCTA';
+
+export const metadata = pageMetadata('/contact');
 
 export default function ContactPage() {
   return (

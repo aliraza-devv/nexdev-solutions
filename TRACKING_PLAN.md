@@ -44,7 +44,7 @@ moments are:
 | `lead_type` | `form_name` | Fires when | Source |
 |---|---|---|---|
 | `nurture` | `review_request` | A visitor submits the "quick website review by email" box under the calendar and `/api/lead` returns OK | `src/app/book-call/ReviewRequest.tsx` |
-| `booked_call` | `book_call` | Cal.com reports `bookingSuccessfulV2` or the older `bookingSuccessful` (whichever arrives first; a guard handles it once) | `src/app/book-call/page.tsx`, the Cal callback, just before the redirect to `/book-call/confirmed` |
+| `booked_call` | `book_call` | Cal.com reports `bookingSuccessfulV2` or the older `bookingSuccessful` (whichever arrives first; a guard handles it once) | `src/app/book-call/BookCall.tsx`, the Cal callback, just before the redirect to `/book-call/confirmed` |
 
 Both go through `src/lib/track.ts`, which dispatches a `nexdev:generate_lead` window event
 that `tracking.js` turns into the push. A failed request never reaches that call.

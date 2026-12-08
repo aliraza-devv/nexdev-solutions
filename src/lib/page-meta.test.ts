@@ -1,0 +1,22 @@
+import { describe, expect, it } from "vitest";
+import { PAGE_META, pageMetadata } from "./page-meta";
+
+const entries = Object.entries(PAGE_META);
+
+describe("page metadata", () => {
+  it.each(entries)("%s: title under 60 characters, description at most 155", (_path, meta) => {
+    expect(meta.title.length).toBeLessThan(60);
+    expect(meta.description.length).toBeLessThanOrEqual(155);
+  });
+
+  it("gives every page its own title and description", () => {
+    expect(new Set(entries.map(([, m]) => m.title)).size).toBe(entries.length);
+    expect(new Set(entries.map(([, m]) => m.description)).size).toBe(entries.length);
+  });
+
+  it("points the canonical and share URL at the page itself", () => {
+    const meta = pageMetadata("/contact");
+    expect(meta.alternates?.canonical).toBe("/contact");
+    expect(meta.openGraph?.url).toBe("/contact");
+  });
+});

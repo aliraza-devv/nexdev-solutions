@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-meta";
 import Navbar from "./_components/Navbar";
 import Hero from "./_components/Hero";
 import LogosStrip from "./_components/Logos";
@@ -20,6 +21,8 @@ import FinalCTA from "./_components/FinalCTA";
 // in the address, so menu links, scrolling and animations behave as before. It is
 // a string inside a div so it runs while the page is read and never re-runs.
 const DRAW_TOP_FIRST = `<script>(function(){if(location.hash)return;var s=document.createElement("style");s.textContent=".below-fold{content-visibility:hidden;contain-intrinsic-size:auto 12000px}";document.head.appendChild(s);function show(){s.remove()}requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(show,0)})});setTimeout(show,5000)})()</script>`;
+
+export const metadata = pageMetadata("/");
 
 export default function Home() {
   return (
