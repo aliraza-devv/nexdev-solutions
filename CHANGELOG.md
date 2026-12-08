@@ -3,6 +3,30 @@
 Conversion experiments on nexdevsolutions.net. Newest first. Each entry says what
 changed, what we expect, and the one number that decides whether it worked.
 
+## 2026-12-08: Faster pages on phones
+
+- Why: a speed test of all 20 pages found the servers and desktop fast, but several pages
+  took more than 3 seconds on a phone. The headlines on the case study pages, the case
+  study list and the thank-you page were invisible until JavaScript had run.
+- Headlines and the top bar are in the page from the start. The intro is now a small CSS
+  slide that never hides anything (`.rise-in` and `.drop-in` in `globals.css`). On the case
+  study list, cards still fade in after a filter click, but not on first load.
+- `/book-call` connects to Cal.com and fetches its embed script earlier, and reserves the
+  calendar's height, so the page no longer jumps when the calendar appears. The embed code
+  itself is unchanged.
+- The home page no longer preloads mockup images that the visitor's screen size hides. The
+  testimonial video posters load when that section gets close, and the footer logo is no
+  longer preloaded.
+- The home page draws its first screen before laying out the rest, for one frame, on a full
+  page load with no `#section` in the address (`page.tsx`). To undo, remove the
+  `DRAW_TOP_FIRST` block and the `below-fold` wrapper.
+- Fixed: "View all Case Studies" on the thank-you page led to a 404.
+- Fixed: from another page, the "How It Works" and "FAQs" menu links stopped short of their
+  section (`SmoothScroll.tsx`).
+- Not changed: tracking, consent and Tag Manager.
+- Hypothesis: pages that show their content sooner lose fewer phone visitors.
+- Metric: mobile LCP (75th percentile) in Vercel Speed Insights, aiming under 2.5 seconds.
+
 ## 2026-11-28: Next.js 16 and React 19 (maintenance)
 
 - Why: `npm audit` listed 26 security advisories against Next.js 14.2.35, rated critical,

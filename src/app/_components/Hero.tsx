@@ -54,8 +54,9 @@ const MockupColumn = ({
               alt={`Mockup ${i}`}
               fill
               className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 300px"
-              priority={i < 3}
+              // Not `priority`: phones hide these columns, and a preload would
+              // download them there anyway, ahead of the text and styles.
+              sizes="300px"
             />
           </div>
         ))}
@@ -96,8 +97,8 @@ const MockupRow = ({
               alt={`Mockup ${i}`}
               fill
               className="object-cover"
-              sizes="(max-width: 768px) 230px, 300px"
-              priority={i < 3}
+              // Matches the card widths above, so phones fetch small files.
+              sizes="(min-width: 640px) 230px, 172px"
             />
           </div>
         ))}

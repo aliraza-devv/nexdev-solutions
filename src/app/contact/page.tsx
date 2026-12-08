@@ -2,7 +2,6 @@
 
 import Navbar from '../_components/Navbar';
 import FinalCTA from '../_components/FinalCTA';
-import { motion } from 'framer-motion';
 
 export default function ContactPage() {
   return (
@@ -10,11 +9,7 @@ export default function ContactPage() {
       <Navbar />
       
       <div className="flex flex-col items-center justify-center min-h-[70vh] px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center"
-        >
+        <div className="rise-in text-center">
           <h1 className="text-[10px] font-bold tracking-[0.4em] text-[#5C45FD] uppercase mb-4">
             GET IN TOUCH
           </h1>
@@ -24,7 +19,7 @@ export default function ContactPage() {
           <p className="text-xl text-zinc-500 font-medium italic">
             COMING SOON
           </p>
-        </motion.div>
+        </div>
       </div>
 
       <FinalCTA />

@@ -292,7 +292,6 @@ export default function FinalCTA({
                   fill
                   sizes="176px"
                   className="object-contain object-left"
-                  priority
                 />
               </Link>
               <p

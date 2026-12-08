@@ -151,7 +151,7 @@ const caseStudies: CaseStudy[] = [
   },
 ];
 
-function CaseStudyCard({ cs }: { cs: CaseStudy }) {
+function CaseStudyCard({ cs, first = false }: { cs: CaseStudy; first?: boolean }) {
   const comingSoon = cs.comingSoon ?? false;
   // Same markup either way - only the wrapping element and a few classes
   // differ - so a card doesn't visually jump around when comingSoon flips
@@ -181,6 +181,8 @@ function CaseStudyCard({ cs }: { cs: CaseStudy }) {
             alt={cs.client}
             fill
             sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+            loading={first ? 'eager' : 'lazy'}
+            fetchPriority={first ? 'high' : 'auto'}
             className={`object-cover ${comingSoon ? 'grayscale' : ''}`}
           />
         ) : (
@@ -246,6 +248,10 @@ function CaseStudyCard({ cs }: { cs: CaseStudy }) {
 
 export default function CaseStudiesPage() {
   const [filter, setFilter] = useState('All');
+  // Cards fade in after a filter click, but not on first load: a card that starts
+  // invisible stays that way until JavaScript runs, and on a phone the first card
+  // is the largest thing on screen.
+  const [hasFiltered, setHasFiltered] = useState(false);
   const filtered =
     filter === 'All' ? caseStudies : caseStudies.filter((cs) => cs.industry === filter);
 
@@ -255,12 +261,7 @@ export default function CaseStudiesPage() {
 
       {/* Header */}
       <section className="px-6 pb-10 pt-32 md:px-12 md:pb-14 md:pt-40">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto max-w-[1280px] text-center"
-        >
+        <div className="rise-in mx-auto max-w-[1280px] text-center">
           <div className="mb-6 inline-flex items-center rounded-full border border-[#5C45FD]/25 bg-[#5C45FD]/8 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#5C45FD]">
             Portfolio
           </div>
@@ -278,7 +279,7 @@ export default function CaseStudiesPage() {
           <p className="mx-auto mt-5 max-w-xl text-lg text-zinc-500">
             Every project, filtered by industry. See exactly what we did and what it moved.
           </p>
-        </motion.div>
+        </div>
       </section>
 
       {/* Industry Filter Pills */}
@@ -287,7 +288,10 @@ export default function CaseStudiesPage() {
           {industries.map((ind) => (
             <button
               key={ind}
-              onClick={() => setFilter(ind)}
+              onClick={() => {
+                setFilter(ind);
+                setHasFiltered(true);
+              }}
               className={`rounded-full px-5 py-2.5 text-sm font-bold transition-all ${
                 filter === ind
                   ? 'bg-[#5C45FD] text-white shadow-lg shadow-[#5C45FD]/25'
@@ -312,15 +316,15 @@ export default function CaseStudiesPage() {
               finish before unmounting - `layout` alone still smoothly
               reflows the cards that remain. */}
           <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((cs) => (
+            {filtered.map((cs, i) => (
               <motion.div
                 key={`${cs.client}-${cs.title}`}
                 layout
-                initial={{ opacity: 0 }}
+                initial={hasFiltered ? { opacity: 0 } : false}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               >
-                <CaseStudyCard cs={cs} />
+                <CaseStudyCard cs={cs} first={i === 0} />
               </motion.div>
             ))}
           </motion.div>

@@ -14,6 +14,13 @@ import WhyUs from "./_components/WhyUs";
 import FAQ from "./_components/FAQ";
 import FinalCTA from "./_components/FinalCTA";
 
+// Draw the top of the page first. Laying out the whole long page before showing
+// anything left a slow phone blank for about 4 seconds. This holds back everything
+// under the first screen for one frame, only on a full page load with no #section
+// in the address, so menu links, scrolling and animations behave as before. It is
+// a string inside a div so it runs while the page is read and never re-runs.
+const DRAW_TOP_FIRST = `<script>(function(){if(location.hash)return;var s=document.createElement("style");s.textContent=".below-fold{content-visibility:hidden;contain-intrinsic-size:auto 12000px}";document.head.appendChild(s);function show(){s.remove()}requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(show,0)})});setTimeout(show,5000)})()</script>`;
+
 export default function Home() {
   return (
     <main className="relative min-h-screen">
@@ -22,6 +29,8 @@ export default function Home() {
         <Hero />
         <LogosStrip />
       </div>
+      <div hidden dangerouslySetInnerHTML={{ __html: DRAW_TOP_FIRST }} />
+      <div className="below-fold">
       <Problem />
       {/* Solution temporarily hidden while SolutionFlowMap is reviewed
           in its place, per request. Swap back by uncommenting this and
@@ -70,6 +79,7 @@ export default function Home() {
       <WhyUs />
       <FAQ />
       <FinalCTA />
+      </div>
     </main>
   );
 }

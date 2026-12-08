@@ -97,6 +97,25 @@ function Reveal({
   );
 }
 
+// For the block that is on screen when the page opens. Reveal renders its content
+// invisible until JavaScript runs, which left the headline blank for about 4
+// seconds on phones. Below the first screen, keep using Reveal.
+function Intro({
+  children,
+  delay = 0,
+  className = "",
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+}) {
+  return (
+    <div className={`rise-in ${className}`} style={delay ? { animationDelay: `${delay}s` } : undefined}>
+      {children}
+    </div>
+  );
+}
+
 // Matches the pill-tag pattern used on every / section
 // (Results, WhyUs, Deliverables, Solution, etc.) instead of a plain label.
 function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -335,7 +354,7 @@ function Hero({ data }: { data: CaseStudyData }) {
     <section className="relative bg-white px-6 pb-16 pt-32 md:px-10 md:pt-40">
       {data.backLink && (
         <div className="mx-auto mb-6 max-w-[900px]">
-          <Reveal>
+          <Intro>
             <a
               href={data.backLink.href}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-400 transition-colors hover:text-[#5C45FD]"
@@ -343,33 +362,33 @@ function Hero({ data }: { data: CaseStudyData }) {
               <ArrowLeft className="h-3.5 w-3.5" />
               {data.backLink.label}
             </a>
-          </Reveal>
+          </Intro>
         </div>
       )}
       <div className="mx-auto max-w-[900px] text-center">
-        <Reveal>
+        <Intro>
           <Eyebrow>{data.heroEyebrow ?? data.client}</Eyebrow>
-        </Reveal>
+        </Intro>
 
-        <Reveal delay={0.1}>
+        <Intro delay={0.1}>
           <h1
             className="mx-auto max-w-3xl text-[32px] leading-[1.1] tracking-tight text-[#0A0A0E] md:text-[48px] lg:text-[56px]"
             style={{ fontFamily: "Arial, sans-serif", fontWeight: 400 }}
           >
             {data.headline}
           </h1>
-        </Reveal>
+        </Intro>
 
-        <Reveal delay={0.16}>
+        <Intro delay={0.16}>
           <p
             className="mt-5 text-lg font-bold text-[#5C45FD] md:text-xl"
             style={{ fontFamily: "Arial, sans-serif" }}
           >
             {data.heroStat}
           </p>
-        </Reveal>
+        </Intro>
 
-        <Reveal delay={0.2} className="mt-8 flex flex-col items-center gap-3">
+        <Intro delay={0.2} className="mt-8 flex flex-col items-center gap-3">
           <a
             href={CTA_HREF}
             data-track="cta"
@@ -382,9 +401,9 @@ function Hero({ data }: { data: CaseStudyData }) {
           <p className="text-xs text-zinc-400">
             {data.heroCtaMicrocopy ?? "Free 30-min call. No pitch, just clarity."}
           </p>
-        </Reveal>
+        </Intro>
 
-        <Reveal
+        <Intro
           delay={0.28}
           className="mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-5 border-y border-black/[0.06] py-6"
         >
@@ -400,7 +419,7 @@ function Hero({ data }: { data: CaseStudyData }) {
                 : ""
             }
           />
-        </Reveal>
+        </Intro>
       </div>
 
       <Reveal delay={0.3} className="mx-auto mt-12 max-w-[1400px]">

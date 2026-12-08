@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import Navbar from "../../_components/Navbar";
 import Testimonials from "../../_components/Testimonials";
@@ -14,12 +13,7 @@ export default function BookCallConfirmedPage() {
       <Navbar />
 
       <section className="px-6 pb-16 pt-32 md:px-12 md:pt-40">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto max-w-[700px] text-center"
-        >
+        <div className="rise-in mx-auto max-w-[700px] text-center">
           <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-[#5C45FD]/10 text-[#5C45FD]">
             <CheckCircle2 className="h-7 w-7" strokeWidth={2} />
           </div>
@@ -38,7 +32,7 @@ export default function BookCallConfirmedPage() {
             Check your inbox for the calendar invite and call details. While you
             wait, here&apos;s a bit more proof we do what we say.
           </p>
-        </motion.div>
+        </div>
       </section>
       <Results />
       <Testimonials />

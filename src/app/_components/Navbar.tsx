@@ -64,12 +64,9 @@ export default function Navbar({
 
   return (
     <>
-      <motion.nav
-        initial={{ opacity: 0, y: -14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      <nav
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out",
+          "drop-in fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out",
           scrolled
             ? "mt-4 mx-4 md:mx-auto md:max-w-[1200px] bg-white/90 backdrop-blur-xl border border-white/30 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] rounded-xl py-3"
             : "bg-white/40 backdrop-blur-md border-b border-black/5 py-4",
@@ -91,6 +88,7 @@ export default function Navbar({
                 src="/assets/nexdev-full-logo-black.png"
                 alt="NeXDev Logo"
                 fill
+                sizes="(min-width: 768px) 160px, 144px"
                 className="object-contain object-left"
                 priority
               />
@@ -138,7 +136,7 @@ export default function Navbar({
             </button>
           </div>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* Mobile Side Drawer Menu */}
       <AnimatePresence>

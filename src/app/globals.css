@@ -2,6 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Intro motion for content that is on screen when a page opens. It is plain CSS
+   and only moves the element, never hides it, so text can be read as soon as the
+   page arrives instead of after JavaScript has loaded. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise-in {
+    animation: rise-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .drop-in {
+    animation: drop-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+/* The booking calendar's box, sized to the height Cal.com settles at, so the page
+   does not jump when the calendar appears. Measured from 320px to 1280px wide;
+   Cal switches to its short side-by-side layout at about 864px. */
+.cal-box {
+  min-height: calc(75vw + 464px);
+}
+@media (min-width: 768px) {
+  .cal-box {
+    min-height: calc(75vw + 428px);
+  }
+}
+@media (min-width: 864px) {
+  .cal-box {
+    min-height: 538px;
+  }
+}
+/* Cal puts its loading placeholder above the frame, so the frame moved up 100px
+   when the placeholder went away. Keep the frame at the top. */
+.cal-box iframe {
+  order: -1;
+}
+@keyframes rise-in {
+  from {
+    transform: translateY(20px);
+  }
+}
+@keyframes drop-in {
+  from {
+    transform: translateY(-14px);
+  }
+}
+
 @font-face {
   font-family: "Clash Display";
   src: url("/fonts/ClashDisplayMedium.otf") format("woff2");

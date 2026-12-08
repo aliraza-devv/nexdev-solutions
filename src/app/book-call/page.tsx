@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { motion } from "framer-motion";
+import { preconnect, preload } from "react-dom";
 import Image from "next/image";
 import ReviewRequest from "./ReviewRequest";
 import { emitGenerateLead } from "@/lib/track";
@@ -96,6 +96,11 @@ function useCalEmbed() {
 }
 
 export default function BookCallPage() {
+  // These go into the page's <head> on the server, so the browser starts talking
+  // to Cal.com while our own scripts are still loading. The embed itself is still
+  // started by useCalEmbed below.
+  preconnect("https://app.cal.com");
+  preload("https://app.cal.com/embed/embed.js", { as: "script" });
   useCalEmbed();
 
   return (
@@ -117,29 +122,19 @@ export default function BookCallPage() {
       </div>
 
       <section className="px-6 pb-16 pt-6 md:px-12 md:pt-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto w-full max-w-[850px]"
-        >
-          {/* No fixed height here on purpose - Cal's own embed script
-              measures its real content and sets the iframe's height
-              directly (confirmed via devtools: it lands around 500-550px,
-              well under the old 600-750px fixed height this div used to
-              have). A taller fixed box just left blank space above/below
-              the iframe once Cal centered it inside, which was the white
-              gap. min-height only covers the brief window before Cal's
-              script finishes sizing it; bg-[#1a1a1a] matches Cal's own
-              dark card colour so that window reads as "still loading",
-              not "broken", instead of flashing white. */}
+        <div className="rise-in mx-auto w-full max-w-[850px]">
+          {/* No fixed height here on purpose: Cal's own embed script sets the
+              iframe's height. cal-box (globals.css) only reserves roughly that
+              height up front, so nothing below jumps when it arrives.
+              bg-[#1a1a1a] matches Cal's own dark card colour, so the wait reads
+              as "still loading", not "broken". */}
           <div
             id="my-cal-inline-discovery-call"
             style={{ width: "100%", overflow: "auto" }}
-            className="min-h-[500px] rounded-2xl border border-black/[0.06] bg-[#1a1a1a] shadow-[0_20px_50px_-24px_rgba(0,0,0,0.15)]"
+            className="cal-box rounded-2xl border border-black/[0.06] bg-[#1a1a1a] shadow-[0_20px_50px_-24px_rgba(0,0,0,0.15)]"
           />
           <ReviewRequest />
-        </motion.div>
+        </div>
       </section>
     </main>
   );

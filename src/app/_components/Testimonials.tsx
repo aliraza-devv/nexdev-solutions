@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import { Play, ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
 
@@ -47,6 +47,10 @@ const videoTestimonials = [
 export default function Testimonials() {
   const [activeId, setActiveId] = useState<number | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  // A video poster downloads as soon as it is in the page, even far below the
+  // screen, so hold the posters back until this section is getting close.
+  const sectionRef = useRef<HTMLElement>(null);
+  const nearView = useInView(sectionRef, { once: true, margin: "800px" });
   const [canScroll, setCanScroll] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [mobileVideoId, setMobileVideoId] = useState<number | null>(null);
@@ -144,6 +148,7 @@ export default function Testimonials() {
 
   return (
     <section
+      ref={sectionRef}
       id="testimonials"
       className="relative bg-[#0A0A0E] pt-24 pb-12 lg:pt-40 lg:pb-12 overflow-hidden"
     >
@@ -338,7 +343,7 @@ export default function Testimonials() {
                         {v.videoUrl ? (
                           <video
                             src={v.videoUrl}
-                            poster={v.poster}
+                            poster={nearView ? v.poster : undefined}
                             preload="none"
                             muted
                             playsInline
