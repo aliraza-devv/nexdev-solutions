@@ -43,7 +43,12 @@ export default function SmoothScroll({
     const id = window.location.hash.slice(1);
     const el = document.getElementById(id);
     if (!el) return;
-    const scroll = () => lenisRef.current?.scrollTo(el, { offset: 0 });
+    const scroll = () => {
+      // Lenis can still hold the previous page's height at this point, and would
+      // stop the scroll where that page ended, short of the section.
+      lenisRef.current?.resize();
+      lenisRef.current?.scrollTo(el, { offset: 0 });
+    };
     const raf = requestAnimationFrame(scroll);
     return () => cancelAnimationFrame(raf);
   }, [pathname]);
