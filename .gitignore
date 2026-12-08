@@ -31,6 +31,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# IndexNow: what was last sent, by hand runs of scripts/indexnow.mjs
+.indexnow-state.json
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

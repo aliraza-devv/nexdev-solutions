@@ -1,0 +1,57 @@
+name: IndexNow
+
+# Tells search engines about new and changed pages once a production deploy is
+# live (Vercel reports each deploy to GitHub). It can also be run by hand from
+# the Actions tab. See scripts/indexnow.mjs.
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Send every page in the sitemap
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read # to download the state of the last run
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    # On the job, not the workflow, so preview deploys never cancel a waiting run.
+    concurrency:
+      group: indexnow
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # The state (when it last ran, and each page's date then) is kept as a
+      # build artifact. If there is none, the script sends the last 48 hours.
+      - name: Get the state of the last successful run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=indexnow-state&per_page=100" \
+            --jq '[.artifacts[] | select(.expired | not)] | sort_by(.created_at) | last | .id // empty')
+          if [ -n "$id" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/state.zip"
+            unzip -o "$RUNNER_TEMP/state.zip"
+          fi
+
+      - name: Send changed pages to IndexNow
+        run: node scripts/indexnow.mjs ${{ inputs.all && '--all' || '' }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: indexnow-state
+          path: .indexnow-state.json
+          include-hidden-files: true
+          retention-days: 90

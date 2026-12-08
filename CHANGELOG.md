@@ -3,6 +3,14 @@
 Conversion experiments on nexdevsolutions.net. Newest first. Each entry says what
 changed, what we expect, and the one number that decides whether it worked.
 
+## 2026-12-09: Search engines told about changes after each deploy
+
+- A GitHub Action sends new and changed pages to IndexNow (Bing and others) once a
+  production deploy is live. `scripts/indexnow.mjs`, or `npm run indexnow` by hand.
+- "Changed" is the sitemap date, so run `node scripts/page-dates.mjs` after editing a page.
+- Hypothesis: Bing picks up new and edited pages sooner.
+- Metric: pages indexed and last crawl dates in Bing Webmaster Tools.
+
 ## 2026-12-08: SYNC Method page removed
 
 - The `/sync-method` page and its section component are deleted, on request. The home page
