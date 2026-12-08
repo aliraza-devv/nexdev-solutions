@@ -49,7 +49,7 @@ const caseStudies: CaseStudy[] = [
     title: "Built Pakistan's biggest coaching platform",
     desc: 'Rebuilt the coaching site focused on increasing conversion rate and brand authority.',
     results: [
-      { value: '51.12%', label: 'Conversion Lift' },
+      { value: '54%', label: 'Conversion Lift' },
       { value: '407', label: 'Members in 24 Hrs' },
     ],
     href: '/case-studies/case-study-reality-cheque',

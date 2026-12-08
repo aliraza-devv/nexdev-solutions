@@ -38,13 +38,13 @@ const cases: CaseStudyCard[] = [
     brand: "Reality Cheque",
     heading: (
       <>
-        <span className={HEADING_HIGHLIGHT}>51.12%</span> more conversions for Pakistan&apos;s biggest coaching
+        <span className={HEADING_HIGHLIGHT}>54%</span> more conversions for Pakistan&apos;s biggest coaching
         platform
       </>
     ),
     desc: "Reality Cheque had the audience but a site that wasn't turning attention into signups. We rebuilt it around conversion and brand authority.",
     results: [
-      { value: "51.12%", label: "Conversion lift", context: "Launch period" },
+      { value: "54%", label: "Conversion lift", context: "Launch period" },
       { value: "407", label: "New signups", context: "First 24 hours" },
     ],
     href: "/case-studies/case-study-reality-cheque",
