@@ -123,6 +123,12 @@ export default function BookCall() {
 
       <section className="px-6 pb-16 pt-6 md:px-12 md:pt-10">
         <div className="rise-in mx-auto w-full max-w-[850px]">
+          <h1
+            className="mb-5 text-center text-[26px] leading-tight tracking-tight text-[#0A0A0E] md:mb-6 md:text-[34px]"
+            style={{ fontFamily: "Arial, sans-serif", fontWeight: 400 }}
+          >
+            Book your free strategy call
+          </h1>
           {/* No fixed height here on purpose: Cal's own embed script sets the
               iframe's height. cal-box (globals.css) only reserves roughly that
               height up front, so nothing below jumps when it arrives.

@@ -10,7 +10,7 @@ export default function SyncMethodPage() {
     <main className="relative min-h-screen">
       <Navbar />
       <div className="pt-20">
-        <SyncMethod />
+        <SyncMethod headingAs='h1' />
       </div>
       <FinalCTA />
     </main>

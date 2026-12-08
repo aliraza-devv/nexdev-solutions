@@ -168,6 +168,7 @@ export default function Hero() {
                   Most websites
                 </motion.span>
               </span>
+              {" "}
               <span className="block overflow-hidden pb-1">
                 <motion.span
                   className="block whitespace-nowrap"
@@ -186,6 +187,7 @@ export default function Hero() {
                   just sit there.
                 </motion.span>
               </span>
+              {" "}
               <span className="block overflow-hidden pb-1">
                 <motion.span
                   className="block whitespace-nowrap"

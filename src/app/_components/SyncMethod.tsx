@@ -48,6 +48,8 @@ interface SyncMethodProps {
   chipText?: string;
   heading?: React.ReactNode;
   layers?: Layer[];
+  // The heading is the page's h1 on /sync-method. Looks the same either way.
+  headingAs?: 'h1' | 'h2';
 }
 
 export default function SyncMethod({ 
@@ -58,7 +60,8 @@ export default function SyncMethod({
       We build what happens <span className="text-[#5C45FD] italic">after</span>.
     </>
   ),
-  layers = defaultLayers
+  layers = defaultLayers,
+  headingAs: Heading = 'h2'
 }: SyncMethodProps) {
   const containerRef = useRef(null);
   const [index, setIndex] = useState(0);
@@ -92,7 +95,7 @@ export default function SyncMethod({
           >
             {chipText}
           </motion.div>
-          <h2 className="tracking-tighter text-[#0A0A0E] leading-[1.1] font-normal"
+          <Heading className="tracking-tighter text-[#0A0A0E] leading-[1.1] font-normal"
               style={{
                 fontFamily: 'Inter, sans-serif',
                 fontSize: 'clamp(28px, 5.6vw, 50px)',
@@ -101,7 +104,7 @@ export default function SyncMethod({
               data-cursor="text"
               data-text={flattenToText(heading)}>
             {heading}
-          </h2>
+          </Heading>
         </div>
       </div>
 
