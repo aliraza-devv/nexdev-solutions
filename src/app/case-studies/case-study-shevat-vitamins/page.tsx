@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { CASE_STUDY } from "./data";
 import CaseStudyTemplate from "../_components/CaseStudyTemplate";
+import { caseStudyDescription } from "../_components/description";
 
 const title = `${CASE_STUDY.client} Case Study | ${CASE_STUDY.agencyName}`;
-const metricsLead = CASE_STUDY.metrics
-  .map((m) => ("change" in m && m.change ? `${m.label} ${m.change}` : m.label))
-  .join(", ");
-const description = `${metricsLead}. How we launched ${CASE_STUDY.client}'s Shopify store from scratch.`;
+const description = caseStudyDescription(CASE_STUDY);
 const path = "/case-studies/case-study-shevat-vitamins";
 
 export const metadata: Metadata = {
