@@ -22,7 +22,7 @@ const defaultLayers = [
   },
   {
     letter: 'Y',
-    title: 'Yield Narrative',
+    title: 'Narrative Design',
     desc: 'Your story, told so the right visitor feels: "this is exactly for me." Trust before they scroll halfway.',
   },
   {
