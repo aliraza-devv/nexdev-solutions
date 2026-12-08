@@ -378,7 +378,7 @@ export default function Results() {
             </motion.h2>
           </div>
 
-          <Link href="landing-page/case-studies" data-cursor="cta">
+          <Link href="/case-studies" data-cursor="cta">
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
