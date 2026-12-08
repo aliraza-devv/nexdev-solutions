@@ -3,6 +3,16 @@
 Conversion experiments on nexdevsolutions.net. Newest first. Each entry says what
 changed, what we expect, and the one number that decides whether it worked.
 
+## 2026-12-08: SYNC Method page removed
+
+- The `/sync-method` page and its section component are deleted, on request. The home page
+  and case studies still mention the SYNC Method by name.
+- `/sync-method` and `/sync-method-3d` redirect (301) to the home page, so old links and
+  search results do not land on a missing page. Both are out of the sitemap.
+- To bring it back, revert the commit "Remove the SYNC Method page".
+- Effect on numbers: visits to the old address now count as home page views, which slightly
+  affects bookings per 100 home page visitors.
+
 ## 2026-12-08: Pages search engines can read without JavaScript
 
 - Why: the page HTML showed several stats as 0, case study descriptions had no numbers, the
@@ -12,11 +22,11 @@ changed, what we expect, and the one number that decides whether it worked.
 - The Reality Cheque conversion lift reads 54% everywhere (it was 51.12% in two places).
 - Case study descriptions are built from their own numbers, under 155 characters
   (`case-studies/_components/description.ts`).
-- `/`, `/case-studies`, `/contact`, `/book-call` and `/sync-method` have their own title,
-  description, canonical and social tags (`src/lib/page-meta.ts`).
+- `/`, `/case-studies`, `/contact` and `/book-call` have their own title, description,
+  canonical and social tags (`src/lib/page-meta.ts`).
 - Every page has one H1. `/book-call` gained a visible heading, "Book your free strategy
-  call". The SYNC Method's Y layer is now "Narrative Design".
-- `/sync-method-3d` redirects (301) to `/sync-method` and left the sitemap.
+  call".
+- `/sync-method-3d` left the sitemap and redirects (301).
 - Sitemap dates are each page's last change. After editing a page, run
   `node scripts/page-dates.mjs`; `npm test` fails if a date is out of date.
 - Meaningful images have descriptive alt text. Each case study keeps its own in `data.ts`.

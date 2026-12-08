@@ -14,11 +14,16 @@ const nextConfig = {
         destination: "/book-call",
         permanent: true,
       },
-      // The 3D version of the SYNC Method page was retired in favour of
-      // /sync-method. A real 301: `permanent: true` would send a 308.
+      // The SYNC Method pages were removed. Old links and search results go to
+      // the home page. A real 301: `permanent: true` would send a 308.
+      {
+        source: "/sync-method",
+        destination: "/",
+        statusCode: 301,
+      },
       {
         source: "/sync-method-3d",
-        destination: "/sync-method",
+        destination: "/",
         statusCode: 301,
       },
       {

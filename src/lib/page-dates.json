@@ -108,13 +108,6 @@
       "src/app/_components/FinalCTA.tsx"
     ]
   },
-  "/sync-method": {
-    "lastModified": "2026-12-08",
-    "files": [
-      "src/app/sync-method/page.tsx",
-      "src/app/_components/SyncMethod.tsx"
-    ]
-  },
   "/privacy-policy": {
     "lastModified": "2026-11-28",
     "files": [

@@ -21,11 +21,10 @@ function lastCommit(files: string[]): string {
 }
 
 describe("sitemap dates", () => {
-  it("lists every page once, without the redirected 3D page", () => {
+  it("lists every page once, without the redirected SYNC Method pages", () => {
     const urls = sitemap().map((e) => e.url);
     expect(urls).toHaveLength(entries.length);
-    expect(urls).toContain("https://www.nexdevsolutions.net/sync-method");
-    expect(urls).not.toContain("https://www.nexdevsolutions.net/sync-method-3d");
+    expect(urls.filter((url) => url.includes("sync-method"))).toEqual([]);
   });
 
   it.each(entries)("%s: has a date that matches its files", (_route, page) => {

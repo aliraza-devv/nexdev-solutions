@@ -7,8 +7,8 @@ import Lenis from "lenis";
 // Native mode only: no wrapper/content options are passed to Lenis, so it
 // drives the window's own scroll instead of wrapping the page in a
 // transformed container. A transform wrapper breaks every position:sticky
-// element on this site (OurProcess, SyncMethod, the Results stacking
-// cards), so this is not a style choice, it is a requirement.
+// element on this site (OurProcess, the Results stacking cards), so this
+// is not a style choice, it is a requirement.
 declare global {
   interface Window {
     __lenis?: Lenis;
