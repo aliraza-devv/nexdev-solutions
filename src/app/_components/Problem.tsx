@@ -42,20 +42,17 @@ const AnimatedNumber = ({
   suffix?: string;
   decimals?: number;
 }) => {
-  const [displayValue, setDisplayValue] = useState(0);
+  // Starts at the real number so it is in the page HTML. It counts up from zero
+  // only once its graphic is opened; closed graphics are invisible anyway.
+  const [displayValue, setDisplayValue] = useState(value);
 
   useEffect(() => {
     if (!isActive) {
-      setDisplayValue(0);
+      setDisplayValue(value);
       return;
     }
 
-    let start = 0;
     const end = value;
-    if (end === 0) {
-      setDisplayValue(0);
-      return;
-    }
 
     let startTime: number | null = null;
     let animationFrameId: number;
@@ -82,7 +79,7 @@ const AnimatedNumber = ({
   const formattedValue =
     decimals > 0
       ? displayValue.toFixed(decimals)
-      : Math.floor(displayValue).toLocaleString();
+      : Math.floor(displayValue).toLocaleString("en-US");
 
   return (
     <span>
@@ -219,12 +216,7 @@ const CycleGraphic = ({ isActive }: { isActive: boolean }) => {
         <div className="flex justify-between items-center text-[12px]">
           <span className="text-white/40">Customer Return</span>
           <span className="text-red-400 font-bold">
-            <AnimatedNumber
-              value={0}
-              isActive={isActive}
-              suffix="% Leads"
-              decimals={1}
-            />
+            No leads
           </span>
         </div>
         <div className="w-full h-2.5 bg-white/5 rounded-full overflow-hidden">

@@ -670,7 +670,7 @@ export default function SolutionFlowMap() {
               </div>
               <div className={styles.pipe}>
                 <div className={styles.pipeValue} ref={pipeValueRef}>
-                  $0
+                  {money(PIPE_BASE)}
                 </div>
                 <div className={styles.pipeSub}>monthly pipeline</div>
                 <div className={styles.pipeIllustrative}>

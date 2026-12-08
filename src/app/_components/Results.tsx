@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView, useScroll, useTransform, useReducedMotion, animate } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { useCountUp } from "@/hooks/use-count-up";
 
 // NOTE: built from the written spec in the port request, not from
 // reference/casestudy-card.html - that file was never added to the
@@ -98,43 +99,11 @@ const cases: CaseStudyCard[] = [
   },
 ];
 
-// Parses a formatted metric ("51.12%", "60 Days", "26X") into the
-// pieces needed to animate it: a numeric value to tween, plus the
-// suffix and decimal precision to reconstruct the same format on every
-// frame. Decimal values count with the same number of decimal places,
-// integers count as whole numbers, matching spec.
-function parseMetric(value: string) {
-  const match = value.match(/^([\d.]+)(.*)$/);
-  if (!match) return { number: 0, suffix: value, decimals: 0 };
-  const [, numStr, suffix] = match;
-  const decimals = numStr.includes(".") ? numStr.split(".")[1].length : 0;
-  return { number: parseFloat(numStr), suffix, decimals };
-}
-
 // Counts up independently the moment THIS metric (not the card, not
-// the section) crosses 35% into the viewport, over 800ms. Under
-// reduced motion it just shows the final value.
+// the section) crosses 35% into the viewport, over 800ms. The page's
+// HTML always holds the real value (see use-count-up).
 function MetricValue({ value }: { value: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.35 });
-  const reduceMotion = useReducedMotion();
-  const target = parseMetric(value);
-  const [display, setDisplay] = useState(reduceMotion ? value : `0${target.suffix}`);
-
-  useEffect(() => {
-    if (!inView) return;
-    if (reduceMotion) {
-      setDisplay(value);
-      return;
-    }
-    const controls = animate(0, target.number, {
-      duration: 0.8,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (v) => setDisplay(`${v.toFixed(target.decimals)}${target.suffix}`),
-    });
-    return () => controls.stop();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView]);
+  const { ref, display } = useCountUp(value);
 
   return (
     <div

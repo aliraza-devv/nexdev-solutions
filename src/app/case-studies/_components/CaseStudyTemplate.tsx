@@ -26,7 +26,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useInView, useReducedMotion, animate } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { useCountUp } from "@/hooks/use-count-up";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -253,47 +254,12 @@ function ImagePair({
   );
 }
 
-// ----------------------------------------------------------------------------
-// Parses a formatted metric string ("$52", "1.9%", "2.6×") into the pieces
-// needed to animate it: a numeric value to tween, plus the prefix/suffix and
-// decimal precision to reconstruct the same format on every animation frame.
-// ----------------------------------------------------------------------------
-function parseMetric(value: string) {
-  const match = value.match(/^([^\d.]*)([\d.]+)(.*)$/);
-  if (!match) return { prefix: "", number: 0, suffix: value, decimals: 0 };
-  const [, prefix, numStr, suffix] = match;
-  const decimals = numStr.includes(".") ? numStr.split(".")[1].length : 0;
-  return { prefix, number: parseFloat(numStr), suffix, decimals };
-}
-
 function MetricCard({ metric, index }: { metric: MetricItem; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10%" });
-  const reduceMotion = useReducedMotion();
-  const target = "to" in metric ? parseMetric(metric.to) : null;
-  const [display, setDisplay] = useState(() => {
-    if (!("to" in metric)) return "";
-    return reduceMotion ? metric.to : metric.from;
+  const { ref, display } = useCountUp("to" in metric ? metric.to : "", {
+    duration: 1.4,
+    delay: index * 0.15,
   });
   const Icon = METRIC_ICONS[index % METRIC_ICONS.length];
-
-  useEffect(() => {
-    if (!inView || !target || !("to" in metric)) return;
-    if (reduceMotion) {
-      setDisplay(metric.to);
-      return;
-    }
-    const controls = animate(0, target.number, {
-      duration: 1.4,
-      delay: index * 0.15,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (v) => {
-        setDisplay(`${target.prefix}${v.toFixed(target.decimals)}${target.suffix}`);
-      },
-    });
-    return () => controls.stop();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView]);
 
   return (
     <div
@@ -650,30 +616,8 @@ function findKeyMetric(metrics: MetricItem[]): { value: string; label: string } 
 }
 
 function MetricProof({ metrics }: { metrics: MetricItem[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10%" });
-  const reduceMotion = useReducedMotion();
   const keyMetric = findKeyMetric(metrics);
-  const target = keyMetric ? parseMetric(keyMetric.value) : null;
-  const [display, setDisplay] = useState(() => {
-    if (!keyMetric || !target) return "";
-    return reduceMotion ? keyMetric.value : `${target.prefix}0${target.suffix}`;
-  });
-
-  useEffect(() => {
-    if (!inView || !keyMetric || !target) return;
-    if (reduceMotion) {
-      setDisplay(keyMetric.value);
-      return;
-    }
-    const controls = animate(0, target.number, {
-      duration: 0.6,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (v) => setDisplay(`${target.prefix}${v.toFixed(target.decimals)}${target.suffix}`),
-    });
-    return () => controls.stop();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView]);
+  const { ref, display } = useCountUp(keyMetric?.value ?? "", { duration: 0.6 });
 
   if (!keyMetric) {
     // No numeric metric in this case study's data - a qualitative
