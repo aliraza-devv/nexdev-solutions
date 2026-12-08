@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Plus, Minus } from "lucide-react";
 
 const problems = [
@@ -469,24 +469,22 @@ export default function Problem() {
                   </span>
                 </div>
 
-                <AnimatePresence initial={false}>
-                  {activeIndex === i && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{
-                        duration: 0.4,
-                        ease: [0.04, 0.62, 0.23, 0.98],
-                      }}
-                      className="overflow-hidden"
-                    >
-                      <div className="pt-4 pl-12 md:pl-16 text-lg md:text-xl text-white/50 leading-[1.45] md:leading-relaxed font-light">
-                        {p.desc}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* Closed descriptions stay in the page, folded to no height,
+                    so search engines can read them without running JavaScript. */}
+                <motion.div
+                  initial={false}
+                  animate={activeIndex === i ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+                  transition={{
+                    duration: 0.4,
+                    ease: [0.04, 0.62, 0.23, 0.98],
+                  }}
+                  inert={activeIndex !== i}
+                  className="overflow-hidden"
+                >
+                  <div className="pt-4 pl-12 md:pl-16 text-lg md:text-xl text-white/50 leading-[1.45] md:leading-relaxed font-light">
+                    {p.desc}
+                  </div>
+                </motion.div>
               </div>
 
               {/* Right Side: Graphic */}

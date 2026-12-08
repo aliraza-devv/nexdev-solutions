@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Plus, X } from "lucide-react";
 
 const faqs = [
@@ -157,24 +157,22 @@ export default function FAQ() {
                 </div>
               </button>
 
-              <AnimatePresence>
-                {activeIdx === i && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                    className="overflow-hidden"
-                  >
-                    <p
-                      className="mt-6 text-base lg:text-lg text-white/50 leading-relaxed max-w-3xl"
-                      style={{ fontFamily: secondaryFont }}
-                    >
-                      {f.a}
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* Closed answers stay in the page, folded to no height, so
+                  search engines can read them without running JavaScript. */}
+              <motion.div
+                initial={false}
+                animate={activeIdx === i ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                inert={activeIdx !== i}
+                className="overflow-hidden"
+              >
+                <p
+                  className="mt-6 text-base lg:text-lg text-white/50 leading-relaxed max-w-3xl"
+                  style={{ fontFamily: secondaryFont }}
+                >
+                  {f.a}
+                </p>
+              </motion.div>
             </div>
           ))}
         </div>

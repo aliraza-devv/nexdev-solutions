@@ -382,6 +382,9 @@ export default function Testimonials() {
                       >
                         {v.role}
                       </div>
+                      {/* The quote only shows after a video is opened. This copy
+                          puts it in the page for search engines and screen readers. */}
+                      <blockquote className="sr-only">{v.quote}</blockquote>
                     </div>
                   </motion.div>
                 );
