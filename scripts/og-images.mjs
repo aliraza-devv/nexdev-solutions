@@ -12,7 +12,6 @@ const out = path.join(root, "public", "og");
 const IMAGES = {
   home: { lines: ["Most websites just sit there.", "Yours will *sell.*"], sub: "Conversion-focused web design and development" },
   "case-studies": { lines: ["Real results,", "real clients."], sub: "407 paid signups in 24 hours  ·  26X ROAS  ·  Sold out in 60 days" },
-  contact: { lines: ["Contact us"], sub: "Book a free 30-minute strategy call" },
   "book-call": { lines: ["Book your free", "strategy call"], sub: "30 minutes. No pitch." },
 };
 

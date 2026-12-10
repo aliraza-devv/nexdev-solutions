@@ -18,13 +18,6 @@ export const PAGE_META = {
     description:
       "Real client results: 407 paid signups in 24 hours, 26X ROAS, a store sold out in 60 days. See how we built each website and funnel.",
   },
-  "/contact": {
-    image: "/og/contact.png",
-    imageAlt: "Contact NeXDev Solutions",
-    title: "Contact Us | NeXDev Solutions",
-    description:
-      "Get in touch with NeXDev Solutions. Book a free 30-minute strategy call about your website. No pitch, just clarity.",
-  },
   "/book-call": {
     image: "/og/book-call.png",
     imageAlt: "Book your free strategy call",

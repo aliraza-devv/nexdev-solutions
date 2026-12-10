@@ -26,6 +26,19 @@ const nextConfig = {
         destination: "/",
         statusCode: 301,
       },
+      // The contact page (only ever "coming soon") was removed. Old links go to
+      // the booking page. /landing-page/contact is listed first so it is a single
+      // hop instead of a chain through the /landing-page rule below.
+      {
+        source: "/contact",
+        destination: "/book-call",
+        statusCode: 301,
+      },
+      {
+        source: "/landing-page/contact",
+        destination: "/book-call",
+        statusCode: 301,
+      },
       {
         source: "/landing-page",
         destination: "/",

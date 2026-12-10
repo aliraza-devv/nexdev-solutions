@@ -101,13 +101,6 @@
       "src/app/case-studies/case-study-the-scaleup-lab/data.ts"
     ]
   },
-  "/contact": {
-    "lastModified": "2026-12-08",
-    "files": [
-      "src/app/contact/page.tsx",
-      "src/app/_components/FinalCTA.tsx"
-    ]
-  },
   "/privacy-policy": {
     "lastModified": "2026-11-28",
     "files": [

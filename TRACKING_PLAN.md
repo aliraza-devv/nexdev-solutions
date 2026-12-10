@@ -38,7 +38,7 @@ try/catch.
 
 ### Where `generate_lead` fires
 
-The site has no contact page (`/contact` is a "coming soon" page). The two confirmed lead
+The site has no contact page (`/contact` redirects to `/book-call`). The two confirmed lead
 moments are:
 
 | `lead_type` | `form_name` | Fires when | Source |

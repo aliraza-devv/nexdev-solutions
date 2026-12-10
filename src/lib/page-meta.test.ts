@@ -21,8 +21,8 @@ describe("page metadata", () => {
   });
 
   it("points the canonical and share URL at the page itself", () => {
-    const meta = pageMetadata("/contact");
-    expect(meta.alternates?.canonical).toBe("/contact");
-    expect(meta.openGraph?.url).toBe("/contact");
+    const meta = pageMetadata("/book-call");
+    expect(meta.alternates?.canonical).toBe("/book-call");
+    expect(meta.openGraph?.url).toBe("/book-call");
   });
 });

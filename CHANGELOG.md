@@ -3,6 +3,15 @@
 Conversion experiments on nexdevsolutions.net. Newest first. Each entry says what
 changed, what we expect, and the one number that decides whether it worked.
 
+## 2026-12-10: Contact page removed
+
+- The `/contact` page (it only said "coming soon") is deleted, on request, with its sitemap
+  entry, title and share image. `/contact` and `/landing-page/contact` redirect (301) to
+  `/book-call`, so old links still land somewhere useful.
+- To show a real 404 instead, delete the two `/contact` entries in `next.config.mjs`.
+- To bring the page back, revert the commit "Remove the contact page".
+- Effect on numbers: none expected. Google had not indexed the page.
+
 ## 2026-12-09: Search engines told about changes after each deploy
 
 - A GitHub Action sends new and changed pages to IndexNow (Bing and others) once a
