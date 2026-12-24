@@ -1,0 +1,729 @@
+/* Motion pieces for the white-label page. Every loop stops for people who ask
+   their system for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* The hero's wall of sites: each column drifts at its own speed. The
+     columns hold three copies of their shots, so moving by a third loops. */
+  .wl-col-a {
+    animation: wl-col-up 46s linear infinite;
+  }
+  .wl-col-b {
+    animation: wl-col-down 58s linear infinite;
+  }
+  .wl-col-c {
+    animation: wl-col-up 52s linear infinite;
+  }
+  .wl-col-wrap:hover > div {
+    animation-play-state: paused;
+  }
+
+  /* The two rows of tool logos. Each holds four copies of its logos, so moving
+     by a quarter loops without a seam. The times give both the same speed. */
+  .wl-tools-row {
+    animation: wl-row 44s linear infinite;
+    will-change: transform;
+  }
+  .wl-tools-row:nth-child(even) {
+    animation-duration: 38s;
+    animation-direction: reverse;
+  }
+  .wl-tools:hover .wl-tools-row {
+    animation-play-state: paused;
+  }
+
+  /* The company logos: two copies, so moving by half loops without a seam.
+     LogoRow.tsx slows this down while the mouse is on it. */
+  .wl-logos-row {
+    animation: wl-row-half 42s linear infinite;
+    will-change: transform;
+  }
+}
+
+@keyframes wl-col-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% / 3));
+  }
+}
+@keyframes wl-col-down {
+  from {
+    transform: translateY(calc(-100% / 3));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes wl-row {
+  to {
+    transform: translateX(-25%);
+  }
+}
+@keyframes wl-row-half {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.wl-logos {
+  --logo-size: 0.7;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+}
+@media (max-width: 767px) {
+  .wl-logos {
+    --logo-size: 0.58;
+  }
+}
+.wl-logos-row {
+  display: flex;
+  width: max-content;
+}
+.wl-logos-row ul {
+  display: flex;
+  flex: none;
+}
+/* Pointing at one logo quiets the others. */
+.wl-logos li {
+  transition: opacity 0.3s ease-out;
+}
+@media (hover: hover) {
+  .wl-logos:hover li:not(:hover) {
+    opacity: 0.45;
+  }
+}
+/* Less motion: one still copy, wrapped so every logo shows. */
+@media (prefers-reduced-motion: reduce) {
+  .wl-logos {
+    mask-image: none;
+  }
+  .wl-logos-row {
+    width: auto;
+  }
+  .wl-logos-row ul {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .wl-logos-row ul + ul {
+    display: none;
+  }
+}
+
+.wl-tools {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.wl-tools-row {
+  display: flex;
+  width: max-content;
+}
+.wl-tools-row ul {
+  display: flex;
+  flex: none;
+}
+/* Less motion: one still copy of each row, wrapped so every logo shows. */
+@media (prefers-reduced-motion: reduce) {
+  .wl-tools-row {
+    width: auto;
+  }
+  .wl-tools-row ul {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .wl-tools-row ul + ul {
+    display: none;
+  }
+}
+
+/* The services' photos: the top edge fades into the card, which is painted the
+   same colour as the wall in the photo. */
+.wl-scene {
+  mask-image: linear-gradient(to bottom, transparent, #000 14%);
+}
+
+/* Saddam's words. AgencyProof.tsx says where each line ends. On phones the
+   longest line fills the width. */
+.wl-drum {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  column-gap: 0.24em;
+  font-size: calc((100vw - 3rem) / 8.9);
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+}
+.wl-drum-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24em;
+  white-space: nowrap;
+}
+.wl-drum-photo {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 1.3em;
+  height: 0.8em;
+  overflow: hidden;
+  border-radius: 0.2em;
+}
+@media (min-width: 640px) {
+  .wl-drum {
+    font-size: min(6.9vw, 6.25rem);
+    line-height: 1.12;
+  }
+}
+/* The lines sit on a drum that turns as you scroll. AgencyProof.tsx sets:
+   --through   how far the quote has moved up the screen, 0 to 1
+   --turn      how far round the drum a line is, in radians
+   --light     1 in the middle of the screen, dimmer towards the edges */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .wl-drum {
+    perspective: 1200px;
+    /* The middle of the screen, wherever the quote is. */
+    perspective-origin: 50% calc(var(--through) * (100svh + 100%) - 50svh);
+  }
+  .wl-drum-line {
+    --radius: 62svh;
+    opacity: var(--light);
+    transform: translate3d(0, calc(var(--radius) * (sin(var(--turn)) - var(--turn))), calc(var(--radius) * (cos(var(--turn)) - 1)))
+      rotateX(calc(var(--turn) * -1rad));
+  }
+}
+
+/* The picture under his words. On phones the video melts down into his name. On
+   wider screens it melts to the right, into a soft copy of the same room, which
+   gets darker where the name sits. The room is as tall as the video, so the
+   two always line up. */
+.wl-voice {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: 69rem;
+  margin-inline: auto;
+  border-radius: 1.5rem;
+  background: #14131b;
+}
+.wl-voice-clip {
+  position: relative;
+  z-index: -1;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 640 / 1014;
+  mask-image: linear-gradient(to bottom, #000 84%, transparent 97%);
+}
+.wl-voice-name {
+  display: block;
+  margin-top: -9%;
+  padding: 0 1.5rem 1.5rem;
+}
+@media (min-width: 640px) {
+  .wl-voice {
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 1.7;
+    background: #14131b url("/assets/white-label/saddam-room.webp") left top / auto 100% no-repeat;
+  }
+  .wl-voice::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to top, rgb(10 10 14 / 0.6), transparent 70%),
+      linear-gradient(to right, transparent 24%, rgb(10 10 14 / 0.42) 46%, rgb(10 10 14 / 0.62));
+  }
+  .wl-voice-clip {
+    flex: none;
+    height: 100%;
+    aspect-ratio: 720 / 1037;
+    mask-image: linear-gradient(to right, #000 74%, rgb(0 0 0 / 0.72) 84%, rgb(0 0 0 / 0.22) 94%, transparent);
+  }
+  .wl-voice-name {
+    flex: 1;
+    margin-top: 0;
+    padding: 0 1.5rem clamp(1.5rem, 3.2vw, 3rem) clamp(0.5rem, 1.4vw, 1.25rem);
+  }
+}
+@media (min-width: 1024px) {
+  .wl-voice {
+    aspect-ratio: 1950 / 1037;
+  }
+}
+
+/* The projects. First the heading: small tilted pictures open up between its
+   words, and each one changes from project to project. */
+.wl-work-chip {
+  position: relative;
+  display: inline-block;
+  height: 0.8em;
+  vertical-align: -0.09em;
+  overflow: hidden;
+  border-radius: 0.2em;
+  background: #14131b;
+}
+.wl-work-chip img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1.7em;
+  height: 100%;
+  max-width: none;
+  margin-left: -0.85em;
+  object-fit: cover;
+}
+
+/* A slanted band of tall cards, from edge to edge. The margins make room for
+   its two ends, which sit higher and lower than the middle. */
+.wl-band {
+  --slant: 5deg;
+  --card: max(15.5rem, min(22.5vw, max(22rem, 14.5vw)));
+  width: 112vw;
+  margin-block: calc(4.9vw + 1.25rem) calc(4.9vw + 2rem);
+  margin-left: calc(50% - 56vw);
+  transform: rotate(calc(var(--slant) * -1));
+}
+.wl-band-row {
+  display: flex;
+  width: max-content;
+}
+.wl-band-row ul {
+  display: flex;
+}
+.wl-card {
+  position: relative;
+  flex: none;
+  width: calc(var(--card) + clamp(0.75rem, 1.2vw, 1.25rem));
+  padding-right: clamp(0.75rem, 1.2vw, 1.25rem);
+}
+.wl-card-face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 0.62;
+  padding: 1.25rem;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: #14131b;
+  color: #fff;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.wl-card-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  background:
+    linear-gradient(to top, rgb(10 10 14 / 0.94), rgb(10 10 14 / 0.7) max(38%, 10.75rem), transparent max(60%, 15.5rem)),
+    linear-gradient(to bottom, rgb(10 10 14 / 0.8), rgb(10 10 14 / 0.66) 4.5rem, transparent 8.25rem);
+}
+.wl-card-text {
+  position: relative;
+  z-index: 1;
+}
+/* The text grows with the card: about 14 to 16px on a phone, 16 to 19px on a
+   laptop. */
+.wl-card-niche,
+.wl-card-small,
+.wl-card-claim {
+  line-height: 1.375;
+}
+.wl-card-niche {
+  font-size: calc(var(--card) * 0.04 + 0.375rem);
+}
+.wl-card-small {
+  font-size: calc(var(--card) * 0.026 + 0.47rem);
+}
+.wl-card-claim {
+  font-size: calc(var(--card) * 0.05 + 0.17rem);
+}
+.wl-card-number {
+  display: block;
+  font-size: calc(var(--card) * 0.185);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+/* The card you point at turns upright to face you. */
+@media (hover: hover) {
+  .wl-card:hover {
+    z-index: 1;
+  }
+  .wl-card:hover .wl-card-face {
+    transform: rotate(var(--slant)) scale(1.07);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Two copies, so moving by half loops without a seam. */
+  .wl-band-row {
+    animation: wl-row-half 94s linear infinite;
+    will-change: transform;
+  }
+  .wl-work-chip img + img {
+    animation: wl-chip-turn 9s infinite;
+    animation-delay: var(--wait);
+    opacity: 0;
+  }
+}
+@keyframes wl-chip-turn {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  36%,
+  94% {
+    opacity: 0;
+  }
+}
+/* Less motion: the band stands still and can be scrolled by hand instead. */
+@media (prefers-reduced-motion: reduce) {
+  .wl-band {
+    overflow-x: auto;
+  }
+  .wl-band-row ul + ul {
+    display: none;
+  }
+}
+
+/* The steps, as three plain cards. This is what shows without JavaScript, with
+   less motion, or on a very short screen. */
+.wl-stage {
+  margin-inline: auto;
+  max-width: 80rem;
+  padding: 2.5rem 1.5rem 1.25rem;
+}
+.wl-ring {
+  display: none;
+}
+.wl-stage-steps {
+  display: grid;
+  gap: 1.25rem;
+}
+.wl-stage-steps > li {
+  border-radius: 1.5rem;
+  background: #f1f0f7;
+  padding: 1.75rem;
+}
+.wl-step-number {
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgb(92 69 253 / 0.1);
+  color: #5c45fd;
+  font-size: 1.0625rem;
+}
+.wl-step-title {
+  margin-top: 1.25rem;
+  font-size: 1.75rem;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+.wl-step-title span {
+  color: #5c45fd;
+  font-style: italic;
+}
+.wl-step-body {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.625;
+  color: rgb(10 10 14 / 0.7);
+}
+.wl-stage .wl-step-body {
+  text-wrap: balance;
+}
+@media (min-width: 768px) {
+  .wl-stage {
+    padding-inline: 3rem;
+  }
+  .wl-stage-steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* The same steps on a stage that stays put while you scroll. Steps.tsx sets:
+   --at        which step is in the middle, 0 to 2
+   What follows (.wl-steps-after) moves up into the empty space under the ring,
+   so it slides in below step 3. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 540px) {
+  .wl-steps,
+  .wl-steps-after {
+    --ring: min(92vw, 62svh, 600px);
+    --drop: 0rem;
+  }
+  .wl-steps {
+    margin-top: -9svh;
+    height: 240svh;
+  }
+  .wl-steps-after {
+    position: relative;
+    margin-top: min(0px, calc(var(--ring) / 2 + var(--drop) + 2rem - 50svh));
+  }
+  .wl-stage {
+    --body: 0.0435;
+    --disc: calc(var(--ring) * 0.88);
+    --gap: calc(var(--ring) * 0.5);
+    /* How much of the steps on either side can be seen. */
+    --side: 0;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    max-width: none;
+    padding: 0;
+  }
+  .wl-ring,
+  .wl-stage-steps > li {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+  }
+  /* The ring lies over the circles, so a passing circle never breaks it. */
+  .wl-ring {
+    z-index: 1;
+    display: block;
+    width: var(--ring);
+    height: var(--ring);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+  .wl-ring-dots {
+    stroke: rgb(10 10 14 / 0.22);
+    stroke-width: 7;
+    stroke-dasharray: 1 1;
+    transform-origin: 500px 500px;
+    transform: rotate(calc(var(--at) * 24deg));
+  }
+  .wl-stage-steps {
+    display: block;
+  }
+  .wl-stage-steps > li {
+    /* How far this step is from the middle, with and without its direction. */
+    --from: calc(var(--i) - var(--at));
+    --far: max(var(--from), -1 * var(--from));
+    display: flex;
+    width: var(--disc);
+    height: var(--disc);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* The words are gone while they cross the ring, so its line never runs
+       through them. They come back, paler, once they are past it. */
+    --inside: clamp(0, (0.48 - var(--far)) / 0.22, 1);
+    --outside: calc(var(--side) * clamp(0, (var(--far) - 0.84) / 0.16, 1) * clamp(0, 2 - var(--far), 1));
+    border: 1px solid rgb(10 10 14 / calc(0.16 * max(var(--inside), 1.5 * var(--side) * clamp(0, 2 - var(--far), 1))));
+    border-radius: 999px;
+    background: none;
+    padding: 0 calc(var(--disc) * 0.11);
+    text-align: center;
+    transform: translate(-50%, -50%) translateX(calc(var(--from) * var(--gap))) scale(calc(1 - 0.16 * min(var(--far), 1)));
+  }
+  .wl-stage-steps > li > * {
+    opacity: max(var(--inside), var(--outside));
+  }
+  .wl-step-number {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1rem;
+  }
+  .wl-step-title {
+    margin-top: 0.875rem;
+    font-size: clamp(1.5rem, calc(var(--ring) * 0.052), 2.25rem);
+  }
+  .wl-step-title span {
+    display: block;
+  }
+  .wl-step-body {
+    margin-top: 0.75rem;
+    font-size: clamp(0.875rem, calc(var(--ring) * var(--body)), 1.125rem);
+    line-height: 1.5;
+  }
+}
+/* Room for the circles on both sides, so they stop touching the ring. The menu
+   covers the top of the screen, so the middle sits a little lower. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 540px) and (min-width: 1024px) {
+  .wl-steps,
+  .wl-steps-after {
+    --ring: min(54vw, 78svh, 740px);
+    --drop: 1.75rem;
+  }
+  .wl-steps {
+    margin-top: -4svh;
+    height: 268svh;
+  }
+  .wl-stage {
+    --body: 0.029;
+    --disc: calc(var(--ring) * 0.66);
+    --gap: calc(var(--ring) * 0.79);
+    --side: 0.5;
+  }
+  .wl-ring,
+  .wl-stage-steps > li {
+    top: calc(50% + var(--drop));
+  }
+}
+
+/* The written reviews. Below 1024px: two rows that glide from left to right,
+   each with two copies of its cards, so moving by half loops without a seam.
+   Both move at the same speed. useGlide.ts handles holding and dragging. */
+.wl-reviews-row {
+  position: relative;
+  display: flex;
+  width: max-content;
+}
+.wl-reviews-row + .wl-reviews-row {
+  margin-top: 0.75rem;
+}
+.wl-reviews-row ul {
+  display: flex;
+}
+.wl-reviews-row li {
+  display: flex;
+  width: calc(min(78vw, 20rem) + 0.75rem);
+  padding-inline: 0.375rem;
+}
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .wl-reviews {
+    touch-action: pan-y pinch-zoom;
+  }
+  .wl-reviews-row {
+    animation: wl-row-half calc(var(--cards) * 9s) linear infinite reverse;
+    will-change: transform;
+  }
+  /* The second row starts part of a card further on, like bricks in a wall. */
+  .wl-reviews-row + .wl-reviews-row {
+    animation-delay: -13.5s;
+  }
+}
+/* Less motion: the rows stand still and can be scrolled by hand instead. */
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .wl-reviews {
+    overflow-x: auto;
+    padding-inline: 1.125rem;
+  }
+  .wl-reviews-row ul + ul {
+    display: none;
+  }
+}
+/* Three columns of three, in straight rows. */
+@media (min-width: 1024px) {
+  .wl-reviews {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(3, auto);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .wl-reviews-row,
+  .wl-reviews-row ul {
+    display: contents;
+  }
+  .wl-reviews-row ul + ul {
+    display: none;
+  }
+  .wl-reviews-row li {
+    width: auto;
+    padding: 0;
+  }
+}
+
+/* A row you swipe on phones, one card at a time. */
+.wl-swipe {
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.5rem;
+  scrollbar-width: none;
+}
+.wl-swipe::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 768px) {
+  .wl-swipe {
+    scroll-padding-inline: 3rem;
+  }
+}
+.wl-swipe > * {
+  scroll-snap-align: start;
+}
+/* Tabbing to a card that is off screen: do not snap back away from it. */
+.wl-swipe:has(:focus-visible) {
+  scroll-snap-type: none;
+}
+
+/* The brief form's window. */
+@media (prefers-reduced-motion: no-preference) {
+  .wl-dialog[open] {
+    animation: wl-dialog-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@keyframes wl-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* A fact we still need from the owner. Looks like a note, not like copy. */
+.wl-fill {
+  display: inline;
+  padding: 0.12em 0.5em;
+  border: 1px dashed #5c45fd;
+  border-radius: 8px;
+  background: #e4e0ff;
+  color: #2b2178;
+  font: 600 13px/1.7 Inter, Arial, sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* A menu link stops with the heading clear of the floating navbar. */
+.wl-page section[id] {
+  scroll-margin-top: 3rem;
+}
+@media (min-width: 1024px) {
+  .wl-page section[id] {
+    scroll-margin-top: 2rem;
+  }
+}
+
+/* No heading leaves one word alone on its last line. */
+.wl-page h1,
+.wl-page h2,
+.wl-page h3 {
+  text-wrap: balance;
+}
+
+/* Less motion: everything is simply there, in its final state. */
+@media (prefers-reduced-motion: reduce) {
+  .wl-page *,
+  .wl-page *::before,
+  .wl-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* No paragraph on this page ends with a single word on its own line. */
+.wl-page p,
+.wl-page [role="cell"] {
+  text-wrap: pretty;
+}
+
+/* No JavaScript: nothing waits to be revealed. */
+@media (scripting: none) {
+  .wl-page [style*="opacity:0;"],
+  .wl-page [style$="opacity:0"],
+  .wl-page [style*="transform:"],
+  .wl-page [style*="clip-path:"] {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+}

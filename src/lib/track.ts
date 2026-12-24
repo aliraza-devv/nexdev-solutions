@@ -15,6 +15,11 @@ export function emitGenerateLead(formName: FormName, leadType: LeadType): void {
   );
 }
 
+// The white-label page's brief form, after the server confirmed the email went out.
+export function emitBriefSubmit(): void {
+  window.dispatchEvent(new CustomEvent("nexdev:brief_submit"));
+}
+
 export function emitQualifyComplete(qualified: boolean): void {
   window.dispatchEvent(
     new CustomEvent("nexdev:qualify_complete", { detail: { qualified } }),

@@ -5,6 +5,7 @@ import {
   OWNER_TIME_ZONE,
   type NurtureStepKey,
 } from "./config";
+import type { BriefInput } from "../brief-input";
 import type { Answer } from "./cal";
 import { formatWhen } from "./schedule";
 
@@ -25,7 +26,7 @@ export interface Email {
 const URL_RE = /(https?:\/\/[^\s<]+)/g;
 
 function escapeHtml(value: string): string {
-  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
 function toHtml(text: string): string {
@@ -223,6 +224,23 @@ export function ownerNewReviewLead(input: {
       : "A thank-you email went out. Follow-ups run on their own until they book or unsubscribe.",
   );
   return ownerEmail("New lead: review request", blocks);
+}
+
+/** From the white-label page's "Send a brief" form. Reply goes to the agency. */
+export function ownerPartnerBrief(input: BriefInput): Email {
+  return ownerEmail(`New partner brief: ${input.website}`, [
+    "An agency sent a brief. Reply to this email to answer them.",
+    [
+      `Name: ${input.name}`,
+      `Email: ${input.email}`,
+      `Agency website: ${input.website}`,
+      `Platform: ${input.platform || "not chosen"}`,
+      `Deadline: ${input.deadline || "not given"}`,
+      `Links: ${input.links || "none"}`,
+    ].join("\n"),
+    "What their client needs:",
+    input.need,
+  ]);
 }
 
 export function ownerNewBooking(input: {

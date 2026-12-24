@@ -3,6 +3,7 @@ import type { CaseStudyData } from "../_components/types";
 export const CASE_STUDY: CaseStudyData = {
   agencyName: "NeXDev Solutions",
   client: "Innvente",
+  seoTitle: "Lead Funnel Case Study: Innvente, 71% Show Rate",
   heroEyebrow: "Case Study · Innvente · Y Combinator-Trusted Dev Agency",
   headline:
     "$63 per qualified founder lead from Meta ads for a Y Combinator-trusted dev agency.",

@@ -50,9 +50,12 @@ async function send(input: {
   }
 }
 
-/** To the owner. Returns the Resend id, or null when it was not sent. */
-export function sendOwnerEmail(email: Email, sendAt?: number): Promise<string | null> {
-  return send({ from: NOTIFY_FROM, to: OWNER_INBOX, email, sendAt });
+/**
+ * To the owner. Returns the Resend id, or null when it was not sent. Pass
+ * replyTo when the owner should be able to answer a person by hitting reply.
+ */
+export function sendOwnerEmail(email: Email, sendAt?: number, replyTo?: string): Promise<string | null> {
+  return send({ from: NOTIFY_FROM, to: OWNER_INBOX, email, sendAt, replyTo });
 }
 
 /** To a lead. Always carries an unsubscribe link and the one-click header. */

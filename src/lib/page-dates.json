@@ -1,6 +1,6 @@
 {
   "/": {
-    "lastModified": "2026-12-08",
+    "lastModified": "2026-12-25",
     "files": [
       "src/app/page.tsx",
       "src/app/_components/Hero.tsx",
@@ -13,89 +13,127 @@
       "src/app/_components/OurProcess.tsx",
       "src/app/_components/Deliverables.tsx",
       "src/app/_components/WhyUs.tsx",
+      "src/app/_components/Founder.tsx",
       "src/app/_components/FAQ.tsx"
     ]
   },
   "/book-call": {
-    "lastModified": "2026-12-08",
+    "lastModified": "2026-12-25",
     "files": [
       "src/app/book-call/page.tsx",
       "src/app/book-call/BookCall.tsx",
+      "src/app/book-call/CalendarEmbed.tsx",
+      "src/app/book-call/ClientVideo.tsx",
       "src/app/book-call/ReviewRequest.tsx"
     ]
   },
   "/case-studies": {
-    "lastModified": "2026-12-08",
+    "lastModified": "2026-12-25",
     "files": [
       "src/app/case-studies/page.tsx",
-      "src/app/case-studies/_components/CaseStudiesList.tsx"
+      "src/app/case-studies/_components/CaseStudiesList.tsx",
+      "src/app/case-studies/_components/case-studies.ts"
+    ]
+  },
+  "/white-label": {
+    "lastModified": "2026-12-25",
+    "files": [
+      "src/app/white-label/page.tsx",
+      "src/app/white-label/_components/Hero.tsx",
+      "src/app/white-label/_components/LogoRow.tsx",
+      "src/app/white-label/_components/AgencyProof.tsx",
+      "src/app/white-label/_components/Rules.tsx",
+      "src/app/white-label/_components/Audience.tsx",
+      "src/app/white-label/_components/Services.tsx",
+      "src/app/white-label/_components/ProofCards.tsx",
+      "src/app/white-label/_components/Founder.tsx",
+      "src/app/white-label/_components/Steps.tsx",
+      "src/app/white-label/_components/Compare.tsx",
+      "src/app/white-label/_components/PartnerReviews.tsx",
+      "src/app/white-label/_components/PartnerFAQ.tsx",
+      "src/app/white-label/_components/faq-data.ts",
+      "src/app/white-label/_components/facts.ts",
+      "src/app/white-label/_components/data.ts"
+    ]
+  },
+  "/white-label/book-call": {
+    "lastModified": "2026-12-25",
+    "files": [
+      "src/app/white-label/book-call/page.tsx"
+    ]
+  },
+  "/white-label/brief": {
+    "lastModified": "2026-12-25",
+    "files": [
+      "src/app/white-label/brief/page.tsx",
+      "src/app/white-label/_components/BriefForm.tsx"
     ]
   },
   "/case-studies/case-study-bamper": {
-    "lastModified": "2026-12-08",
+    "lastModified": "2026-12-25",
     "files": [
       "src/app/case-studies/case-study-bamper/page.tsx",
       "src/app/case-studies/case-study-bamper/data.ts"
     ]
   },
   "/case-studies/case-study-reality-cheque": {
-    "lastModified": "2026-12-08",
+    "lastModified": "2026-12-25",
     "files": [
       "src/app/case-studies/case-study-reality-cheque/page.tsx",
       "src/app/case-studies/case-study-reality-cheque/data.ts"
     ]
   },
   "/case-studies/case-study-reality-cheque-funnel": {
-    "lastModified": "2026-12-08",
+    "lastModified": "2026-12-25",
     "files": [
       "src/app/case-studies/case-study-reality-cheque-funnel/page.tsx",
       "src/app/case-studies/case-study-reality-cheque-funnel/data.ts"
     ]
   },
   "/case-studies/case-study-smarterform": {
-    "lastModified": "2026-12-08",
+    "lastModified": "2026-12-25",
     "files": [
       "src/app/case-studies/case-study-smarterform/page.tsx",
       "src/app/case-studies/case-study-smarterform/data.ts"
     ]
   },
   "/case-studies/case-study-thehdds": {
-    "lastModified": "2026-12-08",
+    "lastModified": "2026-12-25",
     "files": [
       "src/app/case-studies/case-study-thehdds/page.tsx",
       "src/app/case-studies/case-study-thehdds/data.ts"
     ]
   },
   "/case-studies/case-study-clenvia": {
-    "lastModified": "2026-12-08",
+    "lastModified": "2026-12-25",
     "files": [
       "src/app/case-studies/case-study-clenvia/page.tsx",
       "src/app/case-studies/case-study-clenvia/data.ts"
     ]
   },
   "/case-studies/case-study-shevat-vitamins": {
-    "lastModified": "2026-12-08",
+    "lastModified": "2026-12-25",
     "files": [
       "src/app/case-studies/case-study-shevat-vitamins/page.tsx",
       "src/app/case-studies/case-study-shevat-vitamins/data.ts"
     ]
   },
   "/case-studies/case-study-the-we-one": {
-    "lastModified": "2026-12-08",
+    "lastModified": "2026-12-25",
     "files": [
       "src/app/case-studies/case-study-the-we-one/page.tsx",
       "src/app/case-studies/case-study-the-we-one/data.ts"
     ]
   },
   "/case-studies/case-study-innvente": {
-    "lastModified": "2026-12-08",
+    "lastModified": "2026-12-25",
     "files": [
       "src/app/case-studies/case-study-innvente/page.tsx",
       "src/app/case-studies/case-study-innvente/data.ts"
     ]
   },
   "/case-studies/case-study-the-scaleup-lab": {
-    "lastModified": "2026-12-08",
+    "lastModified": "2026-12-25",
     "files": [
       "src/app/case-studies/case-study-the-scaleup-lab/page.tsx",
       "src/app/case-studies/case-study-the-scaleup-lab/data.ts"

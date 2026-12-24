@@ -56,7 +56,7 @@ const CallToActions = () => {
           <div className="flex flex-col sm-15:flex-row sm-15:gap-[5px] text-start bricolage-font-family text-[#f5f5f5] mt-4 md:mt-0 md:ml-[-2rem] z-10">
             <span className="font-light text-sm md:text-base sm-15:mt-[4.6px] bricolage-font-family">Loved by</span>
             <span className="font-bold text-lg md:text-lg bricolage-font-family">
-              200+ businesses
+              250+ businesses
             </span>
           </div>
         </div>
@@ -64,7 +64,7 @@ const CallToActions = () => {
           Your Business Deserves Great Designs
         </h2>
         <p className="text-[#f5f5f5] sm-991:font-extralight sm-13:text-lg max-2xl:text-xl sm-15:text-center mt-7 mb-7 4xl:w-[100%] w-[70%] sm-15:w-[100%] base-sm:w-[100%] base-sm:flex base-sm:justify-center bricolage-font-family">
-          After working with 200+ businesses since 2016, we know how to combine
+          After working with 250+ businesses since 2016, we know how to combine
           design, psychology, and marketing to create pages that don&apos;t just look
           good, but sell.
         </p>

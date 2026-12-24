@@ -9,6 +9,7 @@ import type { CaseStudyData } from "../_components/types";
 export const CASE_STUDY: CaseStudyData = {
   agencyName: "NeXDev Solutions",
   client: "Shevat Vitamins",
+  seoTitle: "Shopify Case Study: Shevat Vitamins Made $118K",
   backLink: { href: "/case-studies", label: "Back to case studies" },
   heroEyebrow: "Case Study · Shevat Vitamins · A Pet-Wellness Store Built From Zero",
   headline: "4.1% conversion rate for a pet-wellness store built from scratch.",

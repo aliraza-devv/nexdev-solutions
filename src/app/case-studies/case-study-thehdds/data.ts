@@ -3,6 +3,7 @@ import type { CaseStudyData } from "../_components/types";
 export const CASE_STUDY: CaseStudyData = {
   agencyName: "NeXDev Solutions",
   client: "The HDDs",
+  seoTitle: "Shopify Case Study: The HDDs, Built in 5 Weeks",
   heroEyebrow: "Case Study · The HDDs · Refurbished Storage, Built From Zero",
   headline: "How a brand-new store started getting orders before it even launched.",
   heroStat: "Organic orders in testing, before launch, with zero ad spend",

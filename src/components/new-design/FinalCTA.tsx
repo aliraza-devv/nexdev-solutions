@@ -32,8 +32,8 @@ export default function FinalCTA() {
             ))}
           </div>
           <div className="text-left">
-            <div className="text-white text-sm font-bold leading-none mb-1">200+</div>
-            <div className="text-white/40 text-[10px] uppercase tracking-wider font-medium">Satisfied clients</div>
+            <div className="text-white text-sm font-bold leading-none mb-1">250+</div>
+            <div className="text-white/40 text-[10px] uppercase tracking-wider font-medium">Businesses worked with</div>
           </div>
         </motion.div>
 

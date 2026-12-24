@@ -119,7 +119,7 @@ const Hero = () => {
             </div>
             <p className="text-[#f5f5f5] w-full mt-4 font-medium text-base sm:text-lg bricolage-font-family md:text-xl lg:text-2xl mb-14 z-10">
               <span className="gradient-text font-bold">NeXDev Solutions</span>{" "}
-              helped 200+ businesses convert{" "}
+              helped 250+ businesses convert{" "}
               <span className="gradient-text font-bold">55%</span> of web
               traffic into
               <br className="hidden md:block" /> paying customers with our
@@ -150,9 +150,9 @@ const Hero = () => {
                   </div>
                 </Link>
                 <div className="flex sm-842:ml-[15px] sm-786:mt-[10px] flex-col text-start bricolage-font-family text-white mt-4 md:mt-0 md:ml-[-2rem] z-10">
-                  <span className="font-bold text-lg md:text-xl">{`200+ ${width < 842 ? " Satisfied Clients" : ""}`}</span>
+                  <span className="font-bold text-lg md:text-xl">{`250+ ${width < 842 ? " Businesses Worked With" : ""}`}</span>
                   <span className="font-light sm-842:hidden text-sm sm-786:text-sm md:text-base">
-                    Satisfied clients
+                    Businesses worked with
                   </span>
                 </div>
               </div>

@@ -3,6 +3,60 @@
 Conversion experiments on nexdevsolutions.net. Newest first. Each entry says what
 changed, what we expect, and the one number that decides whether it worked.
 
+## 2026-12-24: Booking page gives reasons to book
+
+- Why: `/book-call` was a heading and a calendar. Client results and reviews only showed on
+  the thank-you page, after someone had booked. 4 people reached the page from 10 to 23 Dec.
+- Desktop: heading, the founder with a photo, and the three steps of the call down the left,
+  the calendar beside them. Phones: heading, calendar, then the steps. Below on both: three
+  results, a client's words with his video, three short answers and a "Pick a time" button
+  back up to the calendar. The review-by-email line moved under that button.
+- The video (8 MB) downloads only when someone presses play.
+- The calendar, its questions and its tracking are unchanged. Uses `public/assets/founder.webp`,
+  so publish that file with it.
+- Hypothesis: seeing proof and knowing what to expect makes more visitors pick a time.
+- Metric: booked calls per 100 visitors of `/book-call`. Judge it after about 100 visitors.
+
+## 2026-12-24: Search quick fixes and a Book button on phones
+
+- Home page: company details in code for Google and AI assistants (`src/lib/organization.ts`):
+  name, logo, email, founder, LinkedIn and Instagram. The founding year and location are left
+  out until confirmed, because the site says 2016 and Clutch says 2024.
+- Case study titles say what was built and the result, for example "Shopify Case Study: Bamper
+  Sold Out in 60 Days" (was "Bamper Case Study"). The empty publish date is gone from their code.
+- Each case study ends with links to three others. The list now lives in
+  `case-studies/_components/case-studies.ts`.
+- Phones and tablets: a "Book a Call" button sits next to the menu icon on every page with the
+  menu, `/white-label` included. Tracked as `nav_mobile`, like the button inside the menu.
+- Hypothesis: clearer titles bring searches beyond the brand name, and more phone visitors
+  reach the booking page.
+- Metric: Search Console impressions for searches without "nexdev" in them, 4 weeks after
+  release against the 4 weeks before.
+
+## 2026-12-24: Founder section on the home page, new "Why us" headline
+
+- Why: "Since 2016" did not build much trust on its own, and the home page did not show who
+  a visitor will deal with.
+- The first "Why us" card is headed "200+ Projects" (was "Since 2016"). The page already
+  claimed 200+ elsewhere.
+- New founder section between "Why us" and the FAQ, laid out like the one on the white-label
+  page with its own story: the security background, then studying what makes people buy. No
+  location line. It is its own copy (`_components/Founder.tsx`,
+  `public/assets/founder.webp`), so the home page does not depend on that page.
+- Hypothesis: seeing the real person behind the site makes visitors more willing to book.
+- Metric: booked calls per 100 home page visitors, 4 weeks after release against the 4 weeks
+  before.
+
+## 2026-12-23: White-label page for agencies
+
+- New page `/white-label` with its own booking page, and a brief form that opens on the page
+  or at `/white-label/brief`. The form emails the owner through `/api/brief`.
+- The offer is a paid pilot first, then per project or monthly. No prices on the page.
+- Facts still missing show as `[[FILL: ...]]`. Most sit in
+  `src/app/white-label/_components/facts.ts`. Fill them all before publishing.
+- Hypothesis: agencies that are not ready for a call will send a brief instead of leaving.
+- Metric: `wl_brief_submit` plus booked partner calls, per 100 visitors of `/white-label`.
+
 ## 2026-12-10: Contact page removed
 
 - The `/contact` page (it only said "coming soon") is deleted, on request, with its sitemap

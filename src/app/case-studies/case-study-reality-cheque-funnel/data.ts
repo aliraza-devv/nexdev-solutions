@@ -3,6 +3,7 @@ import type { CaseStudyData } from "../_components/types";
 export const CASE_STUDY: CaseStudyData = {
   agencyName: "NeXDev Solutions",
   client: "Reality Cheque DFY",
+  seoTitle: "Sales Funnel Case Study: Reality Cheque, 26X ROAS",
   heroEyebrow:
     "Case Study · Reality Cheque DFY · Done-For-You Systems for Agency Owners",
   headline:

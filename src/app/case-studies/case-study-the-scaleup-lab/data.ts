@@ -3,6 +3,7 @@ import type { CaseStudyData } from "../_components/types";
 export const CASE_STUDY: CaseStudyData = {
   agencyName: "NeXDev Solutions",
   client: "The Scaleup Lab",
+  seoTitle: "Lead Funnel Case Study: The Scaleup Lab",
   heroEyebrow:
     "Case Study · The Scaleup Lab · Crowdfunding Launch Agency Funnel",
   headline: "47% of Meta ad leads qualified as launch-ready product founders.",

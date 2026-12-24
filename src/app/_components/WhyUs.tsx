@@ -9,9 +9,9 @@ import { ComparisonSliderGraphic, ABTestGraphic, ProjectDashboardGraphic } from 
 const stats = [
   {
     Graphic: ComparisonSliderGraphic,
-    num: "Since 2016",
+    num: "500+ Websites",
     label: "We've fixed what other agencies broke.",
-    desc: "Most of our 200+ projects are rebuilds for founders who paid someone else for a pretty site that never sold. We find out why visitors leave before we touch a pixel.",
+    desc: "Most of them are rebuilds for founders who paid someone else for a pretty site that never sold. We find out why visitors leave before we touch a pixel.",
   },
   {
     Graphic: ABTestGraphic,

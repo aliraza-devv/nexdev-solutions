@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { CASE_STUDY } from "./data";
 import CaseStudyTemplate from "../_components/CaseStudyTemplate";
 import { caseStudyDescription } from "../_components/description";
+import { ORGANIZATION_ID } from "@/lib/organization";
 
-const title = `${CASE_STUDY.client} Case Study | ${CASE_STUDY.agencyName}`;
+const title = `${CASE_STUDY.seoTitle} | NeXDev`;
 const description = caseStudyDescription(CASE_STUDY);
 const path = "/case-studies/case-study-the-we-one";
 
@@ -23,8 +24,7 @@ export default function Page() {
     headline: title,
     about: CASE_STUDY.client,
     description,
-    author: { "@type": "Organization", name: CASE_STUDY.agencyName },
-    datePublished: CASE_STUDY.meta.year,
+    author: { "@type": "Organization", "@id": ORGANIZATION_ID, name: CASE_STUDY.agencyName },
     keywords: CASE_STUDY.meta.services.join(", "),
   };
 

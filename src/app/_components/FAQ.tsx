@@ -43,7 +43,7 @@ const faqs = [
   },
   {
     q: "I've been burned by an agency before. How is this different?",
-    a: "Most of the 200+ projects behind NeXDev are rebuilds for people in exactly that situation. The difference is the order we build in. We figure out why visitors leave before anyone opens a design tool, so the site sells first and looks good second, not the other way around.",
+    a: "Most of the 500+ websites NeXDev has built are rebuilds for people in exactly that situation. The difference is the order we build in. We figure out why visitors leave before anyone opens a design tool, so the site sells first and looks good second, not the other way around.",
   },
 ];
 

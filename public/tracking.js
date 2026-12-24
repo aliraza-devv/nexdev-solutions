@@ -75,6 +75,24 @@
     return "page";
   }
 
+  // The white-label page's own events. They come on top of cta_click, so the
+  // events GTM already uses stay as they are. Its locations are the spot on the
+  // page: hero, pricing, compare, final, sticky and so on.
+  function pushPartnerEvent(target) {
+    var link = target.closest('a[href^="/white-label/"]');
+    if (link) {
+      var href = link.getAttribute("href");
+      var spot = identifier(locationOf(link)).replace(/^partner_/, "").replace(/_brief$/, "") || "page";
+      if (href === "/white-label/book-call") push("wl_book_call_click", { cta_location: spot });
+      if (href === "/white-label/brief") push("wl_brief_open", { cta_location: spot });
+    }
+    // Opening counts, closing does not. This runs before the page reacts.
+    var question = target.closest('[data-track="faq"]');
+    if (question && question.getAttribute("aria-expanded") === "false") {
+      push("wl_faq_open", { faq_question: safeText(question.textContent) });
+    }
+  }
+
   function startForm(form) {
     var name = identifier(form.getAttribute("data-track-form"));
     if (!name || startedForms[name]) return;
@@ -99,6 +117,8 @@
       var nav = target.closest('[data-track="nav"]');
       if (nav) push("nav_click", { link_text: safeText(nav.textContent) });
     }
+
+    pushPartnerEvent(target);
 
     var link = target.closest("a[href]");
     if (!link) return;
@@ -138,6 +158,11 @@
     firedLeads[leadType] = true;
     push("generate_lead", { form_name: formName, lead_type: leadType });
     clarityEvent("generate_lead");
+  });
+
+  window.addEventListener("nexdev:brief_submit", function () {
+    push("wl_brief_submit", {});
+    clarityEvent("wl_brief_submit");
   });
 
   window.addEventListener("nexdev:qualify_complete", function (e) {

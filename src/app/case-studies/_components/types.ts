@@ -41,6 +41,10 @@ export type MetricItem =
 export interface CaseStudyData {
   agencyName: string;
   client: string;
+  // Browser tab and Google title, without the brand: what was built, the client
+  // and a result from this page. " | NeXDev" is added after it; keep the whole
+  // title under 60 characters.
+  seoTitle: string;
   // Optional back-to-index link shown above the hero. Omit to keep earlier
   // case studies rendering exactly as before.
   backLink?: { href: string; label: string };

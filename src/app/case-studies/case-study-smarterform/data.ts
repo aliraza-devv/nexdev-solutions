@@ -3,6 +3,7 @@ import type { CaseStudyData } from "../_components/types";
 export const CASE_STUDY: CaseStudyData = {
   agencyName: "NeXDev Solutions",
   client: "Smarterform",
+  seoTitle: "SaaS MVP Case Study: Smarterform, Built in 30 Days",
   heroEyebrow:
     "Case Study · Smarterform · Secure Form-Building SaaS for High-Stakes Firms",
   headline: "How a from-scratch SaaS product went from idea to funded in two weeks.",
@@ -40,7 +41,7 @@ export const CASE_STUDY: CaseStudyData = {
     },
   ],
   context: [
-    "Smarterform is a drag-and-drop tool for building complex, multi-step fonpmrms for law firms and compliance teams handling sensitive data. It started with no product, no recognition, just an idea and a serious problem to solve.",
+    "Smarterform is a drag-and-drop tool for building complex, multi-step forms for law firms and compliance teams handling sensitive data. It started with no product, no recognition, just an idea and a serious problem to solve.",
   ],
   challenge: {
     intro:

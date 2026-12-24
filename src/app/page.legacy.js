@@ -91,7 +91,7 @@ export default function Home() {
           <AboutFounder />
           <div className="pt-[90px]">
             <h1 className="text-[#f5f5f5] heading-primary sm-20:text-3xl sm-420:text-2xl min-sm:text-xl lg-5:bricolage-font-family flex justify-center items-center font-bold">
-              Trusted by 200+ Businesses
+              Trusted by 250+ Businesses
             </h1>
           </div>
           <div className="overflow-hidden">

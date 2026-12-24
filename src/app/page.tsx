@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/page-meta";
+import { ORGANIZATION_SCHEMA } from "@/lib/organization";
 import Navbar from "./_components/Navbar";
 import Hero from "./_components/Hero";
 import LogosStrip from "./_components/Logos";
@@ -12,6 +13,7 @@ import Testimonials from "./_components/Testimonials";
 import ReviewsMarquee from "./_components/ReviewsMarquee";
 import Deliverables from "./_components/Deliverables";
 import WhyUs from "./_components/WhyUs";
+import Founder from "./_components/Founder";
 import FAQ from "./_components/FAQ";
 import FinalCTA from "./_components/FinalCTA";
 
@@ -27,6 +29,10 @@ export const metadata = pageMetadata("/");
 export default function Home() {
   return (
     <main className="relative min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_SCHEMA) }}
+      />
       <Navbar />
       <div className="min-1281:flex min-1281:h-[100dvh] min-1281:flex-col">
         <Hero />
@@ -80,6 +86,7 @@ export default function Home() {
       />
       <Deliverables />
       <WhyUs />
+      <Founder />
       <FAQ />
       <FinalCTA />
       </div>

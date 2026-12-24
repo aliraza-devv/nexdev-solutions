@@ -24,6 +24,29 @@ export const PAGE_META = {
     title: "Book a Free Strategy Call | NeXDev Solutions",
     description: "Pick a time for your free 30-minute call. We'll show you what's costing you conversions. No pitch.",
   },
+  "/white-label": {
+    // [[FILL: social share image]] The current one is drawn by
+    // scripts/og-images.mjs. Put a new 1200x630 image in public/og to replace it.
+    image: "/og/white-label.png",
+    imageAlt: "Your agency's name on it. Our team behind it.",
+    title: "White-Label Web Design, Development and AI for Agencies | NeXDev",
+    description:
+      "Websites, funnels and AI automations built under your agency's name. Paid pilot first, fixed written quotes, NDA before every brief.",
+  },
+  "/white-label/book-call": {
+    image: "/og/partner-call.png",
+    imageAlt: "Book your partner call",
+    title: "Book a Partner Call | NeXDev Solutions",
+    description:
+      "30 minutes for agency owners. Bring one real project, and leave knowing which parts we'd take on and how it runs under your agency's name.",
+  },
+  "/white-label/brief": {
+    image: "/og/white-label.png",
+    imageAlt: "Your agency's name on it. Our team behind it.",
+    title: "Send a Project Brief | NeXDev Solutions",
+    description:
+      "For agencies: tell us what your client needs and get a fixed written quote. No call needed. Delivered under your agency's name.",
+  },
 } as const;
 
 export function pageMetadata(path: keyof typeof PAGE_META): Metadata {

@@ -37,12 +37,42 @@ function flattenToText(node: React.ReactNode): string {
   return "";
 }
 
+const HOME_QUICK_LINKS = [
+  { name: "Case studies", href: "/case-studies" },
+  { name: "Become a partner", href: "/white-label" },
+  { name: "Testimonials", href: "/#testimonials" },
+  { name: "Our Process", href: "/#how-it-works" },
+  { name: "FAQs", href: "/#faq" },
+];
+
 export default function FinalCTA({
   headline,
   subline,
+  ctaLabel = "Book Your Free Call",
+  ctaHref = "/book-call",
+  ctaLocation = "final_cta",
+  secondaryLink,
+  quickLinks = HOME_QUICK_LINKS,
+  clientCount = "250+",
+  note,
+  tagline = "Engineering high-converting digital experiences for ambitious brands.",
 }: {
   headline?: string;
   subline?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  ctaLocation?: string;
+  // An optional lower-commitment option under the main button, e.g. the
+  // white-label page's "Send a brief" email link.
+  secondaryLink?: { label: string; href: string; location: string };
+  // Pages with their own sections (white-label) pass their own footer links.
+  quickLinks?: { name: string; href: string }[];
+  // The number next to the client photos. Pass "" to leave both out.
+  clientCount?: React.ReactNode;
+  // One plain line under the buttons, instead of the line about open spots.
+  note?: string;
+  // The line under the logo.
+  tagline?: string;
 } = {}) {
   const primaryFont = "Arial, sans-serif";
   const secondaryFont = '"Inter", sans-serif';
@@ -69,6 +99,7 @@ export default function FinalCTA({
 
       <div className="mx-auto max-w-[1280px] px-6 md:px-12 relative z-10 flex flex-col items-center">
         {/* Satisfied Clients Badge */}
+        {clientCount ? (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -82,7 +113,7 @@ export default function FinalCTA({
                 className="w-10 h-10 rounded-full border-2 border-[#0A0A0E] overflow-hidden bg-gray-800"
               >
                 {/* Real client photos, no names attached here - decorative
-                    filler for the "200+ Satisfied clients" stat next to them,
+                    filler for the "250+ Businesses worked with" stat next to them,
                     which already carries the actual information. alt="" so
                     a screen reader doesn't announce nothing useful five times. */}
                 <Image
@@ -97,13 +128,14 @@ export default function FinalCTA({
           </div>
           <div className="text-left">
             <div className="text-white text-sm font-bold leading-none mb-1">
-              200+
+              {clientCount}
             </div>
-            <div className="text-white/40 text-[10px] uppercase tracking-wider font-medium">
-              Satisfied clients
+            <div className="text-white/60 text-[10px] uppercase tracking-wider font-medium">
+              Businesses worked with
             </div>
           </div>
         </motion.div>
+        ) : null}
 
         {/* Main Headline - same block-overflow-hidden slide-up reveal as the
             default heading below, just as one unit instead of hard-coded
@@ -248,10 +280,10 @@ export default function FinalCTA({
           className="mt-8 flex flex-col items-center gap-8 w-full max-w-md sm:max-w-none"
         >
           <Link
-            href="/book-call"
+            href={ctaHref}
             data-cursor="cta"
             data-track="cta"
-            data-track-location="final_cta"
+            data-track-location={ctaLocation}
             className="w-full sm:w-auto"
           >
             <motion.button
@@ -260,23 +292,42 @@ export default function FinalCTA({
               className="group relative flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#5C45FD] px-5 py-3 sm:py-2.5 text-sm font-bold text-white shadow-lg shadow-[#5C45FD]/25 transition-all hover:bg-[#4a36e0]"
               style={{ fontFamily: primaryFont }}
             >
-              Book Your Free Call
+              {ctaLabel}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </motion.button>
           </Link>
 
-          {/* items-start, not items-center: with items-center the dot
+          {secondaryLink ? (
+            <a
+              href={secondaryLink.href}
+              data-cursor="button"
+              data-track="cta"
+              data-track-location={secondaryLink.location}
+              className="-mt-3 text-sm font-semibold text-white/80 underline decoration-white/30 underline-offset-[6px] transition-colors hover:text-white hover:decoration-[#A89BFF]"
+              style={{ fontFamily: secondaryFont }}
+            >
+              {secondaryLink.label}
+            </a>
+          ) : null}
+
+          {note ? (
+            <p className="px-4 text-center text-[15px] leading-relaxed text-white/70" style={{ fontFamily: secondaryFont }}>
+              {note}
+            </p>
+          ) : (
+          /* items-start, not items-center: with items-center the dot
               vertically centers against the whole wrapped 2-line block
               on mobile, landing in the gap between the lines instead of
               next to either one. Top-aligning it against the first line
               (plus a hair of margin to sit on its cap-height, not its
-              very top edge) is what actually reads as "aligned". */}
+              very top edge) is what actually reads as "aligned". */
           <div className="flex items-start justify-center gap-2.5 px-4 text-center max-w-[290px] sm:max-w-none">
             <div className="mt-[3px] h-1.5 w-1.5 rounded-full bg-[#22C55E] shrink-0 shadow-[0_0_8px_#22C55E] sm:mt-[5px]" />
             <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.08em] sm:tracking-[0.1em] text-white/80 uppercase leading-relaxed text-center">
               4 to 6 spots open per month. Currently accepting new clients.
             </span>
           </div>
+          )}
         </motion.div>
 
         {/* Footer Content */}
@@ -298,8 +349,7 @@ export default function FinalCTA({
                 className="text-zinc-400 text-sm max-w-sm mt-3 leading-relaxed"
                 style={{ fontFamily: secondaryFont }}
               >
-                Engineering high-converting digital experiences for ambitious
-                brands.
+                {tagline}
               </p>
 
               {/* Social Links Side-by-Side (Icons only) */}
@@ -348,7 +398,7 @@ export default function FinalCTA({
             {/* Column 2: Quick Links */}
             <div className="col-span-1 md:col-span-3 flex flex-col items-start gap-4">
               <div
-                className="text-[11px] font-bold text-[#5C45FD] uppercase tracking-[0.2em] mb-2"
+                className="text-[11px] font-bold text-[#8E7DFF] uppercase tracking-[0.2em] mb-2"
                 style={{ fontFamily: secondaryFont }}
               >
                 Quick Links
@@ -357,44 +407,24 @@ export default function FinalCTA({
                 className="flex flex-col gap-1 -ml-1 text-sm font-medium text-zinc-300"
                 style={{ fontFamily: secondaryFont }}
               >
-                <Link
-                  href="/case-studies"
-                  data-cursor="button"
-                  className="hover:text-white transition-colors py-1.5 px-1"
-                >
-                  Case studies
-                </Link>
-                <Link
-                  href="/#testimonials"
-                  onClick={(e) => handleAnchorClick(e, "/#testimonials")}
-                  data-cursor="button"
-                  className="hover:text-white transition-colors py-1.5 px-1"
-                >
-                  Testimonials
-                </Link>
-                <Link
-                  href="/#how-it-works"
-                  onClick={(e) => handleAnchorClick(e, "/#how-it-works")}
-                  data-cursor="button"
-                  className="hover:text-white transition-colors py-1.5 px-1"
-                >
-                  Our Process
-                </Link>
-                <Link
-                  href="/#faq"
-                  onClick={(e) => handleAnchorClick(e, "/#faq")}
-                  data-cursor="button"
-                  className="hover:text-white transition-colors py-1.5 px-1"
-                >
-                  FAQs
-                </Link>
+                {quickLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={(e) => handleAnchorClick(e, link.href)}
+                    data-cursor="button"
+                    className="hover:text-white transition-colors py-1.5 px-1"
+                  >
+                    {link.name}
+                  </Link>
+                ))}
               </div>
             </div>
 
             {/* Column 3: Contact */}
             <div className="col-span-1 md:col-span-3 flex flex-col items-start gap-4">
               <div
-                className="text-[11px] font-bold text-[#5C45FD] uppercase tracking-[0.2em] mb-2"
+                className="text-[11px] font-bold text-[#8E7DFF] uppercase tracking-[0.2em] mb-2"
                 style={{ fontFamily: secondaryFont }}
               >
                 Contact
@@ -429,7 +459,7 @@ export default function FinalCTA({
 
           {/* Bottom Row: Legal */}
           <div
-            className="w-full flex flex-col md:flex-row items-center justify-between gap-4 pb-8 text-[10px] font-semibold tracking-wider text-zinc-500"
+            className="w-full flex flex-col md:flex-row items-center justify-between gap-4 pb-8 text-[10px] font-semibold tracking-wider text-zinc-400"
             style={{ fontFamily: secondaryFont }}
           >
             <div>© 2026 NEXDEV SOLUTIONS. ALL RIGHTS RESERVED.</div>
@@ -459,9 +489,9 @@ export default function FinalCTA({
             </div>
           </div>
 
-          {/* Huge NEXDEV Watermark, each letter rises into place on scroll into view */}
+          {/* Huge NEXDEV Watermark: letters rise into place, and light up under the cursor */}
           <div
-            className="w-full mt-12 mb-0 select-none pointer-events-none overflow-hidden flex justify-center"
+            className="w-full mt-12 mb-0 select-none flex justify-center"
             style={{ aspectRatio: "1440 / 220" }}
           >
             <FooterWatermarkReveal />

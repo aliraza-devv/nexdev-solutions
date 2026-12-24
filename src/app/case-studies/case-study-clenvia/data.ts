@@ -9,6 +9,7 @@ import type { CaseStudyData } from "../_components/types";
 export const CASE_STUDY: CaseStudyData = {
   agencyName: "NeXDev Solutions",
   client: "Clenvia",
+  seoTitle: "Shopify Case Study: Clenvia Made $142K in 90 Days",
   backLink: { href: "/case-studies", label: "Back to case studies" },
   heroEyebrow: "Case Study · Clenvia · A Supplement Brand Built From Zero",
   headline: "3.8% conversion rate for a supplement brand we launched from scratch.",

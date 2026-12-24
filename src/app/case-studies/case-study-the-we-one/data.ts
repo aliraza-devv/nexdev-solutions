@@ -3,6 +3,7 @@ import type { CaseStudyData } from "../_components/types";
 export const CASE_STUDY: CaseStudyData = {
   agencyName: "NeXDev Solutions",
   client: "The We One",
+  seoTitle: "Lead Funnel Case Study: The We One, 42% Qualified",
   heroEyebrow: "Case Study · The We One · Amazon Growth Agency Funnel",
   headline: "42% of Meta ad leads qualified before they touched the calendar.",
   heroStat: "42% qualified lead rate and a 74% show rate on Meta ad traffic",

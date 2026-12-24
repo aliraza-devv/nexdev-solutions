@@ -3,6 +3,7 @@ import type { CaseStudyData } from "../_components/types";
 export const CASE_STUDY: CaseStudyData = {
   agencyName: "NeXDev Solutions",
   client: "Bamper",
+  seoTitle: "Shopify Case Study: Bamper Sold Out in 60 Days",
   heroEyebrow: "Case Study · Bamper · Bamboo Toilet Paper, Built From Zero",
   headline: "How a brand-new bamboo brand sold out its inventory in 60 days.",
   heroStat: "Sold out in 60 days at a 4.2% conversion rate",

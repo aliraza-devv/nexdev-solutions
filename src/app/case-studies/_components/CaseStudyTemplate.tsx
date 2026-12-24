@@ -52,6 +52,7 @@ import type {
 } from "./types";
 import Navbar from "../../_components/Navbar";
 import SiteFooter from "../../_components/FinalCTA";
+import RelatedCaseStudies from "./RelatedCaseStudies";
 
 const ACCENT = "#5C45FD";
 const METRIC_ICONS = [TrendingUp, MousePointerClick, BarChart3];
@@ -862,6 +863,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             <ResultsSustained data={data} />
           </>
         )}
+        <RelatedCaseStudies />
       </main>
       <SiteFooter headline={data.finalCta?.headline} subline={data.finalCta?.subline} />
     </div>

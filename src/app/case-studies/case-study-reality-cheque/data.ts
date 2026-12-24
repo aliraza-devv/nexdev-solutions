@@ -3,6 +3,7 @@ import type { CaseStudyData } from "../_components/types";
 export const CASE_STUDY: CaseStudyData = {
   agencyName: "NeXDev Solutions",
   client: "Reality Cheque",
+  seoTitle: "Coaching Website Case Study: Reality Cheque",
   heroEyebrow: "Case Study · Reality Cheque · The Community for Agency Owners",
   headline:
     "How a website they'd almost given up on drove 407 paid signups in 24 hours.",

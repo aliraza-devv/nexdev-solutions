@@ -6,7 +6,7 @@ import { emitGenerateLead } from "@/lib/track";
 
 type Status = "idle" | "sending" | "done" | "error";
 
-// Sits under the calendar. Collapsed by default: until a visitor opens it,
+// Sits at the end of the booking page. Collapsed by default: until a visitor opens it,
 // this is one sentence and a button, with no inputs and no network calls, so
 // it cannot slow the calendar down.
 export default function ReviewRequest() {
@@ -64,7 +64,7 @@ export default function ReviewRequest() {
   }
 
   return (
-    <div className="mx-auto mt-6 w-full max-w-[850px] text-center text-sm text-zinc-500">
+    <div className="mt-2.5 w-full text-sm text-zinc-600">
       {status === "done" ? (
         <p role="status" className="font-medium text-zinc-700">
           Thanks, got it. Watch your inbox.
@@ -88,7 +88,7 @@ export default function ReviewRequest() {
             <form
               id="review-request-form"
               onSubmit={onSubmit}
-              className="mx-auto mt-4 flex max-w-md flex-col gap-2 text-left"
+              className="mt-4 flex max-w-md flex-col gap-2"
             >
               <label htmlFor="review-email" className="sr-only">
                 Email
@@ -130,11 +130,11 @@ export default function ReviewRequest() {
                 {status === "sending" ? "Sending..." : "Send me the review"}
               </button>
               {message && (
-                <p role="alert" className="text-center text-sm text-red-600">
+                <p role="alert" className="text-sm text-red-600">
                   {message}
                 </p>
               )}
-              <p className="text-center text-xs text-zinc-400">
+              <p className="text-xs text-zinc-500">
                 We only use your details to send your review and follow-ups. Unsubscribe any time.{" "}
                 <Link href="/privacy-policy" className="underline">
                   Privacy Policy

@@ -13,6 +13,8 @@ const IMAGES = {
   home: { lines: ["Most websites just sit there.", "Yours will *sell.*"], sub: "Conversion-focused web design and development" },
   "case-studies": { lines: ["Real results,", "real clients."], sub: "407 paid signups in 24 hours  ·  26X ROAS  ·  Sold out in 60 days" },
   "book-call": { lines: ["Book your free", "strategy call"], sub: "30 minutes. No pitch." },
+  "white-label": { lines: ["Your agency's name on it.", "Our team *behind* it."], sub: "White-label web design, development, AI solutions and branding" },
+  "partner-call": { lines: ["Book your", "*partner* call"], sub: "30 minutes for agency owners. NDA first." },
 };
 
 const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

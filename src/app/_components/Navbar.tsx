@@ -9,17 +9,34 @@ import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import { useLenisScrollTo } from "@/hooks/use-lenis-scroll-to";
 
+const HOME_LINKS = [
+  { name: "Results", href: "/#results" },
+  // "The Math" is hidden while the calculator section is hidden (page.tsx).
+  // { name: "The Math", href: "/#calculator" },
+  { name: "How It Works", href: "/#how-it-works" },
+  { name: "FAQs", href: "/#faq" },
+  { name: "Become a Partner", href: "/white-label" },
+];
+
 export default function Navbar({
+  links: navLinks = HOME_LINKS,
   ctaLabel = "Book Your Free Call",
   ctaHref = "/book-call",
+  tone = "light",
 }: {
+  // Pages with their own sections (white-label) pass their own links.
+  links?: { name: string; href: string }[];
   ctaLabel?: string;
   ctaHref?: string;
+  // "dark" is for pages whose first screen is dark: before scrolling, the bar
+  // is see-through with white text. Once scrolled it is the usual white bar.
+  tone?: "light" | "dark";
 } = {}) {
   const [scrolled, setScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
   const scrollTo = useLenisScrollTo();
+  const onDark = tone === "dark" && !scrolled;
 
   // Same-page hash links ease there with Lenis. A hash link to a different
   // route falls through to Next's normal navigation, then SmoothScroll
@@ -54,14 +71,6 @@ export default function Navbar({
     };
   }, [isOpen]);
 
-  const navLinks = [
-    { name: "Results", href: "/#results" },
-    // "The Math" is hidden while the calculator section is hidden (page.tsx).
-    // { name: "The Math", href: "/#calculator" },
-    { name: "How It Works", href: "/#how-it-works" },
-    { name: "FAQs", href: "/#faq" },
-  ];
-
   return (
     <>
       <nav
@@ -69,7 +78,9 @@ export default function Navbar({
           "drop-in fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out",
           scrolled
             ? "mt-4 mx-4 md:mx-auto md:max-w-[1200px] bg-white/90 backdrop-blur-xl border border-white/30 shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] rounded-xl py-3"
-            : "bg-white/40 backdrop-blur-md border-b border-black/5 py-4",
+            : onDark
+              ? "bg-transparent border-b border-white/10 py-4"
+              : "bg-white/40 backdrop-blur-md border-b border-black/5 py-4",
         )}
       >
         <div
@@ -85,7 +96,7 @@ export default function Navbar({
               className="relative h-7 w-36 md:h-8 md:w-40"
             >
               <Image
-                src="/assets/nexdev-full-logo-black.png"
+                src={onDark ? "/assets/nexdev-full-logo.png" : "/assets/nexdev-full-logo-black.png"}
                 alt="NeXDev Logo"
                 fill
                 sizes="(min-width: 768px) 160px, 144px"
@@ -104,7 +115,17 @@ export default function Navbar({
                 onClick={(e) => handleAnchorClick(e, item.href)}
                 data-cursor="button"
                 data-track="nav"
-                className="text-[15px] font-medium text-[#0A0A0E]/80 transition-colors hover:text-[#5C45FD]"
+                aria-current={item.href === pathname ? "page" : undefined}
+                className={cn(
+                  "text-[15px] font-medium transition-colors hover:text-[#5C45FD]",
+                  item.href === pathname
+                    ? onDark
+                      ? "text-[#A89BFF]"
+                      : "text-[#5C45FD]"
+                    : onDark
+                      ? "text-white/80 hover:text-white"
+                      : "text-[#0A0A0E]/80",
+                )}
               >
                 {item.name}
               </Link>
@@ -124,12 +145,25 @@ export default function Navbar({
             </Link>
           </div>
 
-          {/* Mobile Burger Menu Icon */}
-          <div className="flex items-center lg:hidden">
+          {/* Phones and tablets: a short booking button next to the menu icon.
+              Left out on very narrow screens, where it would crowd the logo. */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <Link
+              href={ctaHref}
+              data-cursor="cta"
+              data-track="cta"
+              data-track-location="nav_mobile"
+              className="hidden whitespace-nowrap rounded-full bg-[#5C45FD] px-4 py-2.5 text-[13px] font-bold leading-none text-white transition-colors hover:bg-[#4a36e0] [@media(min-width:350px)]:block"
+            >
+              Book a Call
+            </Link>
             <button
               onClick={() => setIsOpen(true)}
               data-cursor="button"
-              className="p-1.5 rounded-full text-[#0A0A0E]/80 hover:text-[#5C45FD] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5C45FD] focus-visible:ring-offset-2"
+              className={cn(
+                "p-1.5 rounded-full hover:text-[#5C45FD] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5C45FD] focus-visible:ring-offset-2",
+                onDark ? "text-white" : "text-[#0A0A0E]/80",
+              )}
               aria-label="Toggle Menu"
             >
               <Menu className="h-6 w-6" />
@@ -201,7 +235,11 @@ export default function Navbar({
                           handleAnchorClick(e, item.href);
                         }}
                         data-track="nav"
-                        className="block py-2 text-[15px] font-semibold text-[#0A0A0E]/70 transition-colors hover:text-[#5C45FD]"
+                        aria-current={item.href === pathname ? "page" : undefined}
+                        className={cn(
+                          "block py-2 text-[15px] font-semibold transition-colors hover:text-[#5C45FD]",
+                          item.href === pathname ? "text-[#5C45FD]" : "text-[#0A0A0E]/70",
+                        )}
                       >
                         {item.name}
                       </Link>
