@@ -1,0 +1,123 @@
+<!doctype html>
+<!--
+  Direction C: "SYNC strip"
+  Top row: NeXDev symbol, headline with one proof line, CTA pill.
+  Bottom row: four bold tiles S / Y / N / C with the layer names, filled with
+  one continuous gradient from #5c45fd to #a89bff that runs across the strip.
+  Overview only: letter + layer name, no descriptions.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Banner C: SYNC strip</title>
+<link rel="stylesheet" href="banner.css">
+<style>
+  .c {
+    background:
+      radial-gradient(640px 200px at 50% 0%, rgba(92, 69, 253, 0.20), rgba(92, 69, 253, 0) 70%),
+      var(--dark);
+    padding: 30px 40px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* ---------- top row ---------- */
+  .c .top {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .c .symbol { height: 74px; width: auto; display: block; flex: none; }
+  .c .titles { flex: 1; }
+  .c h1 {
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .c .proof {
+    margin-top: 10px;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--light);
+  }
+  .c .proof b { color: var(--lilac); font-weight: 700; }
+  .c .cta {
+    flex: none;
+    padding: 18px 28px 18px 30px;
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(92, 69, 253, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  /* ---------- SYNC tiles ---------- */
+  .c .tiles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    height: 128px;
+  }
+  .c .tile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 0 22px;
+    border-radius: 18px;
+    overflow: hidden;
+    color: var(--dark);
+    /* One gradient spanning the full 1120px strip; each tile shows its slice,
+       so the four tiles read as a single sweep from #5c45fd to #a89bff. */
+    background-image: linear-gradient(90deg, #5c45fd, #a89bff);
+    background-size: 1120px 100%;
+  }
+  .c .tile:nth-child(1) { background-position: 0 0; }
+  .c .tile:nth-child(2) { background-position: -283px 0; }
+  .c .tile:nth-child(3) { background-position: -566px 0; }
+  .c .tile:nth-child(4) { background-position: -849px 0; }
+  /* soft top highlight so the tiles feel solid, not flat stickers */
+  .c .tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 55%);
+    pointer-events: none;
+  }
+  .c .letter {
+    position: relative;
+    font-size: 96px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    width: 64px;
+    text-align: center;
+  }
+  .c .name {
+    position: relative;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+  }
+</style>
+</head>
+<body>
+<main class="banner c" id="banner">
+  <div class="top">
+    <img class="symbol" src="assets/symbol.png" alt="NeXDev Solutions">
+    <div class="titles">
+      <h1>Websites that <span class="accent">sell.</span></h1>
+      <div class="proof">SYNC™: the 4-layer method behind <b>407 paid signups in 24 hrs</b></div>
+    </div>
+    <div class="cta">Book a strategy call <span class="arrow">→</span></div>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><span class="letter">S</span><span class="name">Sales<br>Architecture</span></div>
+    <div class="tile"><span class="letter">Y</span><span class="name">Narrative<br>Design</span></div>
+    <div class="tile"><span class="letter">N</span><span class="name">Neuro<br>Persuasion</span></div>
+    <div class="tile"><span class="letter">C</span><span class="name">Conversion<br>Engineering</span></div>
+  </div>
+</main>
+</body>
+</html>

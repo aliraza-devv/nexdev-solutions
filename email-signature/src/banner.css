@@ -1,0 +1,99 @@
+/*
+  Shared base for the three signature banners.
+
+  Every banner is a 1200 x 300 CSS-pixel page that render.mjs screenshots at
+  deviceScaleFactor 1, so 1 CSS px = 1 image px. The email shows it at 600 x 150,
+  which makes it sharp on retina screens.
+
+  Brand rules applied here:
+  - Colors: only the four brand colors below plus pure white for text on dark.
+    Glows and glass effects are the same colors at lower opacity.
+  - Font: Inter, the font the live site loads (next/font in src/app/layout.js).
+    The file is the site's own latin subset, copied into ./fonts.
+  - Text is never smaller than 22px here (11px once shown at half size).
+*/
+
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/inter-latin-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+:root {
+  --dark: #161616;    /* brand dark, every banner background */
+  --purple: #5c45fd;  /* brand primary */
+  --light: #f5f5f5;   /* brand light */
+  --lilac: #a89bff;   /* brand light purple */
+  --white: #ffffff;   /* text on dark only */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 1200px;
+  height: 300px;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+body {
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+/* The banner itself. render.mjs clips the screenshot to this box. */
+.banner {
+  position: relative;
+  width: 1200px;
+  height: 300px;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+/* Logo lockup: the untouched NexDev-07 symbol next to the white wordmark taken
+   from the official white lockup (NexDev Solutions-06). Only repositioned. */
+.lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lockup .symbol {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+.lockup .wordmark {
+  display: block;
+  height: 78%;
+  width: auto;
+}
+
+/* Pill / button CTA shared look: solid brand purple, white label. */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--purple);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.cta .arrow {
+  font-weight: 600;
+  transform: translateY(-1px);
+}
+
+.accent {
+  color: var(--lilac);
+}

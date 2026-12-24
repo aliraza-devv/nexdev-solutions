@@ -1,0 +1,195 @@
+<!doctype html>
+<!--
+  Direction B: "Browser frame"
+  The whole banner is a minimal dark browser window: three dots, a tab with the
+  NeXDev symbol, and a URL bar reading nexdevsolutions.net. Inside the page:
+  the headline, one proof line and a purple CTA button with a cursor on it.
+  Reads as "web agency" at a glance.
+  The three window dots use brand colors, not the usual red/yellow/green.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Banner B: Browser frame</title>
+<link rel="stylesheet" href="banner.css">
+<style>
+  .b {
+    background:
+      radial-gradient(700px 260px at 50% 120%, rgba(92, 69, 253, 0.28), rgba(92, 69, 253, 0) 70%),
+      var(--dark);
+    padding: 18px 20px;
+  }
+
+  /* ---------- window ---------- */
+  .b .window {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(245, 245, 245, 0.14);
+    background: rgba(245, 245, 245, 0.035);
+    box-shadow: 0 20px 60px rgba(92, 69, 253, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  /* ---------- title bar ---------- */
+  .b .bar {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 0 20px;
+    background: rgba(245, 245, 245, 0.05);
+    border-bottom: 1px solid rgba(245, 245, 245, 0.10);
+  }
+  .b .dots { display: flex; gap: 10px; }
+  .b .dots i {
+    display: block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+  }
+  .b .dots i:nth-child(1) { background: var(--purple); }
+  .b .dots i:nth-child(2) { background: var(--lilac); }
+  .b .dots i:nth-child(3) { background: rgba(245, 245, 245, 0.35); }
+
+  /* active tab: the favicon is the real symbol, colors untouched */
+  .b .tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 42px;
+    padding: 0 18px 0 14px;
+    border-radius: 10px;
+    background: rgba(245, 245, 245, 0.08);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--light);
+    white-space: nowrap;
+  }
+  .b .tab img { height: 24px; width: auto; display: block; }
+
+  .b .url {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: rgba(22, 22, 22, 0.75);
+    border: 1px solid rgba(245, 245, 245, 0.10);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--light);
+  }
+  .b .url .lock { width: 16px; height: 20px; flex: none; }
+
+  /* ---------- page content ---------- */
+  .b .page {
+    position: absolute;
+    top: 61px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 64px 0 52px;
+  }
+  /* faint layout grid in the page, like a site being built */
+  .b .page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(245, 245, 245, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245, 245, 245, 0.045) 1px, transparent 1px);
+    background-size: 40px 40px;
+    -webkit-mask-image: radial-gradient(600px 220px at 72% 50%, #000, transparent 80%);
+            mask-image: radial-gradient(600px 220px at 72% 50%, #000, transparent 80%);
+  }
+  .b .copy { position: relative; }
+  .b h1 {
+    font-size: 62px;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+  .b .proof {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--light);
+  }
+  .b .proof .num { color: var(--lilac); }
+  /* small rising-arrow badge before the proof line */
+  .b .proof .badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: rgba(168, 155, 255, 0.16);
+    display: grid;
+    place-items: center;
+  }
+
+  .b .cta-wrap { position: relative; }
+  .b .cta {
+    padding: 22px 32px;
+    border-radius: 14px;
+    box-shadow: 0 14px 34px rgba(92, 69, 253, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  /* pointer cursor resting on the button: says "click me" without words */
+  .b .cursor {
+    position: absolute;
+    right: 18px;
+    bottom: -30px;
+    width: 34px;
+    height: 40px;
+    filter: drop-shadow(0 4px 8px rgba(22, 22, 22, 0.6));
+  }
+</style>
+</head>
+<body>
+<main class="banner b" id="banner">
+  <div class="window">
+    <div class="bar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="tab"><img src="assets/symbol.png" alt="">NeXDev Solutions</div>
+      <div class="url">
+        <svg class="lock" viewBox="0 0 16 20" aria-hidden="true">
+          <rect x="1" y="8" width="14" height="11" rx="3" fill="#a89bff"/>
+          <path d="M4 8V5.5a4 4 0 0 1 8 0V8" fill="none" stroke="#a89bff" stroke-width="2.2"/>
+        </svg>
+        <span>nexdevsolutions.net</span>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="copy">
+        <h1>Websites that <span class="accent">sell.</span></h1>
+        <div class="proof">
+          <span class="badge">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 15 L8.5 9.5 L11.5 12.5 L17 7" fill="none" stroke="#a89bff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12.5 6.5 H17.5 V11.5" fill="none" stroke="#a89bff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span><span class="num">70+</span> qualified leads in 2 weeks</span>
+        </div>
+      </div>
+
+      <div class="cta-wrap">
+        <div class="cta">Book a strategy call <span class="arrow">→</span></div>
+        <svg class="cursor" viewBox="0 0 34 40" aria-hidden="true">
+          <path d="M3 2 L3 32 L11 25 L16.5 37 L22 34.5 L16.5 23 L27 22.5 Z" fill="#ffffff" stroke="#161616" stroke-width="2.4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

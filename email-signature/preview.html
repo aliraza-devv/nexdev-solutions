@@ -1,0 +1,297 @@
+<!doctype html>
+<!--
+  Local preview for Ali Raza's email signature. Open it straight from disk.
+
+  What it shows, for each banner direction (A, B, C) side by side:
+    1. the three banners at full 1200 x 300 size
+    2. desktop email, light mode      (600px signature)
+    3. desktop email, dark mode
+    4. phone email, light mode        (375px screen)
+    5. phone email, dark mode
+    6. phone, full color inversion    (how Gmail on iPhone treats dark mode)
+    7. desktop email with images blocked (Outlook's default for new senders)
+
+  Every cell runs the real signature HTML from signature-template.js, so what
+  you see here is what gets pasted. The mail client chrome around it (white /
+  #1e1e1e backgrounds, phone frame) is only a stand-in for Gmail, Outlook and
+  Apple Mail. render.mjs screenshots each <section data-shot> to ./screenshots.
+  This page is a tool: it uses classes and scripts freely. The signature does not.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeXDev email signature: preview</title>
+<style>
+  :root {
+    --dark: #161616;
+    --purple: #5c45fd;
+    --light: #f5f5f5;
+    --lilac: #a89bff;
+    --client-dark: #1e1e1e;   /* stand-in for Gmail / Outlook / Apple Mail dark mode */
+    --col: 660px;             /* one direction column */
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--light);
+    color: var(--dark);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+  }
+  header.page {
+    padding: 40px 40px 8px;
+  }
+  header.page h1 { margin: 0; font-size: 30px; letter-spacing: -0.02em; }
+  header.page p { margin: 8px 0 0; font-size: 15px; color: #555; max-width: 980px; line-height: 1.5; }
+
+  section {
+    padding: 28px 40px 36px;
+    background: var(--light);
+  }
+  section > h2 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+  }
+  section > p.note { margin: 0 0 18px; font-size: 14px; color: #555; }
+
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(3, var(--col));
+    gap: 30px;
+    align-items: start;
+  }
+  .col-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .col-title small { font-weight: 500; color: #666; font-size: 13px; }
+
+  /* ---------- full-size banners ---------- */
+  .banners { display: grid; grid-template-columns: 1200px 1fr; gap: 18px 30px; align-items: center; }
+  .banners img { display: block; width: 1200px; height: 300px; border-radius: 6px; }
+  .banner-meta { font-size: 14px; line-height: 1.6; color: #444; }
+  .banner-meta b { display: block; font-size: 17px; color: var(--dark); }
+
+  /* ---------- fake desktop mail client ---------- */
+  .client {
+    width: var(--col);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(22, 22, 22, 0.12);
+    box-shadow: 0 8px 30px rgba(22, 22, 22, 0.08);
+  }
+  .client .meta {
+    padding: 14px 30px;
+    font: 13px/1.6 Arial, sans-serif;
+    border-bottom: 1px solid;
+  }
+  .client .body { padding: 22px 30px 30px; font: 14px/1.6 Arial, sans-serif; }
+  .client .body p { margin: 0 0 12px; }
+  .light-mode { background: #ffffff; color: #202124; }
+  .light-mode .meta { color: #5f6368; border-color: #e5e5e5; }
+  .dark-mode { background: var(--client-dark); color: #e3e3e3; }
+  .dark-mode .meta { color: #9aa0a6; border-color: #333; }
+
+  /* ---------- phone ---------- */
+  .phone {
+    width: 395px; /* 375px screen + 10px bezel each side */
+    border-radius: 44px;
+    border: 10px solid var(--dark);
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(22, 22, 22, 0.18);
+  }
+  .phone .status {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 26px;
+    font: 600 13px Arial, sans-serif;
+  }
+  .phone .meta { padding: 8px 16px 10px; font: 12px/1.5 Arial, sans-serif; border-bottom: 1px solid; }
+  .phone .body { padding: 14px 16px 26px; font: 14px/1.55 Arial, sans-serif; }
+  .phone .body p { margin: 0 0 10px; }
+  .phone.light-mode .meta { color: #5f6368; border-color: #e5e5e5; }
+  .phone.dark-mode .meta { color: #9aa0a6; border-color: #333; }
+
+  /* Full color inversion, roughly what Gmail for iPhone does in dark mode:
+     every color in the message is flipped, images are left as they are. */
+  .inverted .sig { filter: invert(1) hue-rotate(180deg); }
+  .inverted .sig img { filter: invert(1) hue-rotate(180deg); }
+
+  .sig { margin-top: 18px; }
+
+  .stats { font-size: 13px; color: #555; margin-top: 10px; }
+  .stats b { color: var(--dark); }
+  .ok { color: #2f7a3b; font-weight: 700; }
+  .bad { color: #b3261e; font-weight: 700; }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Ali Raza · email signature · pick a banner direction</h1>
+  <p>
+    Each column is one banner direction inside the same live-text signature. The signature itself is real
+    table HTML with inline styles (no CSS classes, no SVG, no scripts). Phone, email and links are live text.
+    Phone number and LinkedIn are placeholders until you send them.
+  </p>
+</header>
+
+<section data-shot="01-banners">
+  <h2>The three banners at full size</h2>
+  <p class="note">1200 x 300 PNG, shown in the email at 600 x 150 (2x for retina). All text is at least 22px here, 11px in the email.</p>
+  <div class="banners" id="banners"></div>
+</section>
+
+<section data-shot="02-desktop-light">
+  <h2>Desktop · light mode</h2>
+  <p class="note">Gmail web, Outlook, Apple Mail with a light theme. Signature at its full 600px width.</p>
+  <div class="cols" data-view="desktop" data-mode="light"></div>
+</section>
+
+<section data-shot="03-desktop-dark">
+  <h2>Desktop · dark mode</h2>
+  <p class="note">Outlook desktop, Outlook.com / new Outlook, Apple Mail, Gmail Android. These darken light areas and leave a dark card alone, so it keeps its look.</p>
+  <div class="cols" data-view="desktop" data-mode="dark"></div>
+</section>
+
+<section data-shot="04-phone-light">
+  <h2>Phone (375px) · light mode</h2>
+  <p class="note">The signature narrows to the screen in one column. The banner scales with it.</p>
+  <div class="cols" data-view="phone" data-mode="light"></div>
+</section>
+
+<section data-shot="05-phone-dark">
+  <h2>Phone (375px) · dark mode</h2>
+  <p class="note">Gmail Android, Outlook mobile, Apple Mail on iPhone.</p>
+  <div class="cols" data-view="phone" data-mode="dark"></div>
+</section>
+
+<section data-shot="06-phone-inverted">
+  <h2>Phone · full inversion (Gmail on iPhone, approximation)</h2>
+  <p class="note">Gmail iOS flips every color in the message. The card turns light and the text dark, so it still reads. Images are never flipped, so the banner stays dark.</p>
+  <div class="cols" data-view="phone" data-mode="dark" data-invert="1"></div>
+</section>
+
+<section data-shot="07-images-off">
+  <h2>Desktop · images blocked</h2>
+  <p class="note">What a first-time Outlook recipient sees before clicking "download pictures". Name, title, contacts and the tagline are live text, and the banner's alt text still carries the message and the link.</p>
+  <div class="cols" data-view="desktop" data-mode="light" data-images="off"></div>
+</section>
+
+<script src="signature-template.js"></script>
+<script>
+  // ---- the three directions --------------------------------------------
+  const DIRECTIONS = [
+    {
+      id: "a",
+      name: "A · Live result card",
+      blurb: "Glass stat card: 407 paid signups in 24 hrs, climbing sparkline.",
+      alt: "Websites that sell. Reality Cheque launch: 407 paid signups in 24 hrs. Book a strategy call with NeXDev Solutions.",
+    },
+    {
+      id: "b",
+      name: "B · Browser frame",
+      blurb: "Dark browser window at nexdevsolutions.net. Proof: 70+ qualified leads in 2 weeks.",
+      alt: "Websites that sell. 70+ qualified leads in 2 weeks. Book a strategy call with NeXDev Solutions.",
+    },
+    {
+      id: "c",
+      name: "C · SYNC™ strip",
+      blurb: "Four SYNC™ layer tiles, purple to light purple sweep.",
+      alt: "Websites that sell. The SYNC method: Sales Architecture, Narrative Design, Neuro Persuasion, Conversion Engineering. Book a strategy call with NeXDev Solutions.",
+    },
+  ];
+
+  // Local files for the preview. The pasted signature uses the hosted URLs.
+  const LOCAL_ASSETS = "../public/email-signature/";
+  const bannerFile = (id) => `renders/banner-${id}.png`;
+
+  // Same HTML with production URLs, only to measure Gmail's 10,000 char limit.
+  const productionHtml = (d) => buildSignature({ bannerAlt: d.alt });
+
+  async function sizeOf(url) {
+    try {
+      const res = await fetch(url);
+      return (await res.blob()).size;
+    } catch {
+      return null; // file:// blocks fetch in some browsers; size is optional
+    }
+  }
+
+  // ---- full-size banners -------------------------------------------------
+  const bannerGrid = document.getElementById("banners");
+  for (const d of DIRECTIONS) {
+    const img = document.createElement("img");
+    img.src = bannerFile(d.id);
+    img.alt = d.alt;
+    const meta = document.createElement("div");
+    meta.className = "banner-meta";
+    meta.innerHTML = `<b>${d.name}</b>${d.blurb}<br><span data-size="${d.id}"></span>`;
+    bannerGrid.append(img, meta);
+    sizeOf(img.src).then((bytes) => {
+      if (bytes) meta.querySelector("[data-size]").textContent = `File: ${(bytes / 1024).toFixed(1)}KB (limit 100KB)`;
+    });
+  }
+
+  // ---- mock email around the signature ----------------------------------
+  function mailBody(view) {
+    const meta = view === "phone"
+      ? `<div class="meta"><b>Ali Raza</b> to Sarah<br>Your homepage plan</div>`
+      : `<div class="meta"><b>From:</b> Ali Raza &lt;info@nexdevsolutions.net&gt;<br><b>To:</b> Sarah<br><b>Subject:</b> Your homepage plan</div>`;
+    return meta + `<div class="body"><p>Hi Sarah,</p><p>Thanks for the call today. The homepage plan is attached, with the three changes we agreed on.</p><p>Talk soon,</p><div class="sig"></div></div>`;
+  }
+
+  function buildCell(container, d) {
+    const { view, mode, invert, images } = container.dataset;
+    const cell = document.createElement("div");
+
+    const title = document.createElement("div");
+    title.className = "col-title";
+    title.innerHTML = `${d.name}`;
+    cell.append(title);
+
+    const frame = document.createElement("div");
+    frame.className = `${view === "phone" ? "phone" : "client"} ${mode}-mode${invert ? " inverted" : ""}`;
+    frame.innerHTML = (view === "phone" ? `<div class="status"><span>9:41</span><span>5G</span></div>` : "") + mailBody(view);
+
+    frame.querySelector(".sig").innerHTML = buildSignature({
+      assetBase: LOCAL_ASSETS,
+      bannerSrc: images === "off" ? "blocked.png" : bannerFile(d.id),
+      bannerAlt: d.alt,
+    });
+    if (images === "off") {
+      // Point every image at a missing file so the browser shows alt text.
+      frame.querySelectorAll(".sig img").forEach((img) => (img.src = "blocked-" + Math.random() + ".png"));
+    }
+    cell.append(frame);
+
+    // Signature size check, once per direction (under desktop light).
+    if (view === "desktop" && mode === "light" && images !== "off") {
+      const chars = productionHtml(d).length;
+      const stats = document.createElement("div");
+      stats.className = "stats";
+      stats.innerHTML = `Signature HTML: <b>${chars.toLocaleString()}</b> characters ` +
+        (chars < 10000 ? `<span class="ok">under Gmail's 10,000 limit</span>` : `<span class="bad">over Gmail's 10,000 limit</span>`);
+      cell.append(stats);
+    }
+    return cell;
+  }
+
+  document.querySelectorAll(".cols").forEach((container) => {
+    for (const d of DIRECTIONS) container.append(buildCell(container, d));
+  });
+
+  // Tell render.mjs the page is ready once fonts and images have settled.
+  Promise.all([
+    document.fonts.ready,
+    ...[...document.images].map((img) => (img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; }))),
+  ]).then(() => { document.body.dataset.ready = "1"; });
+</script>
+</body>
+</html>

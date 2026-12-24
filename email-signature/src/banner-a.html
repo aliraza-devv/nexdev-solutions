@@ -1,0 +1,184 @@
+<!doctype html>
+<!--
+  Direction A: "Live result card"
+  Left: logo lockup, headline, CTA pill. Right: a glass stat card for the
+  Reality Cheque launch with a climbing sparkline.
+  Hierarchy: one headline (Websites that sell.), one proof point (407 paid
+  signups in 24 hrs), one CTA (Book a strategy call).
+  Rendered to PNG by ../render.mjs. The script below only draws the sparkline;
+  nothing from this page runs in the email.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Banner A: Live result card</title>
+<link rel="stylesheet" href="banner.css">
+<style>
+  /* Soft brand glow behind the card plus a faint dot grid, so the dark field
+     has depth without adding any off-brand color. */
+  .a {
+    background:
+      radial-gradient(520px 340px at 80% 40%, rgba(92, 69, 253, 0.30), rgba(92, 69, 253, 0) 70%),
+      radial-gradient(360px 220px at 6% 110%, rgba(168, 155, 255, 0.10), rgba(168, 155, 255, 0) 70%),
+      var(--dark);
+  }
+  .a .grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(245, 245, 245, 0.07) 1.2px, transparent 1.4px);
+    background-size: 24px 24px;
+    /* fade the grid out toward the text side so the headline stays clean */
+    -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 75%);
+            mask-image: linear-gradient(90deg, transparent 30%, #000 75%);
+  }
+
+  /* ---------- left column ---------- */
+  .a .left {
+    position: absolute;
+    left: 56px;
+    top: 40px;
+    bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .a .lockup { height: 46px; }
+  .a h1 {
+    font-size: 66px;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+  .a .cta {
+    align-self: flex-start;
+    padding: 16px 28px 16px 30px;
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(92, 69, 253, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  /* ---------- glass stat card ---------- */
+  .a .card {
+    position: absolute;
+    right: 48px;
+    top: 34px;
+    width: 476px;
+    height: 232px;
+    border-radius: 24px;
+    padding: 24px 26px 22px;
+    background: linear-gradient(155deg, rgba(245, 245, 245, 0.10), rgba(245, 245, 245, 0.03) 60%);
+    border: 1px solid rgba(245, 245, 245, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.10),
+      0 24px 60px rgba(92, 69, 253, 0.22);
+  }
+  .a .card-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--lilac);
+    letter-spacing: 0.01em;
+  }
+  /* "live" dot with a ring, reads as a real-time dashboard */
+  .a .live {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--lilac);
+    box-shadow: 0 0 0 5px rgba(168, 155, 255, 0.22);
+  }
+  .a .card-body {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: 16px;
+  }
+  .a .stat-num {
+    font-size: 104px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.86;
+    font-feature-settings: "tnum";
+  }
+  .a .stat-cap {
+    margin-top: 14px;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--light);
+  }
+  .a svg.spark {
+    display: block;
+    width: 232px;
+    height: 132px;
+    overflow: visible;
+  }
+</style>
+</head>
+<body>
+<main class="banner a" id="banner">
+  <div class="grid"></div>
+
+  <section class="left">
+    <div class="lockup">
+      <img class="symbol" src="assets/symbol.png" alt="">
+      <img class="wordmark" src="assets/wordmark-white.png" alt="NeXDev Solutions">
+    </div>
+    <h1>Websites that <span class="accent">sell.</span></h1>
+    <div class="cta">Book a strategy call <span class="arrow">→</span></div>
+  </section>
+
+  <aside class="card">
+    <div class="card-label"><span class="live"></span>Reality Cheque launch</div>
+    <div class="card-body">
+      <div>
+        <div class="stat-num">407</div>
+        <div class="stat-cap">paid signups<br>in 24 hrs</div>
+      </div>
+      <svg class="spark" id="spark" viewBox="0 0 232 132" aria-hidden="true">
+        <defs>
+          <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#5c45fd"/>
+            <stop offset="1" stop-color="#a89bff"/>
+          </linearGradient>
+          <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5c45fd" stop-opacity="0.45"/>
+            <stop offset="1" stop-color="#5c45fd" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path id="area" fill="url(#fill)"/>
+        <path id="line" fill="none" stroke="url(#stroke)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle id="halo" r="13" fill="#a89bff" fill-opacity="0.25"/>
+        <circle id="dot" r="7" fill="#ffffff" stroke="#a89bff" stroke-width="3"/>
+      </svg>
+    </div>
+  </aside>
+</main>
+
+<script>
+  // Cumulative signups across the 24 hours (shape only, ends at the real 407).
+  const data = [0, 9, 22, 41, 70, 112, 165, 228, 290, 345, 385, 407];
+  const W = 224, H = 132, PAD_TOP = 10, PAD_BOTTOM = 4;
+  const pts = data.map((v, i) => [
+    4 + (i / (data.length - 1)) * W,
+    H - PAD_BOTTOM - (v / 407) * (H - PAD_TOP - PAD_BOTTOM),
+  ]);
+  // Catmull-Rom to Bezier, so the line is smooth instead of jagged.
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1},${c2},${p2}`;
+  }
+  const last = pts[pts.length - 1];
+  document.getElementById('line').setAttribute('d', d);
+  document.getElementById('area').setAttribute('d', `${d} L${last[0]},${H} L${pts[0][0]},${H} Z`);
+  for (const id of ['halo', 'dot']) {
+    document.getElementById(id).setAttribute('cx', last[0]);
+    document.getElementById(id).setAttribute('cy', last[1]);
+  }
+</script>
+</body>
+</html>

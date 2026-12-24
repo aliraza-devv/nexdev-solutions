@@ -1,0 +1,26 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "nexdev-solutions",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": ".",
+      "port": 3000
+    },
+    {
+      "name": "nexdev-solutions-3005",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "-p", "3005"],
+      "cwd": ".",
+      "port": 3005
+    },
+    {
+      "name": "nexdev-solutions-prod-3006",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--", "-p", "3006"],
+      "cwd": ".",
+      "port": 3006
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "nexdev-email-signature",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ali Raza's HTML email signature: banner sources, PNG renderer and preview page. Not part of the Next.js site build.",
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs",
+    "shots": "node render.mjs --shots-only"
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.2",
+    "sharp": "^0.35.6"
+  }
+}

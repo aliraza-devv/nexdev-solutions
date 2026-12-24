@@ -1,0 +1,2 @@
+# Tools for rendering only (Playwright + sharp). Reinstall with `npm install`.
+node_modules/
