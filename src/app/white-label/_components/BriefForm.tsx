@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { HONEYPOT, LIMITS, PLATFORMS, parseBriefInput, type BriefErrors, type BriefField } from "@/lib/brief-input";
-import { emitBriefSubmit } from "@/lib/track";
+import { emitBriefSubmit, emitGenerateLead } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
 import BriefSent from "./BriefSent";
@@ -97,6 +97,7 @@ export default function BriefForm({
       });
       if (res.ok) {
         emitBriefSubmit();
+        emitGenerateLead("partner_brief", "brief");
         return setStatus("sent");
       }
       const data = (await res.json().catch(() => ({}))) as { errors?: BriefErrors };

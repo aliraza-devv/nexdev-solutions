@@ -4,8 +4,9 @@
 // the dataLayer push. The parameter types are fixed string unions on purpose,
 // so no name, email, phone number or message text can be passed through.
 // The event names below must match the ones in public/tracking.js.
-type FormName = "qualify" | "book_call" | "review_request";
-type LeadType = "nurture" | "booked_call";
+// partner_ names come from the white-label pages, so agencies can be told apart.
+export type FormName = "qualify" | "book_call" | "review_request" | "partner_call" | "partner_brief";
+type LeadType = "nurture" | "booked_call" | "brief";
 
 export function emitGenerateLead(formName: FormName, leadType: LeadType): void {
   window.dispatchEvent(

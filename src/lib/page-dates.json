@@ -19,7 +19,7 @@
     ]
   },
   "/book-call": {
-    "lastModified": "2026-12-25",
+    "lastModified": "2026-12-26",
     "files": [
       "src/app/book-call/page.tsx",
       "src/app/book-call/BookCall.tsx",
@@ -60,13 +60,13 @@
     ]
   },
   "/white-label/book-call": {
-    "lastModified": "2026-12-25",
+    "lastModified": "2026-12-26",
     "files": [
       "src/app/white-label/book-call/page.tsx"
     ]
   },
   "/white-label/brief": {
-    "lastModified": "2026-12-25",
+    "lastModified": "2026-12-26",
     "files": [
       "src/app/white-label/brief/page.tsx",
       "src/app/white-label/_components/BriefForm.tsx",

@@ -25,7 +25,8 @@ GTM and the consent defaults are described at the bottom.
 | `wl_faq_open` | A closed question with `data-track="faq"` was opened | `faq_question` |
 | `qualify_complete` | Legacy. The `/qualify` questionnaire was submitted and the server answered OK. `/qualify` now redirects to `/book-call`, so this no longer fires; the code is kept | `qualified` (true or false) |
 
-The four `wl_` events are in `dataLayer` only. To see them in GA4, add a trigger and a GA4
+The four `wl_` events are in `dataLayer` only: GTM has no tags for them. The white-label funnel
+does not need them (see "White-label funnel"). To see them in GA4 anyway, add a trigger and a GA4
 event tag for each one in GTM.
 
 `clarity(...)` is only called when `typeof window.clarity === "function"`, inside a
@@ -40,23 +41,43 @@ try/catch.
 | `cta_location` in `wl_` events | The same value without `partner_` at the start and `_brief` at the end: `hero`, `pricing`, `steps`, `compare`, `final`, `sticky`, `booking`, `brief`, `nav`, `nav_mobile`. |
 | `faq_question` | The question as shown on the page, trimmed to 60 characters. |
 | `link_text` | The nav link label (Results, The Math, How It Works, FAQs), trimmed to 60 characters. |
-| `form_name` | `book_call`, `review_request` or `partner_brief` (`qualify` is legacy). Any `[a-z0-9_]` identifier up to 40 characters is accepted, so a future form needs only the attribute. |
-| `lead_type` | `nurture` (the "quick website review by email" box on `/book-call` submitted) or `booked_call` (Cal.com booking confirmed). |
+| `form_name` | `book_call`, `partner_call`, `review_request` or `partner_brief` (`qualify` is legacy). Any `[a-z0-9_]` identifier up to 40 characters is accepted, so a future form needs only the attribute. |
+| `lead_type` | `nurture` (the "quick website review by email" box on `/book-call` submitted), `booked_call` (Cal.com booking confirmed) or `brief` (white-label brief sent). |
 | `click_location` | Same values as `cta_location`, with the same DOM fallback. |
 | `qualified` | Boolean verdict from `/api/qualify`. The answers themselves are never sent. |
 
 ### Where `generate_lead` fires
 
-The site has no contact page (`/contact` redirects to `/book-call`). The two confirmed lead
+The site has no contact page (`/contact` redirects to `/book-call`). The confirmed lead
 moments are:
 
 | `lead_type` | `form_name` | Fires when | Source |
 |---|---|---|---|
 | `nurture` | `review_request` | A visitor submits the "quick website review by email" box under the calendar and `/api/lead` returns OK | `src/app/book-call/ReviewRequest.tsx` |
 | `booked_call` | `book_call` | Cal.com reports `bookingSuccessfulV2` or the older `bookingSuccessful` (whichever arrives first; a guard handles it once) | `src/app/book-call/BookCall.tsx`, the Cal callback, just before the redirect to `/book-call/confirmed` |
+| `booked_call` | `partner_call` | The same, on the white-label calendar | The same callback, just before the redirect to `/white-label/book-call/confirmed` |
+| `brief` | `partner_brief` | A white-label brief was sent and `/api/brief` returned OK | `src/app/white-label/_components/BriefForm.tsx` |
 
 Both go through `src/lib/track.ts`, which dispatches a `nexdev:generate_lead` window event
 that `tracking.js` turns into the push. A failed request never reaches that call.
+
+## White-label funnel
+
+Everything here reaches GA4 through tags GTM already has. Only visitors who accept cookies are
+in GA4.
+
+| Step | Call | Brief |
+|---|---|---|
+| 1. Sees the page | `page_view` of `/white-label` | the same |
+| 2. Shows interest | `cta_click`, `cta_location` starts with `partner_` and does not end with `_brief` | `cta_click`, `cta_location` ends with `_brief` |
+| 3. Starts | `page_view` of `/white-label/book-call` | `form_start`, `form_name` = `partner_brief` |
+| 4. Becomes a lead | `generate_lead`, `form_name` = `partner_call` | `generate_lead`, `form_name` = `partner_brief` |
+
+Without cookies, Vercel Analytics counts the page views of `/white-label`,
+`/white-label/book-call` and `/white-label/book-call/confirmed`. Briefs open in a window on the
+page, so for those the owner's emails are the full count.
+
+Before this change partner bookings were sent as `book_call`, so older numbers mix the two.
 
 ## Privacy rules
 

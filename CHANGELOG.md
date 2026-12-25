@@ -3,6 +3,17 @@
 Conversion experiments on nexdevsolutions.net. Newest first. Each entry says what
 changed, what we expect, and the one number that decides whether it worked.
 
+## 2026-12-26: White-label leads are counted on their own
+
+- Why: partner calls were counted as normal calls, and sent briefs never reached GA4.
+- A partner call is now `generate_lead` with `form_name` = `partner_call`, and a sent brief is
+  `generate_lead` with `form_name` = `partner_brief`. No GTM change needed.
+- After booking, agencies land on `/white-label/book-call/confirmed`. It looks the same as
+  `/book-call/confirmed`, and it is not for search engines.
+- The total of `generate_lead` now includes briefs, and `/book-call/confirmed` no longer includes
+  partner calls. Keep that in mind when comparing with earlier weeks.
+- Metric: partner calls plus briefs per 100 visitors of `/white-label`.
+
 ## 2026-12-26: No line under the closing button
 
 - Why: the owner asked to remove "4 to 6 spots open per month. Currently accepting new clients."

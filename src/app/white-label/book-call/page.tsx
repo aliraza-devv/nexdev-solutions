@@ -74,7 +74,12 @@ export default function PartnerBookingPage() {
             Bring one real project if you have one. We&apos;ll scope it on the call.
           </p>
           {/* The agencies' own Cal.com event, set in facts.ts. */}
-          <CalendarEmbed cameFrom={BOOKING_HREF} calLink={partnerCalLink()} />
+          <CalendarEmbed
+            cameFrom={BOOKING_HREF}
+            calLink={partnerCalLink()}
+            formName="partner_call"
+            confirmedPath={`${BOOKING_HREF}/confirmed`}
+          />
           <p className="mt-5 text-base text-[#0A0A0E]/70">
             Not ready for a call?{" "}
             <Link

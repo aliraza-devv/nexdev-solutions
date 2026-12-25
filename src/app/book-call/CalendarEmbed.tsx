@@ -2,9 +2,7 @@
 
 import { useEffect } from "react";
 import { preconnect, preload } from "react-dom";
-import { emitGenerateLead } from "@/lib/track";
-
-const CONFIRMATION_PATH = "/book-call/confirmed";
+import { emitGenerateLead, type FormName } from "@/lib/track";
 
 // Lives outside the hook because Cal keeps its listeners when a visitor leaves
 // a booking page and comes back. One booking must only ever count as one lead.
@@ -16,7 +14,7 @@ let handled = false;
 // just wrapped in an effect so it runs client-side after the target div
 // exists. The `container.childElementCount` guard stops React 18 dev
 // Strict Mode's double-effect-invoke from mounting the calendar twice.
-function useCalEmbed(calLink: string, cameFrom?: string) {
+function useCalEmbed(calLink: string, formName: FormName, confirmedPath: string, cameFrom?: string) {
   useEffect(() => {
     const container = document.getElementById("my-cal-inline-discovery-call");
     if (!container || container.childElementCount > 0) return;
@@ -97,30 +95,35 @@ function useCalEmbed(calLink: string, cameFrom?: string) {
     const onBooked = () => {
       if (handled) return;
       handled = true;
-      emitGenerateLead("book_call", "booked_call");
-      window.location.href = CONFIRMATION_PATH;
+      emitGenerateLead(formName, "booked_call");
+      window.location.href = confirmedPath;
     };
     Cal.ns["discovery-call"]("on", { action: "bookingSuccessfulV2", callback: onBooked });
     Cal.ns["discovery-call"]("on", { action: "bookingSuccessful", callback: onBooked });
-  }, [calLink, cameFrom]);
+  }, [calLink, formName, confirmedPath, cameFrom]);
 }
 
 // The booking calendar, shared by /book-call and the white-label page's own
 // booking page. Pass cameFrom to tag bookings with the page they came from, and
-// calLink to show another Cal.com event than the free discovery call.
+// calLink to show another Cal.com event than the free discovery call. formName
+// and confirmedPath keep the bookings of each page apart in the statistics.
 export default function CalendarEmbed({
   cameFrom,
   calLink = "nexdevsolutions/discovery-call",
+  formName = "book_call",
+  confirmedPath = "/book-call/confirmed",
 }: {
   cameFrom?: string;
   calLink?: string;
+  formName?: FormName;
+  confirmedPath?: string;
 }) {
   // These go into the page's <head> on the server, so the browser starts talking
   // to Cal.com while our own scripts are still loading. The embed itself is still
   // started by useCalEmbed below.
   preconnect("https://app.cal.com");
   preload("https://app.cal.com/embed/embed.js", { as: "script" });
-  useCalEmbed(calLink, cameFrom);
+  useCalEmbed(calLink, formName, confirmedPath, cameFrom);
 
   // No fixed height here on purpose: Cal's own embed script sets the iframe's
   // height. cal-box (globals.css) only reserves roughly that height up front,
