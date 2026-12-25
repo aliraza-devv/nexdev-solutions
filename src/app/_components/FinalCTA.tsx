@@ -75,7 +75,7 @@ export default function FinalCTA({
   quickLinks?: { name: string; href: string }[];
   // The number next to the client photos. Pass "" to leave both out.
   clientCount?: React.ReactNode;
-  // One plain line under the buttons, instead of the line about open spots.
+  // One plain line under the buttons.
   note?: string;
   // The line under the logo.
   tagline?: string;
@@ -323,20 +323,7 @@ export default function FinalCTA({
             <p className="px-4 text-center text-[15px] leading-relaxed text-white/70" style={{ fontFamily: secondaryFont }}>
               {note}
             </p>
-          ) : (
-          /* items-start, not items-center: with items-center the dot
-              vertically centers against the whole wrapped 2-line block
-              on mobile, landing in the gap between the lines instead of
-              next to either one. Top-aligning it against the first line
-              (plus a hair of margin to sit on its cap-height, not its
-              very top edge) is what actually reads as "aligned". */
-          <div className="flex items-start justify-center gap-2.5 px-4 text-center max-w-[290px] sm:max-w-none">
-            <div className="mt-[3px] h-1.5 w-1.5 rounded-full bg-[#22C55E] shrink-0 shadow-[0_0_8px_#22C55E] sm:mt-[5px]" />
-            <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.08em] sm:tracking-[0.1em] text-white/80 uppercase leading-relaxed text-center">
-              4 to 6 spots open per month. Currently accepting new clients.
-            </span>
-          </div>
-          )}
+          ) : null}
         </motion.div>
       </div>
 

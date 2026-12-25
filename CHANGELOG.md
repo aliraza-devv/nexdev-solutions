@@ -3,6 +3,16 @@
 Conversion experiments on nexdevsolutions.net. Newest first. Each entry says what
 changed, what we expect, and the one number that decides whether it worked.
 
+## 2026-12-26: No line under the closing button
+
+- Why: the owner asked to remove "4 to 6 spots open per month. Currently accepting new clients."
+- The closing section now ends at the button, with nothing under it. This covers the home page,
+  the case studies list, every case study, privacy, terms and the booking confirmation.
+  `/white-label` keeps its own line.
+- Hypothesis: a cleaner section gets at least as many presses as it did with the spots line.
+- Metric: `cta` clicks from `final_cta` per 100 visitors, 4 weeks after release against the
+  4 weeks before. The wall of sites behind this section is new too, so read the two together.
+
 ## 2026-12-25: Clear links to the white-label page
 
 - Why: the rest of the site only reached `/white-label` through "Become a Partner" in the menu

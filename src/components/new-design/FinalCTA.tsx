@@ -145,13 +145,6 @@ export default function FinalCTA() {
             Book Your Free Strategy Call
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
           </button>
-
-          <div className="flex items-center justify-center gap-2.5 px-4 text-center max-w-[290px] sm:max-w-none">
-            <div className="h-1.5 w-1.5 rounded-full bg-[#22C55E] shrink-0 shadow-[0_0_8px_#22C55E]" />
-            <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.08em] sm:tracking-[0.1em] text-white/80 uppercase leading-relaxed text-center">
-              4–6 spots open per month. Currently accepting new clients.
-            </span>
-          </div>
         </motion.div>
 
         {/* Footer Content */}
