@@ -10,9 +10,9 @@ export const FACTS = {
   // Shown next to the client photos under the first screen and in the last
   // section. Set it to "" to take the photos and the number away.
   clientCount: "250+",
-  // The Cal.com event made for agencies, e.g. "nexdevsolutions/partner-call".
-  // Until it exists the booking page uses the general discovery call.
-  calLink: "[[FILL: Cal.com partner event link]]",
+  // The Cal.com event made for agencies. Set it to "" to go back to the general
+  // discovery call.
+  calLink: "nexdevsolutions/white-label",
 } as const;
 
 export const isFill = (value: string) => value.startsWith("[[FILL");

@@ -73,8 +73,7 @@ export default function PartnerBookingPage() {
           <p className="mb-4 text-lg leading-relaxed text-[#0A0A0E]/80">
             Bring one real project if you have one. We&apos;ll scope it on the call.
           </p>
-          {/* Until the partner event link is set in facts.ts, this shows the
-              general discovery call that /book-call uses. */}
+          {/* The agencies' own Cal.com event, set in facts.ts. */}
           <CalendarEmbed cameFrom={BOOKING_HREF} calLink={partnerCalLink()} />
           <p className="mt-5 text-base text-[#0A0A0E]/70">
             Not ready for a call?{" "}
