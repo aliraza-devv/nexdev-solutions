@@ -33,7 +33,7 @@ export const SADDAM_VIDEO: PartnerVideo | null = SADDAM.named
       poster: "/assets/TESTIMONIALS/posters/saddam.webp",
       // Starts where he says "we've been using his service as a white label".
       clip: "/assets/white-label/clips/saddam.mp4",
-      length: "1:26",
+      length: "1:27",
       ratio: 9 / 16,
     }
   : null;
@@ -45,8 +45,3 @@ export const SADDAM_WIDE = {
   poster: "/assets/white-label/saddam-wide.webp",
   clip: "/assets/white-label/clips/saddam-wide.mp4",
 };
-
-// Real sites we shipped, blurred so no client name, logo or headline can be
-// read. To show our own demo builds instead, swap the files here.
-// [[FILL: list of own demo build screenshots]]
-export const WALL_SHOTS = Array.from({ length: 9 }, (_, i) => `/assets/white-label/wall-${i + 1}.webp`);

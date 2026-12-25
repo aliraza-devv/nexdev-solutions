@@ -113,7 +113,7 @@ log a fixed sentence or an error name.
 | `cta` / `why_us` | `WhyUs.tsx` |
 | `cta` / `final_cta` | `FinalCTA.tsx` |
 | `cta` / `case_study_hero` | `case-studies/_components/CaseStudyTemplate.tsx` |
-| `cta` / `partner_hero`, `partner_pricing`, `partner_steps`, `partner_compare`, `partner_final`, `partner_sticky`, `partner_booking`, `partner_brief`, most also with `_brief` for the brief link | `white-label/` |
+| `cta` / `partner_hero`, `partner_pricing`, `partner_steps`, `partner_compare`, `partner_final`, `partner_sticky`, `partner_booking`, `partner_brief`, `partner_brief_sent` (the screen after sending), most also with `_brief` for the brief link | `white-label/` |
 | `data-track="faq"` | `white-label/_components/PartnerFAQ.tsx` |
 | `data-track-form="partner_brief"` | `white-label/_components/BriefForm.tsx` |
 | `data-track-form="qualify"` | `qualify/page.tsx` (the card wrapping every step). Legacy: the page is redirected, so `form_start` no longer fires from it. The review-by-email box has no `data-track-form`, so it sends `generate_lead` only |

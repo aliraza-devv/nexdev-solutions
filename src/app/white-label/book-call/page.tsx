@@ -4,6 +4,7 @@ import { FileText, Layers, Receipt, UserCheck } from "lucide-react";
 
 import { pageMetadata } from "@/lib/page-meta";
 import CalendarEmbed from "../../book-call/CalendarEmbed";
+import ClientVideo from "../../book-call/ClientVideo";
 import { BOOKING_HREF, BRIEF_HREF, BRIEF_LABEL, DISPLAY_FONT } from "../_components/constants";
 import { SADDAM_QUOTE, SADDAM_VIDEO } from "../_components/data";
 import { SADDAM, partnerCalLink } from "../_components/facts";
@@ -106,21 +107,13 @@ export default function PartnerBookingPage() {
       </section>
 
       <section className="mx-auto max-w-[1280px] px-6 pb-20 pt-16 md:px-12 lg:pb-28 lg:pt-24">
-        <div className="mx-auto grid max-w-[850px] gap-10 rounded-3xl bg-[#F1F0F7] p-7 md:p-10 lg:max-w-none lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:p-14">
-          <figure className="flex flex-col gap-6 sm:flex-row sm:items-center lg:flex-col lg:items-start">
-            {SADDAM_VIDEO ? (
-              <Image
-                src={SADDAM_VIDEO.poster}
-                alt=""
-                width={480}
-                height={853}
-                sizes="96px"
-                className="h-24 w-24 shrink-0 rounded-2xl object-cover object-top"
-              />
-            ) : null}
+        <div className="mx-auto grid max-w-[850px] gap-10 rounded-3xl bg-[#F1F0F7] p-7 md:p-10 xl:max-w-none xl:grid-cols-[1.15fr_1fr] xl:items-center xl:gap-16 xl:p-14">
+          <figure className="flex flex-col gap-7 sm:flex-row sm:items-center sm:gap-9">
+            {/* The full testimonial, played right here. */}
+            {SADDAM_VIDEO ? <ClientVideo /> : null}
             <div>
               <blockquote className="text-balance text-xl leading-snug tracking-tight lg:text-2xl" style={DISPLAY_FONT}>
-                &ldquo;{SADDAM_QUOTE}&rdquo;
+                &ldquo;{SADDAM_QUOTE.replace("white-label", "white\u2011label")}&rdquo;
               </blockquote>
               <figcaption className="mt-4 text-[15px] leading-relaxed text-[#0A0A0E]/70">
                 <span className="font-semibold text-[#0A0A0E]">

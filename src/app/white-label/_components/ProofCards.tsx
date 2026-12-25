@@ -22,6 +22,8 @@ type Card = {
   number: string;
   claim: string;
   photo: string;
+  // What the picture shows, for search engines and screen readers.
+  alt: string;
 };
 
 // The facts come from our case studies. The crystal and herb store and the
@@ -34,6 +36,7 @@ const CARDS: Card[] = [
     number: "30 days",
     claim: "to a working MVP.",
     photo: "card-platform",
+    alt: "A law firm platform on a laptop, blurred for privacy",
   },
   {
     niche: "Pet vitamin store",
@@ -41,6 +44,7 @@ const CARDS: Card[] = [
     number: "4.1%",
     claim: "store conversion rate.",
     photo: "card-pets",
+    alt: "A Shopify store for pet vitamins on a laptop, blurred for privacy",
   },
   {
     niche: "Startup agency funnel",
@@ -48,6 +52,7 @@ const CARDS: Card[] = [
     number: "$63",
     claim: "per qualified lead, down from $310.",
     photo: "card-startup",
+    alt: "A landing page for a startup agency on a laptop, blurred for privacy",
   },
   {
     niche: "Audio gear store",
@@ -55,6 +60,7 @@ const CARDS: Card[] = [
     number: "3.4%",
     claim: "conversion rate.",
     photo: "card-speakers",
+    alt: "A Shopify store for audio gear on a laptop, blurred for privacy",
   },
   {
     niche: "Bamboo paper brand",
@@ -62,6 +68,7 @@ const CARDS: Card[] = [
     number: "60 days",
     claim: "to sell out its inventory.",
     photo: "card-bamboo",
+    alt: "A Shopify store for bamboo paper on a laptop, blurred for privacy",
   },
   {
     niche: "Amazon agency funnel",
@@ -69,6 +76,7 @@ const CARDS: Card[] = [
     number: "74%",
     claim: "of booked calls showed up.",
     photo: "card-funnel",
+    alt: "A WordPress landing page for an Amazon agency on a laptop, blurred for privacy",
   },
   {
     niche: "Crystal and herb store",
@@ -76,6 +84,7 @@ const CARDS: Card[] = [
     number: "3.7%",
     claim: "conversion rate.",
     photo: "card-herbs",
+    alt: "A Shopify store for crystals and herbs on a laptop, blurred for privacy",
   },
   {
     niche: "Hard drive store",
@@ -83,6 +92,7 @@ const CARDS: Card[] = [
     number: "$0",
     claim: "spent on ads to get the first orders.",
     photo: "card-drives",
+    alt: "A Shopify store for hard drives on a laptop, blurred for privacy",
   },
   {
     niche: "Crowdfunding funnel",
@@ -90,6 +100,7 @@ const CARDS: Card[] = [
     number: "47%",
     claim: "of ad leads were ready to launch.",
     photo: "card-crowdfunding",
+    alt: "A Webflow page for a crowdfunding offer on a laptop, blurred for privacy",
   },
   {
     niche: "Supplement store",
@@ -97,6 +108,7 @@ const CARDS: Card[] = [
     number: "$142K",
     claim: "in sales in the first 90 days.",
     photo: "card-store",
+    alt: "A Shopify store for supplements on a laptop, blurred for privacy",
   },
 ];
 
@@ -139,6 +151,7 @@ function Chip({ photos, tilt }: { photos: string[]; tilt: number }) {
           alt=""
           width={320}
           height={160}
+          loading="lazy"
           style={{ "--wait": `${step * 3 - 9}s` } as React.CSSProperties}
         />
       ))}
@@ -182,7 +195,8 @@ function Heading() {
   );
 }
 
-// The slanted band. It stops while the mouse is on it, or after a tap.
+// The slanted band. It stops while the mouse or the keyboard is on it, or after
+// a tap. With less motion it stands still, and the arrow keys scroll it.
 function Band() {
   const { row, glideTo } = useGlide();
   const stopped = useRef(false);
@@ -195,8 +209,13 @@ function Band() {
       transition={{ duration: 1.4, ease: EASE_OUT }}
     >
       <div
-        className="wl-band"
+        className="wl-band focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#A89BFF]"
+        role="group"
+        aria-label="Projects we built"
+        tabIndex={0}
         data-cursor="text"
+        onFocus={(event) => event.currentTarget.matches(":focus-visible") && glideTo(0)}
+        onBlur={() => glideTo(stopped.current ? 0 : 1)}
         onPointerEnter={(event) => event.pointerType === "mouse" && glideTo(0)}
         onPointerLeave={(event) => event.pointerType === "mouse" && glideTo(1)}
         onPointerUp={(event) => {
@@ -213,7 +232,7 @@ function Band() {
               {CARDS.map((card) => (
                 <li key={card.photo} className="wl-card">
                   <div className="wl-card-face" style={DISPLAY_FONT}>
-                    <Image src={photo(card.photo)} alt="" fill sizes="(min-width: 1102px) 23vw, 248px" className="object-cover" />
+                    <Image src={photo(card.photo)} alt={copy ? "" : card.alt} fill sizes="(min-width: 1102px) 23vw, 248px" className="object-cover" />
                     <p className="wl-card-text wl-card-niche">
                       <span className="wl-card-small block text-[#C1B9FF]">White-label</span> {card.niche}
                     </p>

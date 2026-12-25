@@ -40,7 +40,7 @@
     "files": [
       "src/app/white-label/page.tsx",
       "src/app/white-label/_components/Hero.tsx",
-      "src/app/white-label/_components/LogoRow.tsx",
+      "src/app/white-label/_components/TrustRow.tsx",
       "src/app/white-label/_components/AgencyProof.tsx",
       "src/app/white-label/_components/Rules.tsx",
       "src/app/white-label/_components/Audience.tsx",
@@ -52,6 +52,7 @@
       "src/app/white-label/_components/PartnerReviews.tsx",
       "src/app/white-label/_components/PartnerFAQ.tsx",
       "src/app/white-label/_components/faq-data.ts",
+      "src/app/white-label/_components/services-data.ts",
       "src/app/white-label/_components/facts.ts",
       "src/app/white-label/_components/data.ts"
     ]
@@ -66,7 +67,8 @@
     "lastModified": "2026-12-25",
     "files": [
       "src/app/white-label/brief/page.tsx",
-      "src/app/white-label/_components/BriefForm.tsx"
+      "src/app/white-label/_components/BriefForm.tsx",
+      "src/app/white-label/_components/BriefSent.tsx"
     ]
   },
   "/case-studies/case-study-bamper": {

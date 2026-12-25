@@ -10,7 +10,15 @@ import { BOOKING_HREF, BRIEF_HREF, BRIEF_LABEL, CTA_LABEL, DISPLAY_FONT, EASE_OU
 
 export { DISPLAY_FONT, EASE_OUT } from "./constants";
 
-export function Chip({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
+export function Chip({
+  children,
+  dark = false,
+  className,
+}: {
+  children: React.ReactNode;
+  dark?: boolean;
+  className?: string;
+}) {
   return (
     <span
       className={cn(
@@ -18,6 +26,7 @@ export function Chip({ children, dark = false }: { children: React.ReactNode; da
         dark
           ? "border-[#5C45FD]/40 bg-[#5C45FD]/10 text-[#C1B9FF]"
           : "border-[#5C45FD]/25 bg-[#5C45FD]/[0.06] text-[#5C45FD]",
+        className,
       )}
     >
       {children}

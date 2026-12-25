@@ -48,6 +48,10 @@ export const PARTNER_FAQS = [
     a: `We fix bugs in anything we built for ${FACTS.bugFixDays} days after delivery, at no cost.`,
   },
   {
+    q: "What do your white-label services include?",
+    a: "White-label web design, web development, AI automation and branding. You sell the project. Our team plans it, designs it, builds it and tests it, then delivers it under your agency's name. Use one service or all four.",
+  },
+  {
     q: "What do you build on?",
     a: "WordPress, Shopify, Webflow, Framer, Wix, custom code and most other no-code tools. We design in Figma. For AI, we audit the business first. Then we build around the tools your client already has, from their CRM to their email platform.",
   },

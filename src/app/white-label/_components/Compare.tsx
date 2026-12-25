@@ -66,8 +66,8 @@ export default function Compare() {
   return (
     <section id="compare" className={cn("bg-[#0A0A0E] text-white", SECTION_Y)}>
       <div className={CONTAINER}>
-        <SplitHeading dark parts={["The hire you", { accent: "don't" }, "have to make."]} />
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">
+        <SplitHeading dark className="max-w-[12em]" parts={["The white-label team you", { accent: "don't" }, "have to hire."]} />
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/70">
           More work coming in than your team can handle? These are your three options.
         </p>
 

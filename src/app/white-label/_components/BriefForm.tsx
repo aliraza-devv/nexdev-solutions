@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowRight, Check, ChevronDown } from "lucide-react";
+import { flushSync } from "react-dom";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { HONEYPOT, LIMITS, PLATFORMS, parseBriefInput, type BriefErrors, type BriefField } from "@/lib/brief-input";
 import { emitBriefSubmit } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
+import BriefSent from "./BriefSent";
 import { DISPLAY_FONT } from "./constants";
 import { FACTS } from "./facts";
 import { WithFills } from "./Fill";
@@ -37,7 +39,18 @@ const CONTROL =
 // The "Send a brief" form, in a window on the white-label page and on its own
 // page. With JavaScript it checks and sends in place. Without it, the browser
 // checks the fields and posts to the same address (see /api/brief).
-export default function BriefForm({ initialStatus = "idle", onDone }: { initialStatus?: Status; onDone?: () => void }) {
+export default function BriefForm({
+  initialStatus = "idle",
+  intro,
+  titleAs = "h2",
+  titleId,
+}: {
+  initialStatus?: Status;
+  /** The heading above the form. It goes once the brief is sent (see BriefSent). */
+  intro: React.ReactNode;
+  titleAs?: "h1" | "h2";
+  titleId?: string;
+}) {
   const [status, setStatus] = useState<Status>(initialStatus);
   const [errors, setErrors] = useState<BriefErrors>({});
   // The browser's own messages only step aside once ours can take over.
@@ -47,9 +60,18 @@ export default function BriefForm({ initialStatus = "idle", onDone }: { initialS
   const id = useId();
 
   useEffect(() => setReady(true), []);
+  // Sending swaps the whole form for a shorter screen, so start that one at its top.
   useEffect(() => {
-    if (status === "sent") done.current?.focus();
+    const screen = status === "sent" ? done.current : null;
+    if (!screen) return;
+    screen.focus({ preventScroll: true });
+    (screen.closest("dialog") ?? window).scrollTo(0, 0);
   }, [status]);
+
+  const startAgain = () => {
+    flushSync(() => setStatus("idle"));
+    form.current?.querySelector<HTMLElement>(`[name="${FIELDS[0].name}"]`)?.focus();
+  };
 
   const showErrors = (next: BriefErrors) => {
     setErrors(next);
@@ -86,33 +108,12 @@ export default function BriefForm({ initialStatus = "idle", onDone }: { initialS
   }
 
   if (status === "sent") {
-    return (
-      <div ref={done} tabIndex={-1} role="status" className="py-6 outline-none">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#5C45FD] text-white">
-          <Check className="h-7 w-7" strokeWidth={2} aria-hidden="true" />
-        </span>
-        <p className="mt-6 text-2xl tracking-tight text-[#0A0A0E]" style={DISPLAY_FONT}>
-          Thanks. We&apos;ve got your brief.
-        </p>
-        <p className="mt-2.5 max-w-[44ch] text-lg leading-relaxed text-[#0A0A0E]/70">
-          <WithFills text={`We'll email you a fixed written quote within ${FACTS.quoteHours} hours.`} />
-        </p>
-        {onDone ? (
-          <button
-            type="button"
-            onClick={onDone}
-            className="mt-7 rounded-full border border-[#0A0A0E]/20 px-6 py-3 text-sm font-bold text-[#0A0A0E] transition-colors duration-300 hover:border-[#0A0A0E]/40"
-            style={DISPLAY_FONT}
-          >
-            Back to the page
-          </button>
-        ) : null}
-      </div>
-    );
+    return <BriefSent ref={done} titleAs={titleAs} titleId={titleId} onAgain={startAgain} />;
   }
 
   return (
     <form ref={form} action="/api/brief" method="post" noValidate={ready} onSubmit={onSubmit} data-track-form="partner_brief">
+      {intro}
       <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
         {FIELDS.map(({ name, label, optional, hint, wide, props }) => {
           const inputId = `${id}-${name}`;
@@ -164,7 +165,18 @@ export default function BriefForm({ initialStatus = "idle", onDone }: { initialS
       {/* Hidden from people. See HONEYPOT. */}
       <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
         <label htmlFor={`${id}-empty`}>Leave this empty</label>
-        <input id={`${id}-empty`} name={HONEYPOT} type="text" tabIndex={-1} autoComplete="off" />
+        {/* The data attributes tell password managers to leave it alone. */}
+        <input
+          id={`${id}-empty`}
+          name={HONEYPOT}
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          data-1p-ignore=""
+          data-bwignore=""
+          data-lpignore="true"
+          data-form-type="other"
+        />
       </div>
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">

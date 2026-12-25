@@ -7,8 +7,8 @@ export const FACTS = {
   bugFixDays: "30",
   linkedIn: "https://www.linkedin.com/in/aliraza-developer/",
   instagram: "https://www.instagram.com/websitewithaliraza/",
-  // Shown next to the client photos in the last section. Set it to "" to take
-  // the photos and the number away.
+  // Shown next to the client photos under the first screen and in the last
+  // section. Set it to "" to take the photos and the number away.
   clientCount: "250+",
   // The Cal.com event made for agencies, e.g. "nexdevsolutions/partner-call".
   // Until it exists the booking page uses the general discovery call.
