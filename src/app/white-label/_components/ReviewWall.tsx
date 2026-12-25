@@ -200,9 +200,10 @@ function ReviewCard({ review, copy, onOpen }: { review: Review; copy: boolean; o
   );
 }
 
-// The written reviews. Below 1024px they are two rows that glide from left to
-// right. Holding or dragging takes over, letting go sends them on. From 1024px
-// up all nine stand still, three by three.
+// The written reviews. Below 1024px they are two rows that glide, the first
+// from right to left and the second from left to right. Holding or dragging
+// takes over, letting go sends them on. From 1024px up all nine stand still,
+// three by three.
 export default function ReviewWall({ still, onOpen }: { still: boolean; onOpen: (review: Review) => void }) {
   // Nothing moves behind an open video or picture.
   const { box, handlers } = useDragGlide(still);

@@ -379,6 +379,10 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* A swipe sideways drags the band, up or down still scrolls the page. */
+  .wl-band {
+    touch-action: pan-y pinch-zoom;
+  }
   /* Two copies, so moving by half loops without a seam. */
   .wl-band-row {
     animation: wl-row-half 94s linear infinite;
@@ -979,9 +983,10 @@
   }
 }
 
-/* The written reviews. Below 1024px: two rows that glide from left to right,
-   each with two copies of its cards, so moving by half loops without a seam.
-   Both move at the same speed. useGlide.ts handles holding and dragging. */
+/* The written reviews. Below 1024px: two rows that glide, the first from right
+   to left and the second from left to right. Each has two copies of its cards,
+   so moving by half loops without a seam. Both move at the same speed.
+   useGlide.ts handles holding and dragging. */
 .wl-reviews-row {
   position: relative;
   display: flex;
@@ -1003,11 +1008,13 @@
     touch-action: pan-y pinch-zoom;
   }
   .wl-reviews-row {
-    animation: wl-row-half calc(var(--cards) * 9s) linear infinite reverse;
+    animation: wl-row-half calc(var(--cards) * 9s) linear infinite;
     will-change: transform;
   }
-  /* The second row starts part of a card further on, like bricks in a wall. */
+  /* The second row goes the other way and starts part of a card further on,
+     like bricks in a wall. */
   .wl-reviews-row + .wl-reviews-row {
+    animation-direction: reverse;
     animation-delay: -13.5s;
   }
 }

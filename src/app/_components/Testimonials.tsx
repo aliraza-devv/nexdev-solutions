@@ -7,13 +7,13 @@ import Image from "next/image";
 
 const videoTestimonials = [
   {
-    id: 1,
-    name: "Jane",
-    role: "CEO, Outsouth Tech",
+    id: 2.1,
+    name: "Saddam Hasan",
+    role: "Co-Founder, Reality Cheque & AMZ ONE Step",
     quote:
-      "We chose NeXDev because of their modern sophisticated approach to design and conversion. And we couldn't be happier. We highly recommend NeXDev for all your website & software development needs.",
-    videoUrl: "/assets/TESTIMONIALS/Testimonial-1.mp4",
-    poster: "/assets/TESTIMONIALS/posters/testimonial-1.webp",
+      "It has been amazing experience working with NeXDev. What's great is the at speed they work and results. In first month we spent $1K on ads and generated $26K in revenue with 26X ROAS, the results I have never seen before. And we've using their services as a white-label service. So far it's working well for us & our clients.",
+    videoUrl: "/assets/TESTIMONIALS/Saddam.mp4",
+    poster: "/assets/TESTIMONIALS/posters/saddam.webp",
   },
   {
     id: 2,
@@ -25,13 +25,13 @@ const videoTestimonials = [
     poster: "/assets/TESTIMONIALS/posters/testimonial-2.webp",
   },
   {
-    id: 2.1,
-    name: "Saddam Hasan",
-    role: "Co-Founder, Reality Cheque & AMZ ONE Step",
+    id: 1,
+    name: "Jane",
+    role: "CEO, Outsouth Tech",
     quote:
-      "It has been amazing experience working with NeXDev. What's great is the at speed they work and results. In first month we spent $1K on ads and generated $26K in revenue with 26X ROAS, the results I have never seen before. And we've using their services as a white-label service. So far it's working well for us & our clients.",
-    videoUrl: "/assets/TESTIMONIALS/Saddam.mp4",
-    poster: "/assets/TESTIMONIALS/posters/saddam.webp",
+      "We chose NeXDev because of their modern sophisticated approach to design and conversion. And we couldn't be happier. We highly recommend NeXDev for all your website & software development needs.",
+    videoUrl: "/assets/TESTIMONIALS/Testimonial-1.mp4",
+    poster: "/assets/TESTIMONIALS/posters/testimonial-1.webp",
   },
   {
     id: 4,

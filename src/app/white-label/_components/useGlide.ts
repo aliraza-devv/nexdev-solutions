@@ -24,10 +24,11 @@ export function useGlide() {
   return { row, glideTo };
 }
 
-// The same for rows you can also drag, like the written reviews. Every child of
-// the box is a row that holds two copies of its cards, and all of them move
-// together. A drag moves the rows with the finger, and letting go hands over to
-// the glide at the speed of the flick. While "still" is true nothing moves.
+// The same for rows you can also drag: the projects and the written reviews.
+// Every child of the box is a row that holds two copies of its cards, and each
+// may glide its own way. A drag moves all rows with the finger, and letting go
+// hands over to the glide at the speed of the flick. While "still" is true
+// nothing moves.
 export function useDragGlide(still: boolean) {
   const box = useRef<HTMLDivElement>(null);
   const change = useRef<ReturnType<typeof animate> | null>(null);
@@ -39,29 +40,36 @@ export function useDragGlide(still: boolean) {
     () =>
       Array.from(box.current?.children ?? []).flatMap((row) =>
         row.getAnimations().map((run) => {
-          const time = Number(run.effect?.getComputedTiming().duration);
-          return { run, time, pixels: (row as HTMLElement).offsetWidth / 2 / time };
+          const { duration, direction } = run.effect!.getComputedTiming();
+          const time = Number(duration);
+          // Pixels per millisecond: below zero for a row that glides to the left.
+          const way = direction === "reverse" ? 1 : -1;
+          return { run, time, pixels: (way * (row as HTMLElement).offsetWidth) / 2 / time };
         }),
       ),
     [],
   );
 
+  // The flick is in pixels per millisecond, above zero to the right.
   const glideTo = useCallback(
-    (speed: number, from?: number) => {
-      const all = rows();
+    (speed: number, flick?: number) => {
+      const all = rows().map(({ run, pixels }) => ({
+        run,
+        from: flick === undefined ? run.playbackRate : flick / pixels,
+      }));
       if (!all.length) return;
       change.current?.stop();
-      change.current = animate(from ?? all[0].run.playbackRate, speed, {
+      change.current = animate(0, 1, {
         duration: 0.9,
         ease: "easeOut",
-        onUpdate: (value) => all.forEach(({ run }) => (run.playbackRate = value)),
+        onUpdate: (part) => all.forEach(({ run, from }) => (run.playbackRate = from + (speed - from) * part)),
       });
     },
     [rows],
   );
   const stop = useCallback(() => glideTo(0), [glideTo]);
   const go = useCallback(
-    (from?: number) => glideTo(hovered.current || stilled.current ? 0 : 1, from),
+    (flick?: number) => glideTo(hovered.current || stilled.current ? 0 : 1, flick),
     [glideTo],
   );
 
@@ -71,8 +79,8 @@ export function useDragGlide(still: boolean) {
     go();
   }, [still, go]);
 
-  // Moves every row by some pixels. The time stays far from zero, so a drag to
-  // the left never reaches the beginning.
+  // Moves every row by some pixels. The time stays far from zero, so a drag
+  // against the glide never reaches the beginning.
   const moveBy = (pixels: number) =>
     rows().forEach(({ run, time, pixels: perMs }) => {
       const next = Number(run.currentTime) + pixels / perMs;
@@ -83,9 +91,7 @@ export function useDragGlide(still: boolean) {
     const { on, moved, speed, time } = drag.current;
     if (!on) return;
     drag.current.on = false;
-    const perMs = rows()[0]?.pixels;
-    const flick = moved && perMs && event.timeStamp - time < 80 ? speed / perMs : undefined;
-    go(flick);
+    go(moved && event.timeStamp - time < 80 ? speed : undefined);
   };
 
   const handlers = {

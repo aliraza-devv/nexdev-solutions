@@ -1,13 +1,13 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 import { CONTAINER, EASE_OUT, SECTION_Y, inView } from "./constants";
 import { Accent, DISPLAY_FONT } from "./shared";
-import { useGlide } from "./useGlide";
+import { useDragGlide } from "./useGlide";
 
 // Our own studio photos. Only what is on the screens is blurred, so no client
 // can be read.
@@ -195,11 +195,14 @@ function Heading() {
   );
 }
 
-// The slanted band. It stops while the mouse or the keyboard is on it, or after
-// a tap. With less motion it stands still, and the arrow keys scroll it.
+// The slanted band. You can drag it, and letting go sends it on. It stops while
+// the mouse or the keyboard is on it, or after a tap. With less motion it stands
+// still, and a swipe or the arrow keys scroll it.
 function Band() {
-  const { row, glideTo } = useGlide();
-  const stopped = useRef(false);
+  const [tapped, setTapped] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const { box, handlers } = useDragGlide(tapped || focused);
+  const touch = useRef(false);
 
   return (
     <motion.div
@@ -209,22 +212,23 @@ function Band() {
       transition={{ duration: 1.4, ease: EASE_OUT }}
     >
       <div
-        className="wl-band focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#A89BFF]"
+        ref={box}
+        className="wl-band select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#A89BFF]"
         role="group"
         aria-label="Projects we built"
         tabIndex={0}
         data-cursor="text"
-        onFocus={(event) => event.currentTarget.matches(":focus-visible") && glideTo(0)}
-        onBlur={() => glideTo(stopped.current ? 0 : 1)}
-        onPointerEnter={(event) => event.pointerType === "mouse" && glideTo(0)}
-        onPointerLeave={(event) => event.pointerType === "mouse" && glideTo(1)}
-        onPointerUp={(event) => {
-          if (event.pointerType === "mouse") return;
-          stopped.current = !stopped.current;
-          glideTo(stopped.current ? 0 : 1);
+        {...handlers}
+        onFocus={(event) => setFocused(event.currentTarget.matches(":focus-visible"))}
+        onBlur={() => setFocused(false)}
+        onPointerDown={(event) => {
+          touch.current = event.pointerType !== "mouse";
+          handlers.onPointerDown(event);
         }}
+        // A drag never gets here, only a tap.
+        onClick={() => touch.current && setTapped(!tapped)}
       >
-        <div ref={row} className="wl-band-row">
+        <div className="wl-band-row">
           {/* Two copies, so the band never runs out while it loops. Screen
               readers get the first one only. */}
           {[0, 1].map((copy) => (
