@@ -40,7 +40,7 @@ function flattenToText(node: React.ReactNode): string {
 
 const HOME_QUICK_LINKS = [
   { name: "Case studies", href: "/case-studies" },
-  { name: "Become a partner", href: "/white-label" },
+  { name: "White-label for agencies", href: "/white-label" },
   { name: "Testimonials", href: "/#testimonials" },
   { name: "Our Process", href: "/#how-it-works" },
   { name: "FAQs", href: "/#faq" },

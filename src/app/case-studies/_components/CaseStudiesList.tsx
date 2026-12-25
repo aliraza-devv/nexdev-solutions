@@ -6,6 +6,7 @@ import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import Navbar from '../../_components/Navbar';
+import AgencyBand from '../../_components/AgencyBand';
 import FinalCTA from '../../_components/FinalCTA';
 import { caseStudies, type CaseStudy } from './case-studies';
 
@@ -191,6 +192,7 @@ export default function CaseStudiesList() {
         </div>
       </section>
 
+      <AgencyBand className="pb-20 md:pb-28" />
       <FinalCTA />
     </main>
   );

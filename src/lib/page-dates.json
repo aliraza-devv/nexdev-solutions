@@ -14,6 +14,7 @@
       "src/app/_components/Deliverables.tsx",
       "src/app/_components/WhyUs.tsx",
       "src/app/_components/Founder.tsx",
+      "src/app/_components/AgencyBand.tsx",
       "src/app/_components/FAQ.tsx"
     ]
   },
@@ -32,6 +33,7 @@
     "files": [
       "src/app/case-studies/page.tsx",
       "src/app/case-studies/_components/CaseStudiesList.tsx",
+      "src/app/_components/AgencyBand.tsx",
       "src/app/case-studies/_components/case-studies.ts"
     ]
   },

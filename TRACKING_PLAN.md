@@ -104,7 +104,7 @@ log a fixed sentence or an error name.
 
 | Attribute | File |
 |---|---|
-| `data-track="nav"` | `Navbar.tsx` (desktop links, mobile drawer links) |
+| `data-track="nav"` | `Navbar.tsx` (desktop links, mobile drawer links), `AgencyBand.tsx` and the white-label answer in `FAQ.tsx` |
 | `cta` / `nav`, `nav_mobile` | `Navbar.tsx` |
 | `cta` / `hero` | `Hero.tsx` |
 | `cta` / `results` | `Results.tsx` |

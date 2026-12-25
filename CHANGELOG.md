@@ -3,6 +3,20 @@
 Conversion experiments on nexdevsolutions.net. Newest first. Each entry says what
 changed, what we expect, and the one number that decides whether it worked.
 
+## 2026-12-25: Clear links to the white-label page
+
+- Why: the rest of the site only reached `/white-label` through "Become a Partner" in the menu
+  and footer, which does not tell agencies or search engines what the page is about.
+- New "Run an agency?" strip (`_components/AgencyBand.tsx`) on the home page above the FAQ, and
+  at the end of `/case-studies`. The link reads "White-label web design for agencies".
+- New home page FAQ about white-label work, with a link. The footer link now reads
+  "White-label for agencies". The menu link is unchanged.
+- On `/white-label`, the small label at the top is now part of the main heading in the code. It
+  looks the same.
+- The company details for search engines mention white-label work.
+- Hypothesis: the page gets shown for white-label searches, and more agencies on the site find it.
+- Metric: Search Console impressions for `/white-label`, 4 weeks after release.
+
 ## 2026-12-24: Booking page gives reasons to book
 
 - Why: `/book-call` was a heading and a calendar. Client results and reviews only showed on

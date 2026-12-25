@@ -20,7 +20,7 @@ export const ORGANIZATION_SCHEMA = {
       logo: `${SITE}/assets/nexdev-full-logo-black.png`,
       email: "info@nexdevsolutions.net",
       description:
-        "NeXDev Solutions builds conversion-focused websites, stores and sales funnels in WordPress, Shopify and custom code.",
+        "NeXDev Solutions builds conversion-focused websites, stores and sales funnels in WordPress, Shopify and custom code. It also does white-label web design and development for agencies.",
       founder: {
         "@type": "Person",
         name: "Ali Raza",

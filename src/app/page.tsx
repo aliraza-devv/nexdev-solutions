@@ -14,6 +14,7 @@ import ReviewsMarquee from "./_components/ReviewsMarquee";
 import Deliverables from "./_components/Deliverables";
 import WhyUs from "./_components/WhyUs";
 import Founder from "./_components/Founder";
+import AgencyBand from "./_components/AgencyBand";
 import FAQ from "./_components/FAQ";
 import FinalCTA from "./_components/FinalCTA";
 
@@ -87,6 +88,7 @@ export default function Home() {
       <Deliverables />
       <WhyUs />
       <Founder />
+      <AgencyBand className="pb-20 lg:pb-32" />
       <FAQ />
       <FinalCTA />
       </div>

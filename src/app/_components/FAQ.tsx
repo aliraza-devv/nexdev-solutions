@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Plus, X } from "lucide-react";
 
-const faqs = [
+const faqs: { q: string; a: string; link?: { label: string; href: string } }[] = [
   {
     q: "I already have a website. Do I need a full rebuild?",
     a: "Not always. We start every project with a SYNC Audit that shows exactly where visitors drop off. Sometimes the fix is a rebuild. Sometimes it's restructuring what you already have. You'll know which one before you spend anything.",
@@ -32,6 +33,11 @@ const faqs = [
   {
     q: "What if I already have a designer or developer?",
     a: "That's fine. We can run the SYNC Audit and hand you the conversion strategy, and your team handles the implementation. We also work alongside existing teams when it makes sense.",
+  },
+  {
+    q: "Do you do white-label work for agencies?",
+    a: "Yes. We design and build your client projects under your agency's name, and sign an NDA before you share a brief. We never contact your clients.",
+    link: { label: "See our white-label services", href: "/white-label" },
   },
   {
     q: "Do I own everything you build?",
@@ -171,6 +177,19 @@ export default function FAQ() {
                   style={{ fontFamily: secondaryFont }}
                 >
                   {f.a}
+                  {f.link && (
+                    <>
+                      {" "}
+                      <Link
+                        href={f.link.href}
+                        data-cursor="button"
+                        data-track="nav"
+                        className="font-semibold text-[#A89BFF] underline underline-offset-4 hover:text-white"
+                      >
+                        {f.link.label}
+                      </Link>
+                    </>
+                  )}
                 </p>
               </motion.div>
             </div>

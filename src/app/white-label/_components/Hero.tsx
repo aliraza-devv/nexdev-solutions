@@ -15,20 +15,20 @@ export default function Hero() {
     <section id="top" className="relative isolate overflow-hidden bg-[#0A0A0E] text-white">
       <div className="relative z-10 mx-auto grid max-w-[1280px] px-6 pb-14 pt-32 md:px-12 lg:min-h-[calc(100dvh-9.5rem)] lg:grid-cols-12 lg:items-center lg:pb-16 lg:pt-28">
         <div className="lg:col-span-8">
-          <div className="wl-enter">
-            {/* Set a little tighter on phones, so it stays on one line. */}
-            <Chip dark className="px-3 text-[clamp(10px,3vw,11px)] tracking-[0.08em] sm:px-4 sm:text-[11px] sm:tracking-[0.2em]">
-              White-label web design for agencies
-            </Chip>
-          </div>
-
-          {/* Two lines of about the same length, about as wide as the text below, so
-              the headline stays clear of the pictures. Each one slides up out of
-              its own mask. */}
+          {/* The label is part of the main heading, because it holds the words
+              agencies search for. Below it, two lines of about the same length, about
+              as wide as the text below, so the headline stays clear of the pictures.
+              Each one slides up out of its own mask. */}
           <h1
-            className="mt-7 text-[clamp(22px,7.2vw,52px)] leading-[1.1] tracking-tight lg:text-[clamp(36px,3.5vw,46px)]"
+            className="text-[clamp(22px,7.2vw,52px)] leading-[1.1] tracking-tight lg:text-[clamp(36px,3.5vw,46px)]"
             style={DISPLAY_FONT}
           >
+            <span className="wl-enter mb-7 block font-sans text-base tracking-normal">
+              {/* Set a little tighter on phones, so it stays on one line. */}
+              <Chip dark className="px-3 text-[clamp(10px,3vw,11px)] leading-[1.5] tracking-[0.08em] sm:px-4 sm:text-[11px] sm:tracking-[0.2em]">
+                White-label web design for agencies
+              </Chip>{" "}
+            </span>
             {[
               <>Sell websites, AI solutions</>,
               <>
