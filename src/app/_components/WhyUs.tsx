@@ -64,7 +64,7 @@ export default function WhyUs() {
                 className="group flex h-full flex-col rounded-3xl border border-black/[0.06] bg-zinc-50/60 p-8 lg:p-9 transition-all duration-300 hover:border-[#5C45FD]/25 hover:bg-white hover:shadow-[0_24px_48px_-20px_rgba(92,69,253,0.18)]"
               >
                 <div
-                  className="min-h-[2.2em] max-[940px]:min-h-0 text-[clamp(24px,2.1vw,29px)] font-extrabold leading-[1.1] tracking-[-0.025em] text-[#5C45FD]"
+                  className="lg:min-h-[2.2em] text-[clamp(24px,2.1vw,29px)] font-extrabold leading-[1.1] tracking-[-0.025em] text-[#5C45FD]"
                   style={{ fontFamily: "Arial, sans-serif" }}
                 >
                   {s.num}
@@ -76,7 +76,7 @@ export default function WhyUs() {
                   {s.label}
                 </p>
 
-                <div className="mt-6 grid h-[196px] max-[940px]:h-[170px] w-full place-items-center overflow-hidden rounded-[14px] bg-[#f7f6ff] transition-colors duration-[220ms] group-hover:bg-[#f0edff]">
+                <div className="mt-6 grid h-[170px] w-full place-items-center overflow-hidden rounded-[14px] bg-[#f7f6ff] transition-colors duration-200 group-hover:bg-[#f0edff] lg:h-[196px]">
                   <Graphic />
                 </div>
 

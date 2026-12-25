@@ -14,6 +14,7 @@ import { usePathname } from "next/navigation";
 import { useLenisScrollTo } from "@/hooks/use-lenis-scroll-to";
 import { OPEN_COOKIE_SETTINGS_EVENT } from "@/lib/consent";
 import FooterWatermarkReveal from "./FooterWatermarkReveal";
+import ShotWall from "./ShotWall";
 
 // lucide-react has no WhatsApp glyph, so this is a plain inline SVG of the
 // standard logo. currentColor keeps it in sync with the other social icons'
@@ -44,6 +45,11 @@ const HOME_QUICK_LINKS = [
   { name: "Our Process", href: "/#how-it-works" },
   { name: "FAQs", href: "/#faq" },
 ];
+
+// Where each column of the wall starts in the list of sites, and where its light
+// waits: right of the words, in percent.
+const WALL_COLUMNS = [0, 4, 8, 2, 6];
+const WALL_LIGHT = { x: 78, y: 45 };
 
 export default function FinalCTA({
   headline,
@@ -93,11 +99,14 @@ export default function FinalCTA({
   };
 
   return (
-    <footer id="cta" className="relative pt-20 overflow-hidden isolate">
+    <footer id="cta" className="relative overflow-hidden isolate">
       {/* Background Layers */}
       <div className="absolute inset-0 bg-[#0A0A0E] -z-20" />
 
-      <div className="mx-auto max-w-[1280px] px-6 md:px-12 relative z-10 flex flex-col items-center">
+      {/* The call to action, with the wall of sites behind it */}
+      <div className="mx-auto max-w-[1280px] px-6 md:px-12 relative z-10 flex flex-col items-center pt-20 pb-12 md:pb-32">
+        <ShotWall columns={WALL_COLUMNS} rest={WALL_LIGHT} className="wl-shots-final" />
+
         {/* Satisfied Clients Badge */}
         {clientCount ? (
         <motion.div
@@ -303,7 +312,7 @@ export default function FinalCTA({
               data-cursor="button"
               data-track="cta"
               data-track-location={secondaryLink.location}
-              className="-mt-3 text-sm font-semibold text-white/80 underline decoration-white/30 underline-offset-[6px] transition-colors hover:text-white hover:decoration-[#A89BFF]"
+              className="-mb-2 -mt-5 py-2 text-sm font-semibold text-white/80 underline decoration-white/30 underline-offset-[6px] transition-colors hover:text-white hover:decoration-[#A89BFF]"
               style={{ fontFamily: secondaryFont }}
             >
               {secondaryLink.label}
@@ -329,9 +338,11 @@ export default function FinalCTA({
           </div>
           )}
         </motion.div>
+      </div>
 
+      <div className="mx-auto max-w-[1280px] px-6 md:px-12 relative z-10 flex flex-col items-center">
         {/* Footer Content */}
-        <div className="mt-12 md:mt-32 w-full border-t border-white/5 pt-12 md:pt-16">
+        <div className="w-full border-t border-white/5 pt-12 md:pt-16">
           {/* Main Footer Columns */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-start mb-16 text-left w-full">
             {/* Column 1: Brand (Logo & Tagline & Socials) */}

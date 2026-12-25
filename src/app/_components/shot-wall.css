@@ -1,0 +1,142 @@
+/* The wall of sites (ShotWall.tsx). Every shot sits on the inside of a large
+   curved surface: a column is one slice of it, and each shot travels along that
+   slice, so it tips towards the visitor at the top and bottom. All sizes follow
+   the width of one shot. */
+.wl-shots {
+  --shot: 46vw;
+  /* One shot plus the gap to the next covers 13 degrees of the curve, both up
+     and down (3.18) and from column to column (4.61). */
+  --curve-y: calc(var(--shot) * 3.18);
+  --curve-x: calc(var(--shot) * 4.61);
+  --lit: 0.1;
+  --unlit: 0.74;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: calc(var(--shot) * 4);
+  pointer-events: none;
+}
+.wl-shots-scene,
+.wl-shots-col,
+.wl-shot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+}
+.wl-shots-scene {
+  transform: rotate(-9deg);
+}
+.wl-shots-col {
+  top: 0;
+  left: 0;
+  transform: translateZ(var(--curve-x)) rotateY(calc(var(--col) * -13deg)) translateZ(calc(var(--curve-x) * -1));
+}
+.wl-shot {
+  top: calc(var(--shot) * -0.338);
+  left: calc(var(--shot) * -0.5);
+  width: var(--shot);
+  aspect-ratio: 524 / 354;
+  transform: translateZ(var(--curve-y)) rotateX(calc((var(--i) - 4) * 13deg)) translateZ(calc(var(--curve-y) * -1));
+}
+.wl-shot-face {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.75rem;
+  background: #14131b;
+  /* Inside the shot: a shadow around it would cut into its neighbours in 3D. */
+  outline: 1px solid rgb(255 255 255 / 0.1);
+  outline-offset: -1px;
+}
+/* Darkens the wall, except around the light. Its middle is where the light is. */
+.wl-shots-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle,
+    rgb(10 10 14 / var(--lit)) calc(var(--shot) * 0.16),
+    rgb(10 10 14 / var(--unlit)) calc(var(--shot) * 0.62)
+  );
+  transform: translate(var(--rest-x), var(--rest-y)) scale(5);
+}
+/* Once the WebGL version draws, it covers this one. */
+.wl-shots-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wl-shots[data-live] .wl-shots-scene,
+.wl-shots[data-live] .wl-shots-light {
+  visibility: hidden;
+}
+.wl-shots-hero::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #0a0a0e, transparent 5rem, transparent calc(100% - 7rem), #0a0a0e);
+  content: "";
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .wl-shots-hero {
+    -webkit-mask-image: linear-gradient(to right, transparent 6%, rgb(0 0 0 / 0.18) 31%, rgb(0 0 0 / 0.8) 48%, #000 60%);
+    mask-image: linear-gradient(to right, transparent 6%, rgb(0 0 0 / 0.18) 31%, rgb(0 0 0 / 0.8) 48%, #000 60%);
+  }
+  .wl-shots-hero .wl-shots {
+    --shot: max(22vw, 19vh);
+  }
+  .wl-shots-hero::after {
+    background: linear-gradient(to bottom, #0a0a0e, transparent 10rem, transparent calc(100% - 10rem), #0a0a0e);
+  }
+}
+/* As wide as the screen, although its parent is only as wide as the text. The
+   shots stay faint, so the words come first. */
+.wl-shots-final {
+  --shot: 38vw;
+  --lit: 0.35;
+  --unlit: 0.82;
+  right: auto;
+  left: 50%;
+  z-index: -10;
+  width: 100vw;
+  translate: -50%;
+}
+@media (min-width: 768px) {
+  .wl-shots-final {
+    --shot: max(20vw, 17rem);
+  }
+}
+.wl-shots-final::after {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse min(46rem, 100vw) 50% at 50% 38%, rgb(10 10 14 / 0.9), rgb(10 10 14 / 0.62) 62%, transparent),
+    linear-gradient(to bottom, #0a0a0e, transparent 14%, transparent 80%, #0a0a0e);
+  content: "";
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Nine shots share one loop, each a ninth of the way behind the last. */
+  .wl-shot {
+    --loop: 140s;
+    animation: wl-shot-up var(--loop) linear infinite;
+    animation-delay: calc(var(--i) * var(--loop) / -9);
+  }
+  .wl-shots-col:nth-child(even) .wl-shot {
+    --loop: 172s;
+    animation-direction: reverse;
+  }
+  .wl-shots-col:nth-child(3n) .wl-shot {
+    --loop: 156s;
+  }
+  .wl-shots[data-live] .wl-shot {
+    animation: none;
+  }
+}
+@keyframes wl-shot-up {
+  from {
+    transform: translateZ(var(--curve-y)) rotateX(58.5deg) translateZ(calc(var(--curve-y) * -1));
+  }
+  to {
+    transform: translateZ(var(--curve-y)) rotateX(-58.5deg) translateZ(calc(var(--curve-y) * -1));
+  }
+}

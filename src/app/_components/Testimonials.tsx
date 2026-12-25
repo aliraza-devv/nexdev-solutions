@@ -227,12 +227,14 @@ export default function Testimonials() {
             <div className="flex md:hidden gap-3 self-start flex-shrink-0">
               <button
                 onClick={() => scrollTestimonials("left")}
+                aria-label="Previous video"
                 className="w-12 h-12 rounded-full bg-[#121216]/90 border border-white/[0.08] flex items-center justify-center text-white cursor-pointer active:scale-95 transition-all shadow-md"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={() => scrollTestimonials("right")}
+                aria-label="Next video"
                 className="w-12 h-12 rounded-full bg-[#121216]/90 border border-white/[0.08] flex items-center justify-center text-white cursor-pointer active:scale-95 transition-all shadow-md"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -274,12 +276,14 @@ export default function Testimonials() {
               <>
                 <button
                   onClick={() => scrollTestimonials("left")}
+                  aria-label="Previous video"
                   className="absolute -left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#121216]/90 hover:bg-[#161622]/95 border border-white/[0.08] hover:border-[#5C45FD]/50 items-center justify-center text-white backdrop-blur-md z-50 transition-all opacity-100 shadow-xl hover:scale-105 duration-300 cursor-pointer hidden md:flex"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
                 <button
                   onClick={() => scrollTestimonials("right")}
+                  aria-label="Next video"
                   className="absolute -right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#121216]/90 hover:bg-[#161622]/95 border border-white/[0.08] hover:border-[#5C45FD]/50 items-center justify-center text-white backdrop-blur-md z-50 transition-all opacity-100 shadow-xl hover:scale-105 duration-300 cursor-pointer hidden md:flex"
                 >
                   <ChevronRight className="w-5 h-5" />
