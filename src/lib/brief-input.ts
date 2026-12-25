@@ -7,8 +7,9 @@ import { EMAIL_RE } from "./lead-input";
 
 export const PLATFORMS = ["WordPress", "Shopify", "Webflow", "Framer", "Custom code", "AI automation", "Not sure"] as const;
 
-// Hidden from people, so anything typed in it comes from a bot. The name means
-// nothing to a browser's autofill on purpose.
+// Hidden from people, so anything typed in it most likely comes from a bot. The
+// name means nothing to a browser's autofill on purpose. Some form fillers fill it
+// anyway, so it only marks a brief as possible spam. It never throws one away.
 export const HONEYPOT = "leave_this_empty";
 
 export const LIMITS = { name: 100, email: 254, website: 200, need: 5000, platform: 40, deadline: 100, links: 1000 } as const;
@@ -16,7 +17,7 @@ export const LIMITS = { name: 100, email: 254, website: 200, need: 5000, platfor
 export type BriefField = keyof typeof LIMITS;
 export type BriefInput = Record<BriefField, string>;
 export type BriefErrors = Partial<Record<BriefField, string>>;
-export type BriefResult = { value: BriefInput } | { errors: BriefErrors } | { bot: true };
+export type BriefResult = { value: BriefInput; suspect: boolean } | { errors: BriefErrors };
 
 // "myagency.com", "www.myagency.com/work" and full links all count.
 const WEB_ADDRESS_RE = /^(https?:\/\/)?([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}(:\d+)?([/?#]\S*)?$/i;
@@ -25,8 +26,6 @@ const oneLine = (value: unknown) => (typeof value === "string" ? value.replace(/
 
 export function parseBriefInput(body: unknown): BriefResult {
   const input = (body && typeof body === "object" ? body : {}) as Record<string, unknown>;
-  if (oneLine(input[HONEYPOT]) !== "") return { bot: true };
-
   const value: BriefInput = {
     name: oneLine(input.name),
     email: oneLine(input.email),
@@ -55,5 +54,5 @@ export function parseBriefInput(body: unknown): BriefResult {
     if (!errors[field] && value[field].length > LIMITS[field]) errors[field] = "That's a little long. Please shorten it.";
   }
 
-  return Object.keys(errors).length > 0 ? { errors } : { value };
+  return Object.keys(errors).length > 0 ? { errors } : { value, suspect: oneLine(input[HONEYPOT]) !== "" };
 }

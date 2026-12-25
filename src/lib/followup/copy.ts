@@ -227,9 +227,12 @@ export function ownerNewReviewLead(input: {
 }
 
 /** From the white-label page's "Send a brief" form. Reply goes to the agency. */
-export function ownerPartnerBrief(input: BriefInput): Email {
-  return ownerEmail(`New partner brief: ${input.website}`, [
-    "An agency sent a brief. Reply to this email to answer them.",
+/** "Suspect" means the form's hidden box was filled, which people can't see. */
+export function ownerPartnerBrief(input: BriefInput, suspect = false): Email {
+  return ownerEmail(`${suspect ? "Possible spam. " : ""}New partner brief: ${input.website}`, [
+    suspect
+      ? "This may be spam: a box that people can't see was filled in. Check it before you answer."
+      : "An agency sent a brief. Reply to this email to answer them.",
     [
       `Name: ${input.name}`,
       `Email: ${input.email}`,

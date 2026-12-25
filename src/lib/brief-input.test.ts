@@ -19,6 +19,7 @@ describe("parseBriefInput", () => {
   it("accepts a brief and keeps its line breaks", () => {
     expect(parseBriefInput(good)).toEqual({
       value: { ...good, need: "A landing page.\n\nIt goes live in May." },
+      suspect: false,
     });
   });
 
@@ -53,8 +54,9 @@ describe("parseBriefInput", () => {
     expect(errorsOf({ ...good, need: "a".repeat(LIMITS.need + 1) }).need).toBeTruthy();
   });
 
-  it("spots a bot, and survives a body that is not an object", () => {
-    expect(parseBriefInput({ ...good, [HONEYPOT]: "x" })).toEqual({ bot: true });
+  it("marks a filled hidden box but keeps the brief, and survives a body that is not an object", () => {
+    const result = parseBriefInput({ ...good, [HONEYPOT]: "x" });
+    expect("value" in result && [result.suspect, result.value.website]).toEqual([true, good.website]);
     for (const body of [null, "x", 4, []]) expect("errors" in parseBriefInput(body)).toBe(true);
   });
 });

@@ -49,10 +49,11 @@ export async function POST(request: Request) {
   }
 
   const parsed = parseBriefInput(body);
-  // A bot is told it worked, so it doesn't try again.
-  if ("bot" in parsed) return reply("sent", 200);
   if ("errors" in parsed) return reply("check", 400, { errors: parsed.errors });
 
-  const id = await sendOwnerEmail(ownerPartnerBrief(parsed.value), undefined, parsed.value.email);
+  // "Sent" is only ever said when the email service has taken the email. The log
+  // holds its id there, so a missing brief can be looked up in Resend.
+  const id = await sendOwnerEmail(ownerPartnerBrief(parsed.value, parsed.suspect), undefined, parsed.value.email);
+  if (id) console.info("A partner brief was handed to Resend:", id);
   return id ? reply("sent", 200) : reply("error", 502);
 }
