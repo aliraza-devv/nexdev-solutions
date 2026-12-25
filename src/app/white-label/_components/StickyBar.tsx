@@ -7,6 +7,7 @@ import { BriefLink, PartnerCTA } from "./shared";
 
 // Phones only: both ways in stay within reach of the thumb. Appears after the
 // first screen and leaves when the last section, with its own buttons, arrives.
+// It also steps aside for the buttons in the steps circle (Steps.tsx).
 // It sits under the menu (z-50) and the cookie banner (z-60).
 export default function StickyBar() {
   const [shown, setShown] = useState(false);
@@ -14,14 +15,16 @@ export default function StickyBar() {
   useEffect(() => {
     const hero = document.getElementById("top");
     const last = document.getElementById("cta");
+    const circle = document.getElementById("steps-ending");
     if (!hero || !last) return;
     const visible = new Map<Element, boolean>([[hero, true]]);
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) visible.set(entry.target, entry.isIntersecting);
-      setShown(!visible.get(hero) && !visible.get(last));
+      setShown(![...visible.values()].includes(true));
     });
     observer.observe(hero);
     observer.observe(last);
+    if (circle) observer.observe(circle);
     return () => observer.disconnect();
   }, []);
 
